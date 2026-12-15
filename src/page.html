@@ -69,6 +69,7 @@
     <h2>{{prTitle}}</h2></div>
     <button class="text" data-contact="{{prTopic}}">{{prCta}} <svg><use href="#arr"/></svg></button>
   </div>
+  <p class="sectionLead">{{prLead}}</p>{{prPerks}}
   <div class="programBar">
     <div role="tablist" aria-label="{{prTabsLabel}}" id="programTabs">
       <button id="residence" role="tab" aria-selected="true" aria-controls="countries">{{tab1}}</button>
@@ -86,13 +87,13 @@
 </section>
 <section class="block" id="global">
 <div class="split"><div><div class="over">{{glOver}}</div><h2>{{glTitle}}</h2></div><button class="text" data-contact="{{glTopic}}">{{glCta}} <svg><use href="#arr"/></svg></button></div>
-<p class="sectionLead">{{glLead}}</p>
+<p class="sectionLead">{{glLead}}</p>{{glPerks}}
 <div id="globalCases" class="globalGrid"></div>
 </section>
 </div>
 <section id="realty" class="paper"><div class="sheet dark">
 <div class="wrap estateHead">
-<div class="estateIntro"><div class="over">{{reOver}}</div><h2>{{reTitle}}</h2><p>{{reLead}}</p></div>
+<div class="estateIntro"><div class="over">{{reOver}}</div><h2>{{reTitle}}</h2><p>{{reLead}}</p>{{rePerks}}</div>
 <div class="reActions"><button class="text" data-contact="{{reTopic}}">{{reCta}} <svg><use href="#arr"/></svg></button></div>
 </div>
 <div class="wrap estateFilters">
@@ -130,7 +131,7 @@
 <dialog id="medSheet" aria-labelledby="medSheetTitle"><div class="toolbar"><button class="medClose" aria-label="{{close}}">×</button></div>
 <section id="medicine" class="medSheetBody">
 <div class="split"><div><div class="over">{{medOver}}</div><h2 id="medSheetTitle">{{medTitle}}</h2></div><button class="text" data-contact="{{medTopic}}">{{medCta}} <svg><use href="#arr"/></svg></button></div>
-<p class="sectionLead">{{medLead}}</p>
+<p class="sectionLead">{{medLead}}</p>{{medPerks}}
 <div class="chips light" id="medPopular">{{medChips}}</div>
 <div id="medBrowse">
 <div id="medCountries" class="placeGrid"></div>

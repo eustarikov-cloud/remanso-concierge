@@ -4,7 +4,7 @@
   const number = i => String(i + 1).padStart(2,'0');
   const openIcon = '<span class="openIcon" aria-hidden="true">'+arrow+'</span>';
   // ?v=2 — новые фото услуг (декабрь 2026); номер меняется при замене фото, чтобы браузер не показывал старые из кэша.
-  const svc = name => 'srcset="img/svc/s-'+name+'-900.webp?v=6 900w, img/svc/s-'+name+'-1800.webp?v=6 1800w" sizes="(max-width:650px) 50vw, 380px" src="img/svc/s-'+name+'-900.webp?v=6"';
+  const svc = name => 'srcset="img/svc/s-'+name+'-900.webp?v=7 900w, img/svc/s-'+name+'-1800.webp?v=7 1800w" sizes="(max-width:650px) 50vw, 380px" src="img/svc/s-'+name+'-900.webp?v=7"';
 
   // Услуги под первым экраном. Фото 2480×3312 лежат в img/hd, на сайт идут версии 900 и 1800 px.
   // Куда ведёт карточка: '#раздел' — прокрутка, 'url' — внешний сайт, 'cat'/'service' — окно услуги.
@@ -20,10 +20,11 @@
     card.type = 'button';
     card.className = 'scard';
     card.dataset.i = i;
-    card.setAttribute('aria-label', kind === 'url' ? T.travelSite : T.fan[i]);
+    card.setAttribute('aria-label', (kind === 'url' ? T.travelSite : T.fan[i]) + (T.fanTag ? '. ' + T.fanTag[i] : ''));
     card.innerHTML = '<span class="print"><img alt="" draggable="false" decoding="async" loading="lazy" '+svc(img)+'>'+
       '<span class="edition" aria-hidden="true">'+number(i)+'</span>'+
-      '<span class="caption">'+html(T.fan[i])+'<svg class="go'+(kind==='url'?' external':'')+'" aria-hidden="true"><use href="#arr"/></svg></span></span>';
+      '<span class="caption">'+html(T.fan[i])+'<svg class="go'+(kind==='url'?' external':'')+'" aria-hidden="true"><use href="#arr"/></svg>'+
+      (T.fanTag ? '<span class="tag">'+html(T.fanTag[i])+'</span>' : '')+'</span></span>';
     // На телефоне карточка сначала «откликается» (увеличивается), и только потом открывается.
     card.onpointerdown = e => { if (e.pointerType !== 'mouse') card.classList.add('pressed'); };
     card.onpointercancel = () => card.classList.remove('pressed');

@@ -43,6 +43,8 @@ for (const code of langs) {
   const missing = new Set();
   let page = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (key in special) return special[key];
+    // Три выгоды направления под вводным абзацем (ВНЖ, медицина, финансы, недвижимость).
+    if (Array.isArray(t[key]) && /Perks$/.test(key)) return '<ul class="perks">' + t[key].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     // В заголовках блоков «|» делит текст: вторая часть — золотая строка, как на первом экране.
     if (typeof t[key] === 'string' && /Title$/.test(key) && t[key].includes('|')) { const [a, b] = t[key].split('|'); return esc(a) + ' <span class="accent">' + esc(b) + '</span>'; }
     if (typeof t[key] === 'string') return esc(t[key]);
