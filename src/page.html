@@ -24,7 +24,7 @@
 </defs></svg>
 <header><div class="wrap top">
 <a class="brand" href="#top" aria-label="Remanso Concierge"><img src="logo.svg" alt="" width="42" height="42"><span>REMANSO<small>CONCIERGE</small></span></a>
-<nav aria-label="{{navLabel}}"><a href="#prices">{{navPrograms}}</a><a href="#realty">{{navRealty}}</a><a href="#medicine">{{navMedicine}}</a><a href="#help">{{navHelp}}</a><button data-view="directory">{{navServices}}</button></nav>
+<nav aria-label="{{navLabel}}"><a href="#prices">{{navPrograms}}</a><a href="#medicine">{{navMedicine}}</a><a href="#global">{{navFinance}}</a><a href="#realty">{{navRealty}}</a><a href="#help">{{navHelp}}</a><button data-view="directory">{{navServices}}</button></nav>
 <div class="actions">
 <details class="lang"><summary aria-label="{{langLabel}}"><svg><use href="#globe"/></svg>{{LANG}}</summary><div>{{langs}}</div></details>
 <a class="msg fly plane" href="{{tg}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><span class="flyIc"><span class="flyIn"><svg><use href="#plane"/></svg></span></span><span class="flyTx">Telegram</span></a>
@@ -84,6 +84,11 @@
     <div class="cbiPanel" id="cbiPanel" hidden><div class="cbiInner"><p>{{cbiText}}</p><ul>{{cbiList}}</ul></div></div>
   </div>
 </section>
+<section class="block" id="global">
+<div class="split"><div><div class="over">{{glOver}}</div><h2>{{glTitle}}</h2></div><button class="text" data-contact="{{glTopic}}">{{glCta}} <svg><use href="#arr"/></svg></button></div>
+<p class="sectionLead">{{glLead}}</p>
+<div id="globalCases" class="globalGrid"></div>
+</section>
 </div>
 <section id="realty" class="paper"><div class="sheet dark">
 <div class="wrap estateHead">
@@ -102,16 +107,13 @@
 <button class="primary" data-contact="{{helpTopic}}">{{helpCta}} <svg><use href="#arr"/></svg></button></div>
 <div id="cases" class="lines"></div></div></section>
 <div class="wrap">
-<section class="block" id="global">
-<div class="split"><div><div class="over">{{glOver}}</div><h2>{{glTitle}}</h2></div><button class="text" data-contact="{{glTopic}}">{{glCta}} <svg><use href="#arr"/></svg></button></div>
-<p class="sectionLead">{{glLead}}</p>
-<div id="globalCases" class="globalGrid"></div>
-<div class="rules"><div class="over">{{rulesOver}}</div><ul>{{rulesList}}</ul></div>
-</section>
+
 <section class="block" id="how"><div class="over">{{howOver}}</div><h2>{{howTitle}}</h2><div class="steps">
 <article><b>01</b><h3>{{how1}}</h3><p>{{how1t}}</p></article>
 <article><b>02</b><h3>{{how2}}</h3><p>{{how2t}}</p></article>
-<article><b>03</b><h3>{{how3}}</h3><p>{{how3t}}</p></article></div></section>
+<article><b>03</b><h3>{{how3}}</h3><p>{{how3t}}</p></article></div>
+<div class="rules"><div class="over">{{rulesOver}}</div><ul>{{rulesList}}</ul></div>
+</section>
 <section class="block pair" id="faq"><div class="lead"><div class="over">{{faqOver}}</div><h2>{{faqTitle}}</h2><p>{{faqLead}}</p></div><div id="questions"></div></section>
 </div>
 </main>

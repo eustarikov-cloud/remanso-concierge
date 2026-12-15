@@ -1,24 +1,24 @@
-#realty{padding:clamp(54px,6vw,95px) 0;background:#101e34;scroll-margin-top:-18px}
-#realty+.help{border-top:1px solid #dbba6940}
+#realty{padding:clamp(54px,6vw,95px) 0;background:#12272c;scroll-margin-top:-18px}
+#realty+.help{border-top:1px solid #d4bc9a40}
 #realty .filters{gap:16px;flex-wrap:wrap}
 #realty .filters label{width:min(210px,24%)}
-#realty select{background:#1b2d47;border-color:#ffffff36;color:white;color-scheme:dark}
-#realty .outline{border-color:#dbba6999}
+#realty select{background:#1a3840;border-color:#ffffff36;color:white;color-scheme:dark}
+#realty .outline{border-color:#d4bc9a99}
 #realty .between{margin-top:36px}
-#realty .text{border-color:#dbba6999}
+#realty .text{border-color:#d4bc9a99}
 #realty #total{margin-left:auto;align-self:center;color:var(--hi);white-space:nowrap}
 #realty [hidden]{display:none}
 .estateEmpty{grid-column:1/-1}
-#listings .property{display:flex;flex-direction:column;align-self:stretch;min-width:0;background:#1a2a44;border:1px solid #dbba693b;border-radius:22px;overflow:hidden;transition:box-shadow .4s,border-color .4s}
-#listings .property:hover{border-color:#dbba69a8;box-shadow:0 18px 45px -25px #040910}
+#listings .property{display:flex;flex-direction:column;align-self:stretch;min-width:0;background:#19363d;border:1px solid #d4bc9a3b;border-radius:22px;overflow:hidden;transition:box-shadow .4s,border-color .4s}
+#listings .property:hover{border-color:#d4bc9aa8;box-shadow:0 18px 45px -25px #050b0d}
 .property button:focus-visible{outline-offset:-4px}
-.estateCover{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#14213a;isolation:isolate;color:white}
+.estateCover{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#152d33;isolation:isolate;color:white}
 .estateCover:after,.estateCover img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
-.estateCover:after{content:'';background:linear-gradient(#07142a70,transparent 35%,transparent 58%,#051123e8)}
+.estateCover:after{content:'';background:linear-gradient(#0d1c2070,transparent 35%,transparent 58%,#0b171ae8)}
 .estateCover img{transition:transform .8s var(--ease)}
 .estateTop,.estateBottom{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;gap:7px}
 .estateTop{top:6%;font-size:12px;letter-spacing:.02em}
-.estateTop span,.estateBottom span{background:#08162bd4;padding:5px 10px;border-radius:22px;font-size:12px;line-height:1.45;font-weight:600;border:1px solid #fff3}
+.estateTop span,.estateBottom span{background:#0e1d21d4;padding:5px 10px;border-radius:22px;font-size:12px;line-height:1.45;font-weight:600;border:1px solid #fff3}
 .estateTop span:first-child{background:#f8f4e8;color:var(--ink)}
 .estateBottom{bottom:6%}
 .estateBottom b,.estatePrice{font:400 clamp(20px,1.7vw,28px)/1.22 Onest,sans-serif}
@@ -27,8 +27,8 @@
 .estateCopy h3{font-size:clamp(23px,1.9vw,30px);text-wrap:pretty;letter-spacing:-.01em}
 .estateCopy h3 button{font:inherit}
 .estateCopy p{font-size:14px;line-height:1.5;margin:8px 0 15px}
-.estateFacts{display:flex;flex-wrap:wrap;color:#efe4c8;gap:4px 11px;font-size:13px;line-height:1.5;margin-bottom:19px}
-.estateFacts span+span{border-left:1px solid #dbba6966;padding-left:11px}
+.estateFacts{display:flex;flex-wrap:wrap;color:#d4bc9a;gap:4px 11px;font-size:13px;line-height:1.5;margin-bottom:19px}
+.estateFacts span+span{border-left:1px solid #d4bc9a66;padding-left:11px}
 .estateActions{margin-top:auto;padding-top:16px;border-top:1px solid #fff2;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .estateActions button{font-size:14px;min-height:42px}
 .estateActions .primary{padding:10px 17px}
@@ -40,11 +40,11 @@ dialog.estateDialog{width:min(1180px,95vw);max-height:92dvh;background:var(--ink
 .estateDialog #close:hover{background:var(--hi)}
 .estateLayout{display:grid;grid-template-columns:1.28fr 1fr;gap:var(--dp);align-items:start}
 .estateGallery{position:sticky;top:68px;min-width:0}
-.estateStage{position:relative;isolation:isolate;height:min(59dvh,540px);background:#081122;border-radius:15px;overflow:hidden}
+.estateStage{position:relative;isolation:isolate;height:min(59dvh,540px);background:#0b181b;border-radius:15px;overflow:hidden}
 .estateZoom,.estateZoom img{display:block;width:100%;height:100%}
 .estateZoom{touch-action:pan-y pinch-zoom;cursor:zoom-in}
 .estateZoom img{object-fit:cover;user-select:none}
-.estatePrev,.estateNext,.estateZoom span,.estateNumber{position:absolute;display:grid;place-items:center;color:#fff;border:1px solid #ffffff50;background:#0e1a2ebe;border-radius:50%;width:44px;height:44px}
+.estatePrev,.estateNext,.estateZoom span,.estateNumber{position:absolute;display:grid;place-items:center;color:#fff;border:1px solid #ffffff50;background:#102227be;border-radius:50%;width:44px;height:44px}
 .estatePrev,.estateNext{top:calc(50% - 22px)}
 .estatePrev{left:12px}
 .estatePrev svg{transform:rotate(180deg)}
@@ -70,7 +70,7 @@ dialog.estateDialog{width:min(1180px,95vw);max-height:92dvh;background:var(--ink
 .estateDescription ul{margin-top:6px}
 .estateDescription li::marker{color:var(--gold)}
 .estateBrowse{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #fff3;padding-top:18px;font-size:14px}
-.estateBrowse button{width:44px;height:44px;border:1px solid #dbba6980;border-radius:50%;text-align:center;font-size:22px}
+.estateBrowse button{width:44px;height:44px;border:1px solid #d4bc9a80;border-radius:50%;text-align:center;font-size:22px}
 .estateDialog.largePhoto .estateLayout{display:block}
 .largePhoto .estateInfo{display:none}
 .largePhoto .estateStage{height:calc(91dvh - 170px)}

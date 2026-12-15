@@ -18,8 +18,8 @@
 .placeGrid .countryCard{aspect-ratio:4/5;width:100%;min-height:235px}
 .placeImage,.placeFace:before,.placeGrid .countryCard:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .placeImage{object-fit:cover;transition:transform .84s var(--ease)}
-.placeFace:before,.placeGrid .countryCard:before{content:'';z-index:-1;background:linear-gradient(180deg,#0e1a2e00 24%,#0e1a2e50 43%,#0e1a2ec4 64%,#081322f7 100%)}
-.placeGrid .countryCard:before{background:linear-gradient(180deg,#0e1a2e00 16%,#0e1a2e66 38%,#0e1a2ed6 68%,#081322f7)}
+.placeFace:before,.placeGrid .countryCard:before{content:'';z-index:-1;background:linear-gradient(180deg,#10222700 24%,#10222750 43%,#102227c4 64%,#0b181bf7 100%)}
+.placeGrid .countryCard:before{background:linear-gradient(180deg,#10222700 16%,#10222766 38%,#102227d6 68%,#0b181bf7)}
 .placeGrid .countryCard[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 10px 25px -12px #00000088}
 .placeGrid .countryCard[aria-pressed=true]:after{content:'✓';font:700 16px/28px Onest,system-ui,sans-serif;position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--hi);color:var(--ink)}
 .nation{display:flex;flex-direction:column;align-items:center;gap:9px;font:400 clamp(17px,10cqw,26px)/1.17 Onest;letter-spacing:.035em;text-transform:uppercase;text-shadow:0 2px 8px #0009;text-wrap:balance;overflow-wrap:anywhere;width:98%}

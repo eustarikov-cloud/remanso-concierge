@@ -11,9 +11,9 @@
   // Блок и элемент внутри него, где лежат заголовок и содержимое.
   const blocks = [
     ['#prices', '#prices', false],
+    ['#global', '#global', false],
     ['#realty', '#realty .sheet', true],
     ['#help', '#help > .wrap', false],
-    ['#global', '#global', false],
     ['#how', '#how', false],
     ['#faq', '#faq', false]
   ];

@@ -57,12 +57,12 @@
  #medCountries .countryCard .placeImage{transform:scale(1)}
 }
 #medPanel{min-width:0;margin:12px 0 14px}
-.medTeam{text-decoration:underline;text-decoration-color:#af9047;text-underline-offset:4px}
+.medTeam{text-decoration:underline;text-decoration-color:#bf9e77;text-underline-offset:4px}
 #medPanel>.between{margin-bottom:18px}
 #medTitle{outline:none;text-align:right}
 #medFilters{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
 #medFilters label{min-width:0}
-#medFilters input:focus{outline:2px solid #977119}
+#medFilters input:focus{outline:2px solid #7d6548}
 #medFilters select,#medFilters input{height:52px}
 #medPanel .toggle{max-width:460px}
 #medRows article{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}
@@ -71,7 +71,7 @@
 #medRows summary{display:list-item;cursor:pointer;padding:6px 0;border:0}
 #medRows summary:after{display:none}
 #medRows details{border:none}
-#medRows small{font-weight:700;color:#765915}
+#medRows small{font-weight:700;color:#7d6548}
 .medLinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px;font-size:14px}
 .medRequest{display:flex;align-items:center;gap:8px;flex:none;background:var(--navy);color:white;border-radius:32px;font-size:14px;padding:12px 18px}
 .medRequest:hover{background:var(--ink)}
@@ -96,7 +96,7 @@
 }
 
 /* Окно каталога клиник (#medSheet): широкое окно на компьютере, на телефоне — во весь экран. */
-#medSheet{width:min(1180px,96vw);max-height:92dvh;overflow:auto;background:#0a111d;border-radius:26px}
+#medSheet{width:min(1180px,96vw);max-height:92dvh;overflow:auto;background:#0a1619;border-radius:26px}
 #medSheet .toolbar{background:transparent;justify-content:flex-end;pointer-events:none;padding:14px 14px 0}
 #medSheet .medClose{pointer-events:auto;font:300 27px Onest,system-ui,sans-serif;background:var(--paper);color:var(--ink);border-radius:50%;width:43px;height:43px;text-align:center}
 #medSheet .medSheetBody{padding:0 clamp(20px,3.4vw,48px) clamp(28px,3.4vw,48px);margin-top:-20px}
@@ -109,7 +109,7 @@
 .geoMed{margin-top:26px;padding-top:22px;border-top:1px solid #ffffff17}
 .geoMed h3{font:600 20px/1.2 Onest,system-ui,sans-serif;margin:0 0 14px}
 .geoMedDirs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.geoMedDirs span{padding:7px 12px;border-radius:999px;border:1px solid #dbba6955;color:var(--hi);font-size:13px;font-weight:500}
+.geoMedDirs span{padding:7px 12px;border-radius:999px;border:1px solid #d4bc9a55;color:var(--hi);font-size:13px;font-weight:500}
 .geoMedList{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
 .geoMedList li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 14px;border-radius:14px;background:#ffffff0a}
 .geoMedList b{font-weight:600;font-size:15px}

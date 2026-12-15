@@ -4,14 +4,14 @@
   const number = i => String(i + 1).padStart(2,'0');
   const openIcon = '<span class="openIcon" aria-hidden="true">'+arrow+'</span>';
   // ?v=2 — новые фото услуг (декабрь 2026); номер меняется при замене фото, чтобы браузер не показывал старые из кэша.
-  const svc = name => 'srcset="img/svc/s-'+name+'-900.webp?v=2 900w, img/svc/s-'+name+'-1800.webp?v=2 1800w" sizes="(max-width:650px) 50vw, 380px" src="img/svc/s-'+name+'-900.webp?v=2"';
+  const svc = name => 'srcset="img/svc/s-'+name+'-900.webp?v=3 900w, img/svc/s-'+name+'-1800.webp?v=3 1800w" sizes="(max-width:650px) 50vw, 380px" src="img/svc/s-'+name+'-900.webp?v=3"';
 
   // Услуги под первым экраном. Фото 2480×3312 лежат в img/hd, на сайт идут версии 900 и 1800 px.
   // Куда ведёт карточка: '#раздел' — прокрутка, 'url' — внешний сайт, 'cat'/'service' — окно услуги.
   const subjects = [
-    ['residency', '#prices'], ['realty', '#realty'], ['medicine', '#medicine'],
-    ['travel', 'url', travelUrl], ['jet', 'service', '3-4'], ['car', 'service', '3-0'],
-    ['events', 'cat', '1'], ['help', '#help']
+    // Четыре главных направления (как в презентации), затем туры, перелёты, авто и консьерж.
+    ['residency', '#prices'], ['medicine', '#medicine'], ['finance', '#global'], ['realty', '#realty'],
+    ['travel', 'url', travelUrl], ['jet', 'service', '3-4'], ['car', 'service', '3-0'], ['help', '#help']
   ];
   // Восемь услуг в один ряд: все видны сразу, без листания. Появление карточек — в scroll.js.
   const row = $('.svcRow');
