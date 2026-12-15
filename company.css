@@ -147,3 +147,5 @@ footer .social{margin:0 0 56px}
  .heroLeader figcaption{top:87%;bottom:auto}
  .heroLeader figcaption b{font-size:22px;margin-top:3px}
 }
+/* Телефон: в окне «Международных финансов» видны и хранилище, и подпись договора */
+@media(max-width:850px){.dirPhoto img[src*="s-finance-"]{object-position:50% 66%}}

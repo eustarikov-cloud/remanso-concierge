@@ -4,7 +4,7 @@
   const number = i => String(i + 1).padStart(2,'0');
   const openIcon = '<span class="openIcon" aria-hidden="true">'+arrow+'</span>';
   // Фото и версия кэша — svcPic в app.js; порядок направлений — DIRS там же.
-  // У «Финансов» для карточки отдельный кадр: банк, сейф и доллары стоят выше подписи.
+  // У «Финансов» для карточки свой файл (сейчас тот же кадр: банк, хранилище, подпись договора).
   const svc = name => svcPic(name === 'finance' ? 'finance-card' : name, '(max-width:650px) 50vw, 380px');
 
   // Девять услуг в один ряд: все видны сразу, без листания. Появление карточек — в scroll.js.

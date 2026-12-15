@@ -59,7 +59,7 @@ cases(false);
 const pics=['escort','events','travel','jet','villa','business','docs','security'];
 function animate(el,key){el.classList.remove(key);void el.offsetWidth;el.classList.add(key)}
 // Девять направлений (тексты — L.dirs, названия — T.fan): фото карточки и куда ведёт вторая кнопка окна.
-const svcPic=(name,sizes)=>'srcset="img/svc/s-'+name+'-900.webp?v=13 900w, img/svc/s-'+name+'-1800.webp?v=13 1800w" sizes="'+sizes+'" src="img/svc/s-'+name+'-900.webp?v=13"';
+const svcPic=(name,sizes)=>'srcset="img/svc/s-'+name+'-900.webp?v=16 900w, img/svc/s-'+name+'-1800.webp?v=16 1800w" sizes="'+sizes+'" src="img/svc/s-'+name+'-900.webp?v=16"';
 const DIRS=[['residency','#prices'],['medicine','#medicine'],['realty','#realty'],['finance','#global'],['jet','cat',3],['travel','url'],['car','cat',3],['concierge','#help'],['business','cat',5]];
 function direction(n){
  const d=L.dirs[n],[pic,to,cat]=DIRS[n],more=html(T.dirMore[n]);
