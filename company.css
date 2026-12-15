@@ -1,0 +1,109 @@
+/* О компании: теория пяти флагов, преимущества, слово основателя, окно направления, призыв в подвале.
+   Тексты — i18n (phil*, flags, why, fd*, foot*, dirs). Анимация флагов — scroll.js. */
+#about{padding:clamp(60px,7vw,110px) 0 clamp(30px,4vw,60px);scroll-margin-top:var(--header)}
+.philHead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(40px,6vw,100px);align-items:end}
+.philText p{font-size:17px;line-height:1.6}
+.philText .philBase{margin-top:14px;color:var(--paper)}
+
+/* Услуги: заголовок слева, о платформе справа — чтобы карточки были видны на том же экране */
+@media(min-width:1001px){
+ .fanBand .fanHead{max-width:none;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px clamp(40px,6vw,100px);align-items:end}
+ .fanBand .fanHead p{margin:0;font-size:17px;line-height:1.6}
+}
+/* Пунктов меню стало семь: Telegram в шапке — только значком */
+header nav{gap:clamp(10px,1.25vw,26px);white-space:nowrap}
+html{color-scheme:dark}
+header .msg.plane .flyTx{display:none}
+
+/* Пять флагов: каждый выше предыдущего, древки стоят на одной линии */
+.flags{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);border-bottom:1px solid #ffffff24}
+.flags li{--pole:1;position:relative;padding:0 0 34px 20px;margin-top:calc((5 - var(--n)) * 30px)}
+.flags li:nth-child(1){--n:1}.flags li:nth-child(2){--n:2}.flags li:nth-child(3){--n:3}.flags li:nth-child(4){--n:4}.flags li:nth-child(5){--n:5}
+.flags li:before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.5px;background:linear-gradient(var(--goldHover),#bf9e7759);transform:scaleY(var(--pole));transform-origin:0 100%}
+.flags .cloth{display:flex;align-items:center;width:clamp(86px,8vw,116px);height:clamp(48px,4.4vw,62px);margin-left:-20px;padding-left:18px;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink);background:linear-gradient(95deg,#a98963,#d4bc9a 45%,#bf9e77 70%,#cbb08b);clip-path:polygon(0 0,100% 0,84% 50%,100% 100%,0 100%)}
+.flags h3{margin:22px 0 8px;font-size:clamp(19px,1.6vw,24px)}
+.flags p{font-size:15px;line-height:1.5}
+.philEnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(40px,6vw,100px);align-items:start;margin-top:34px}
+.philEnd strong{font-size:clamp(20px,1.9vw,28px);font-weight:500;line-height:1.3;letter-spacing:-.02em;max-width:20ch;text-wrap:balance;color:var(--hi)}
+.philEnd p{font-size:16px}
+
+/* Этапы: четыре колонки */
+.howLead{margin-top:20px;font-size:17px}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:44px}
+.steps.four h3{font-size:clamp(20px,1.6vw,24px)}
+.steps.four p{font-size:15px;line-height:1.55}
+
+/* Почему Remanso Concierge: список с тонкими линиями */
+.whyList{margin:0}
+.whyList>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 28px;padding:22px 0;border-top:1px solid #ffffff1f}
+.whyList>div:last-child{border-bottom:1px solid #ffffff1f}
+.whyList dt{font-size:clamp(18px,1.45vw,21px);font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--paper)}
+.whyList dd{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
+
+/* Слово основателя */
+.fdText{columns:2;column-gap:clamp(40px,6vw,100px);margin-top:clamp(28px,3.4vw,48px)}
+.fdText p{max-width:none;margin:0 0 18px;font-size:17px;line-height:1.65;break-inside:avoid}
+.fdEnd{margin-top:22px;padding-top:26px;border-top:1px solid #bf9e7766;max-width:none;display:flex;justify-content:space-between;align-items:baseline;gap:14px 40px;font-size:clamp(20px,1.9vw,28px);font-weight:500;line-height:1.3;letter-spacing:-.02em;color:var(--paper)}
+.fdEnd cite{flex:none;font-style:normal;font-size:15px;font-weight:400;letter-spacing:0;color:var(--hi)}
+
+/* Окно направления: фото слева, текст справа */
+.dirDialog{width:min(1080px,94vw)}
+.dirDialog #content{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1fr);gap:clamp(26px,3.4vw,48px);align-items:start}
+.dirPhoto{margin:0;position:sticky;top:68px;height:calc(88dvh - 110px);max-height:700px;border-radius:18px;overflow:hidden;background:#102227}
+.dirPhoto img{display:block;width:100%;height:100%;object-fit:cover}
+.dirDialog #content h2{font-size:clamp(27px,2.7vw,38px);line-height:1.12;margin-bottom:20px}
+.dirDialog #content p{font-size:16px;line-height:1.6;margin-bottom:14px;max-width:62ch}
+.dirDialog #content h3{margin:26px 0 12px;font-size:19px;color:var(--hi)}
+.dirDialog #content .dirList{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 24px}
+.dirDialog #content .dirList li{margin:0;display:flex;gap:11px;font-size:15px;line-height:1.4}
+.dirList li:before{content:'';flex:none;width:10px;height:5px;margin-top:6px;border-left:1.5px solid var(--hi);border-bottom:1.5px solid var(--hi);rotate:-45deg}
+.dirDialog #content .dirEnd{margin:20px 0 6px;font-size:18px;font-weight:500;line-height:1.45;color:var(--paper)}
+.dirActions{display:flex;flex-wrap:wrap;gap:12px}
+.dirDialog #content .dirActions>*{flex:1 1 230px;width:auto;margin-top:14px;text-align:center}
+
+/* Подвал: призыв и девиз */
+footer .footCta{margin:30px 0 4px}
+.footLead+.footLead{margin-top:8px}
+.slogan{max-width:none;margin:8px 0 34px;font-size:clamp(22px,3.1vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:#f0eae38c}
+.slogan span{color:var(--hi)}
+.heroSub{max-width:none}
+
+@media(max-width:1120px){
+ .steps.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}
+}
+@media(max-width:850px){
+ .philHead,.philEnd{grid-template-columns:1fr}
+ /* Телефон и планшет: одно древко, пять флагов друг под другом */
+ .flags{grid-template-columns:1fr;gap:0;border-bottom:0}
+ .flags li{margin-top:0;padding:0 0 26px 20px}
+ .flags li:last-child{padding-bottom:4px}
+ .flags .cloth{width:84px;height:42px;font-size:16px}
+ .flags h3{margin:12px 0 4px;font-size:20px}
+ .fdText{columns:1}
+ .fdEnd{flex-direction:column}
+ .dirDialog{width:100%}
+ .dirDialog #content{display:block}
+ .dirPhoto{position:static;height:auto;aspect-ratio:4/3;margin-bottom:22px;border-radius:16px}
+ .dirPhoto img{object-position:50% 42%}
+}
+@media(max-width:700px){
+ #about{padding:0}
+ #about>.wrap{width:min(1260px,100% - 2 * var(--pad))}
+ .steps.four{grid-template-columns:1fr;gap:26px;margin-top:26px}
+ .philText p,.howLead,.fdText p{font-size:15px}
+ .whyList>div{grid-template-columns:1fr;padding:16px 0}
+ .whyList dd{font-size:15px}
+ .dirDialog #content .dirList{grid-template-columns:1fr}
+ .dirDialog #content .dirActions>*{flex-basis:100%;margin-top:4px}
+ .philEnd{margin-top:26px}
+}
+
+/* Телефон: фото услуги прижато к верху и растворяется к подписи, чтобы текст не закрывал людей, машину и доллары */
+@media(max-width:700px){
+ .svcRow .scard{aspect-ratio:2/3}
+ .svcRow .scard img{height:84%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+ /* Девятая карточка занимает всю ширину, чтобы в сетке не оставалось пустого места */
+ .svcRow .scard:last-child{grid-column:1/-1;aspect-ratio:3/2}
+ .svcRow .scard:last-child img{object-position:50% 46%}
+ .actions{gap:5px}
+}

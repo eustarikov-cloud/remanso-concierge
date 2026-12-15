@@ -58,6 +58,16 @@ function cases(expanded){
 cases(false);
 const pics=['escort','events','travel','jet','villa','business','docs','security'];
 function animate(el,key){el.classList.remove(key);void el.offsetWidth;el.classList.add(key)}
+// Девять направлений (тексты — L.dirs, названия — T.fan): фото карточки и куда ведёт вторая кнопка окна.
+const svcPic=(name,sizes)=>'srcset="img/svc/s-'+name+'-900.webp?v=13 900w, img/svc/s-'+name+'-1800.webp?v=13 1800w" sizes="'+sizes+'" src="img/svc/s-'+name+'-900.webp?v=13"';
+const DIRS=[['residency','#prices'],['medicine','#medicine'],['realty','#realty'],['finance','#global'],['jet','cat',3],['travel','url'],['car','cat',3],['concierge','#help'],['business','cat',5]];
+function direction(n){
+ const d=L.dirs[n],[pic,to,cat]=DIRS[n],more=html(T.dirMore[n]);
+ return {title:d.head,
+  before:'<figure class="dirPhoto"><img alt="" '+svcPic(pic,'(max-width:850px) 100vw, 420px')+'></figure><div class="dirText"><div class="over">'+String(n+1).padStart(2,'0')+' · '+html(T.fan[n])+'</div>',
+  body:d.intro.map(p).join('')+'<h3>'+html(T.dirIncludes)+'</h3><ul class="dirList">'+d.list.map(x=>'<li>'+html(x)+'</li>').join('')+'</ul>'+p(d.note)+'<p class="dirEnd">'+html(d.end)+'</p>'+
+   '<div class="dirActions">'+action(d.btn,T.fan[n])+(to==='cat'?'<button class="outline" data-cat="'+cat+'">'+more+'</button>':to==='url'?'<a class="outline" href="'+travelUrl+'" target="_blank" rel="noopener">'+more+' ↗</a>':'<a class="outline" href="'+to+'">'+more+'</a>')+'</div></div>'};
+}
 const dialog=$('dialog'), content=$('#content');
 let historyStack=[],timer;
 const tgLink='https://t.me/RemansoConciergeBot?start=site_'+L.code;
@@ -70,11 +80,12 @@ function contact(topic,display=topic){
 function show(kind,value,back=false){
  clearTimeout(timer);dialog.classList.remove('closing');
  if(!back){if(historyStack.length)historyStack.at(-1).scroll=dialog.scrollTop;historyStack.push({kind,value,scroll:0})}
- let title='',body='';
+ let title='',body='',before='';
  const n=Number(value);
  switch(kind){
  case 'menu':title=T.menu;body=lines(T.menuRows.map(a=>a[1]==='directory'?row(a[0],'view','directory'):anchor(...a)).join(''))+'<div class="menuLangs">'+$('.lang div').innerHTML+'</div>'+action(T.writeUs,'');break;
  case 'program':({title,body}=countryDetails(value));break;
+ case 'direction':({title,body,before}=direction(n));break;
  case 'directory':
  title=T.chooseService;body='<input type="search" id="search" aria-label="'+html(T.searchService)+'" placeholder="'+html(T.searchPlaceholder)+'"><div id="results" aria-live="polite"></div>'+action(T.otherTask,'');break;
  case 'cat':{
@@ -96,7 +107,8 @@ function show(kind,value,back=false){
  dialog.classList.remove('largePhoto');content.onkeydown=null;
  dialog.classList.toggle('estateDialog',kind==='prop');
  $('#back').hidden=historyStack.length<=1;
- content.innerHTML='<h2 id="title" tabindex="-1">'+html(title)+'</h2>'+body;
+ dialog.classList.toggle('dirDialog',kind==='direction');
+ content.innerHTML=before+'<h2 id="title" tabindex="-1">'+html(title)+'</h2>'+body;
  if(kind==='prop')realty.bind(n,historyStack.at(-1));
  if(kind==='directory'){
    const current=historyStack.at(-1),search=$('#search');
@@ -108,7 +120,7 @@ function show(kind,value,back=false){
  $('#title').focus({preventScroll:true});dialog.scrollTop=historyStack.at(-1).scroll;
 }
 function dismiss(now=false){
- const done=()=>{dialog.close();content.onkeydown=null;dialog.classList.remove('estateDialog','largePhoto');historyStack=[];dialog.classList.remove('closing')};
+ const done=()=>{dialog.close();content.onkeydown=null;dialog.classList.remove('estateDialog','largePhoto','dirDialog');historyStack=[];dialog.classList.remove('closing')};
  clearTimeout(timer);
  if(now||reduced.matches)return done();
  dialog.classList.add('closing');timer=setTimeout(done,165);

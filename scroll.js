@@ -21,8 +21,8 @@
 
     // Услуги: карточки влетают из разных углов в 3D — с поворотом, размытием и разгоном,
     // фото внутри «открывается шторкой» с разных сторон, затем проявляется подпись.
-    // На компьютере — весь ряд сразу, на телефоне — по рядам сетки 2 × 4, левая карточка слева, правая справа.
-    const corners = [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [1, 1], [-1, 1], [1, -1]];
+    // На компьютере — весь ряд сразу, на телефоне — по рядам сетки в 2 колонки, левая карточка слева, правая справа.
+    const corners = [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
     const shutters = ['inset(100% 0% 0% 0%)', 'inset(0% 0% 100% 0%)', 'inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 100%)'];
     // У фото и карточек есть CSS-переходы для наведения; на время анимации их выключаем, иначе GSAP «вязнет».
     const quiet = els => { els.forEach(el => el.style.transition = 'none'); return () => els.forEach(el => el.style.transition = ''); };
@@ -47,6 +47,12 @@
     gsap.set(svcCards, {opacity: 0});
     if (narrow) ST.batch(svcCards, {start: 'top 92%', once: true, onEnter: els => flyIn(els, svcIdx)});
     else ST.create({trigger: '.svcRow', start: 'top 80%', once: true, onEnter: () => flyIn(svcCards, svcIdx)});
+
+    // Теория пяти флагов: древки вырастают снизу, полотнища разворачиваются от древка, следом текст.
+    gsap.timeline({scrollTrigger: {trigger: '.flags', start: 'top 78%', once: true}})
+      .from('.flags li', {'--pole': 0, duration: 1.1, ease: 'expo.out', stagger: .12})
+      .from('.flags .cloth', {scaleX: 0, skewY: -8, transformOrigin: '0% 50%', duration: 1, ease: 'expo.out', stagger: .12, clearProps: 'transform'}, '<.25')
+      .from('.flags h3, .flags p', {y: 18, opacity: 0, duration: .8, ease: 'power3.out', stagger: .06, clearProps: 'transform,opacity'}, '<.2');
 
     // Страны: карточки переворачиваются из глубины — левые слева, правые справа, фото приближается,
     // название и подпись от руки выезжают следом.
@@ -86,11 +92,11 @@
     document.addEventListener('programs:drawn', onProgramsDrawn);
 
     // Подписи и заголовки разделов поднимаются, когда доходят до экрана.
-    gsap.utils.toArray('.fanHead > *, main .block .over, main .block h2, .split > button, .lead > button, .estateHead > *, .estateFilters, .caribbean, .rules, footer h2, footer .over').forEach(el =>
+    gsap.utils.toArray('.fanHead > *, main .block .over, main .block h2, .split > button, .lead > button, .estateHead > *, .estateFilters, .caribbean, .rules, footer h2, footer .over, .philHead > *, .philEnd > *, .howLead, .fdText > p, .fdEnd').forEach(el =>
       gsap.from(el, {y: rise, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 90%', once: true}}));
 
     // Карточки появляются группами, по рядам.
-    ST.batch('#categories .direction, .steps article, #questions details, #cases .lines > *', {
+    ST.batch('#categories .direction, .steps article, .whyList > div, #questions details, #cases .lines > *', {
       start: 'top 92%', once: true,
       onEnter: els => gsap.from(els, {y: rise, opacity: 0, stagger: .07, duration: .9, ease: 'power3.out', overwrite: true})
     });

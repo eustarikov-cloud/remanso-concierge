@@ -1,14 +1,14 @@
-/* Блок «Наши услуги»: 8 карточек сразу на одном экране, без листания.
+/* Блок «Наши услуги»: 9 карточек сразу на одном экране, без листания.
    Компьютер — один ряд на всю ширину, при наведении карточка плавно расширяется.
-   Планшет — 4 × 2, телефон — 2 × 4. Появление карточек под разными углами — в scroll.js. */
+   Планшет — 3 × 3, телефон — 2 колонки, последняя карточка во всю ширину. Появление карточек под разными углами — в scroll.js. */
 .fanBand .fanHead{max-width:760px;margin-bottom:clamp(30px,3.4vw,50px)}
-.svcRow{display:flex;gap:clamp(8px,.9vw,14px);height:clamp(360px,52svh,500px)}
+.svcRow{display:flex;gap:clamp(8px,.65vw,14px);height:clamp(360px,52svh,500px)}
 .scard{position:relative;flex:1 1 0;min-width:0;border-radius:20px;text-align:left;color:var(--paper);transition:flex-grow .7s var(--ease),transform .5s var(--ease)}
 .scard .print{transform:none;box-shadow:0 18px 44px -16px #000c,0 0 0 1px #ffffff1f}
 .scard img{object-position:50% 50%;transition:transform 1.2s var(--ease),filter .6s}
-.scard .print:before{background:linear-gradient(180deg,#050a0b66,transparent 30%,transparent 48%,#050a0bf2 100%)}
+.scard .print:before{background:linear-gradient(180deg,#050a0bb8,transparent 22%,transparent 48%,#050a0bf2 100%)}
 .scard .edition{left:12px;top:14px;font-size:11px;letter-spacing:.14em;color:var(--hi)}
-.scard .caption{left:12px;right:12px;bottom:16px;max-width:none;font-size:clamp(13px,1vw,18px);line-height:1.2;font-weight:500;letter-spacing:0;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.scard .caption{left:9px;right:1px;bottom:16px;max-width:none;font-size:clamp(10px,.9vw,13.2px);line-height:1.2;font-weight:500;letter-spacing:-.015em;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 /* Стрелка без кружка: тонкая золотая, сразу после названия */
 .scard .go{display:inline-block;width:.9em;height:.9em;margin-left:.35em;vertical-align:-.08em;color:var(--hi);stroke-width:1.6;transition:translate .5s var(--ease),opacity .4s}
 .scard .go.external{rotate:-45deg}
@@ -21,12 +21,12 @@
 .scard:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 @media (hover:hover) and (min-width:1101px){
  .svcRow:hover .scard img{filter:brightness(.7) saturate(.85)}
- .svcRow .scard:hover{flex-grow:2.1}
+ .svcRow .scard:hover{flex-grow:1.6}
  .svcRow .scard:hover img{filter:none;transform:scale(1.05)}
  .svcRow .scard:hover{translate:0 -8px}
  .svcRow .scard:hover .print{box-shadow:0 34px 60px -22px #000,0 0 0 1px #d4bc9a80}
  .scard:hover .go{translate:.3em 0}
- .scard:hover .caption{font-size:clamp(17px,1.35vw,23px)}
+ .scard:hover .caption{left:12px;right:8px;font-size:clamp(15px,1.2vw,22px);letter-spacing:0}
 }
 @media (hover:hover) and (max-width:1100px){
  .scard:hover{translate:0 -6px;scale:1.03;z-index:2}
@@ -34,25 +34,27 @@
  .scard:hover .go{translate:.25em 0}
 }
 @media (max-width:1100px){
- .svcRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}
+ .svcRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:auto}
  .scard{aspect-ratio:3/4}
+ .scard .caption{left:14px;right:12px;font-size:16px;letter-spacing:0}
 }
 @media (max-width:700px){
  .fanBand .fanHead{text-align:center;margin-inline:auto}
  .svcRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .scard{aspect-ratio:4/5;border-radius:16px}
  .scard .edition{left:12px;top:12px;font-size:10px}
- .scard .caption{left:12px;right:12px;bottom:12px;font-size:15px}
+ .scard .caption{left:12px;right:12px;bottom:12px;font-size:15px;letter-spacing:0}
 }
 /* Узкие карточки: у каждого фото своя точка кадрирования, чтобы главный предмет оставался в кадре */
-.scard[data-i="0"] img{object-position:50% 55%}
+.scard[data-i="0"] img{object-position:46% 55%}
 .scard[data-i="1"] img{object-position:50% 50%}
 .scard[data-i="2"] img{object-position:45% 50%}
-.scard[data-i="3"] img{object-position:40% 50%}
-.scard[data-i="4"] img{object-position:50% 55%}
-.scard[data-i="5"] img{object-position:45% 55%}
-.scard[data-i="6"] img{object-position:40% 55%}
-.scard[data-i="7"] img{object-position:72% 66%}
+.scard[data-i="3"] img{object-position:50% 50%}
+.scard[data-i="4"] img{object-position:45% 55%}
+.scard[data-i="5"] img{object-position:50% 55%}
+.scard[data-i="6"] img{object-position:58% 55%}
+.scard[data-i="7"] img{object-position:46% 50%}
+.scard[data-i="8"] img{object-position:42% 55%}
 @media (prefers-reduced-motion:reduce){.scard,.scard .go{transition:none}.scard.pressed,.scard:hover{scale:none;translate:none}}
 /* Подзаголовок-обещание под названием услуги. На компьютере проявляется при наведении, на планшете и телефоне виден сразу. */
 .scard .tag{display:block;white-space:normal;margin-top:6px;font-size:13px;line-height:1.3;font-weight:400;color:#f0eae3cc;letter-spacing:0;overflow-wrap:normal;hyphens:manual}

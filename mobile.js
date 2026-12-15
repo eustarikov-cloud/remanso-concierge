@@ -10,11 +10,14 @@
   const still = () => !gsap || reduced.matches;
   // Блок и элемент внутри него, где лежат заголовок и содержимое.
   const blocks = [
+    ['#about', '#about > .wrap', false],
     ['#prices', '#prices', false],
     ['#global', '#global', false],
     ['#realty', '#realty .sheet', true],
     ['#help', '#help > .wrap', false],
     ['#how', '#how', false],
+    ['#why', '#why', false],
+    ['#founder', '#founder', false],
     ['#faq', '#faq', false]
   ];
   let built = [];
