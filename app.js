@@ -48,7 +48,7 @@ function searchServices(query){
  }
  $('#results').innerHTML=results?lines(results):p(T.noMatches);
 }
-const {props}=data;
+const props=byCountry(data.props,p=>p.country);
 $('#questions').innerHTML=data.faq.map(([q,a])=>'<details name="faq"><summary>'+html(q)+'</summary>'+p(a)+'</details>').join('');
 $('#globalCases').innerHTML=L.global.map((g,i)=>'<button class="globalCard" data-global="'+i+'"><span class="gTop"><b class="gNum">'+String(i+1).padStart(2,'0')+'</b><small>'+html(g.tag)+'</small></span><strong>'+html(g.title)+'</strong><q>'+html(g.ask)+'</q><span class="gText">'+html(g.text)+'</span><span class="gResult"><em>'+html(T.glResult)+'</em><span>'+html(g.result)+'</span><svg aria-hidden="true"><use href="#arr"/></svg></span></button>').join('');
 function cases(expanded){

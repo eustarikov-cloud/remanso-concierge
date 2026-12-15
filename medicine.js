@@ -1,5 +1,5 @@
 (()=>{
-// Справочник clinics.js (около 600 КБ) загружается только при первом открытии страны.
+// Справочник clinics.js загружается только при первом открытии страны.
 const groups=new Map();
 let loading=null;
 const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)});
@@ -172,7 +172,7 @@ window.clinicPreview=country=>loadCatalog().then(()=>{
  const count=new Map();
  for(const c of list)for(const d of unique([...(c.departments||[]),...c.doctors.flatMap(specs)]))count.set(d,(count.get(d)||0)+1);
  const dirs=[...count].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
- const top=[...list].filter(c=>!c.demo).sort((a,b)=>b.doctors.length-a.doctors.length).slice(0,3);
+ const top=list.filter(c=>!c.demo).slice(0,3);
  return {dirs,top,total:list.length};
 });
 })();

@@ -26,6 +26,7 @@ const programs=[
    ['cl','2–5 лет','Зависит от основания',[['Общий срок','5 лет']]]
  ]}
 ];
+for(const tab of programs)tab.rows=byCountry(tab.rows,r=>countriesByCode[r[0]]);
 
 function countryDetails(id) {
   const [tab, index]=id.split('-').map(Number), program=programs[tab];

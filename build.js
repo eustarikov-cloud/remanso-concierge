@@ -2,6 +2,7 @@
 // Шаблон: src/page.html. Тексты: i18n/ru.js, en.js, es.js, pt.js.
 // Результат: index.html (русский), en/index.html, es/index.html, pt/index.html и clinics-summary.js.
 'use strict';
+// Порядок стран во всех списках: сначала самые востребованные. Тот же порядок записан в data.js (countryOrder).
 const version = Date.now().toString(36);
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = __dirname;
@@ -12,14 +13,28 @@ const load = file => { const box = {window: {}}; vm.runInNewContext(fs.readFileS
 // Сводка клиник для карточек стран: сам справочник загружается только при открытии страны.
 {
   const box = {};
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'clinics.js'), 'utf8') + ';this.catalog=catalog', box);
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'clinics-full.js'), 'utf8') + ';this.catalog=catalog', box);
+  // На сайте — не больше пяти клиник на страну. Отбор и порядок — clinics-pick.js; страны, которых там нет, идут целиком.
+  // Полный справочник clinics-full.js остаётся у нас и на сайт не выкладывается.
+  const pick = require('./clinics-pick.js');
+  box.catalog = [...new Set(box.catalog.map(c => c.country))].flatMap(country => {
+    const own = box.catalog.filter(c => c.country === country);
+    if (!pick[country]) { if (own.length > 5) throw new Error('Больше пяти клиник без отбора: ' + country); return own; }
+    return pick[country].map(([name, label]) => {
+      const c = own.find(x => x.name === name);
+      if (!c) throw new Error('Нет клиники в справочнике: ' + country + ' — ' + name);
+      return {...c, name: label || c.name};
+    });
+  });
+  fs.writeFileSync(path.join(root, 'clinics.js'), '// Создаётся командой node build.js из clinics-full.js и clinics-pick.js\nconst catalog = ' + JSON.stringify(box.catalog, null, 1) + ';\n');
   const groups = new Map();
   for (const c of box.catalog) {
     const g = groups.get(c.country) || {country: c.country, code: c.code, clinics: 0, doctors: 0};
     g.clinics++; g.doctors += c.doctors.length; groups.set(c.country, g);
   }
-  const priority = ['Бразилия', 'Аргентина', 'Чили'];
-  const list = [...priority.map(n => groups.get(n)).filter(Boolean), ...[...groups.values()].filter(g => !priority.includes(g.country))];
+  const place = {window: {}};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8') + ';this.order=countryOrder', place);
+  const list = [...groups.values()].sort((a, b) => place.order.indexOf(a.country) - place.order.indexOf(b.country));
   fs.writeFileSync(path.join(root, 'clinics-summary.js'), '// Создаётся командой node build.js из clinics.js\nconst clinicSummary=' + JSON.stringify(list) + ';\n');
 }
 
@@ -37,6 +52,11 @@ for (const code of langs) {
     langs: langs.map(l => '<a href="' + (l === 'ru' ? './' : l + '/') + '" hreflang="' + l + '"' + (l === code ? ' aria-current="page"' : '') + '>' + l.toUpperCase() + '</a>').join(''),
     // Карибы: карточки с фото (img/cbi), порядок стран в i18n: kn, gd, dm, ag, lc. Нажатие — вопрос менеджеру об этой стране.
     cbiList: t.cbiCountries.map((c, i) => { const f = ['kn', 'gd', 'dm', 'ag', 'lc'][i]; return '<li><button class="cbiCard" data-contact="' + esc(t.cbiTitle + ' — ' + c) + '"><img alt="" loading="lazy" decoding="async" src="img/cbi/' + f + '-600.webp" srcset="img/cbi/' + f + '-600.webp 600w, img/cbi/' + f + '-1000.webp 1000w" sizes="240px"><span class="cbiNum">' + String(i + 1).padStart(2, '0') + '</span><span class="cbiName">' + esc(c) + '</span></button></li>'; }).join(''),
+    // Кнопки YouTube и Instagram: в «Слове основателя» и в подвале.
+    social: '<div class="social">' + [
+      ['yt', 'https://www.youtube.com/@Baitler-remanso', t.socYt, '@Baitler-remanso', t.socYtGo],
+      ['ig', 'https://www.instagram.com/the_baitler', t.socIg, t.socIgName + ' · @the_baitler', t.socIgGo]
+    ].map(([id, url, title, name, go]) => '<a class="soc ' + id + '" href="' + url + '" target="_blank" rel="noopener noreferrer"><span class="socIc"><svg aria-hidden="true"><use href="#' + id + '"/></svg></span><span class="socTx"><b>' + esc(title) + '</b><span>' + esc(name) + '</span></span><span class="socGo">' + esc(go) + '<svg aria-hidden="true"><use href="#arr"/></svg></span></a>').join('') + '</div>',
     flagsList: t.flags.map(([a, b], i) => '<li><span class="cloth">0' + (i + 1) + '</span><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
     whyList: t.why.map(([a, b]) => '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join(''),
     fdParas: t.fdText.map(x => '<p>' + esc(x) + '</p>').join(''),

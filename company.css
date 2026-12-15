@@ -107,3 +107,33 @@ footer .footCta{margin:30px 0 4px}
  .svcRow .scard:last-child img{object-position:50% 46%}
  .actions{gap:5px}
 }
+
+/* Плашки «Наш YouTube» и «Наш Instagram»: «Слово основателя» и подвал */
+.social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:40px}
+footer .social{margin:0 0 56px}
+.soc{--c:#ff1f3d;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:clamp(16px,1.8vw,26px);padding:clamp(18px,2vw,28px);border-radius:24px;border:1px solid #bf9e7766;background:#0b1a1e;color:var(--paper);transition:border-color .4s,translate .5s var(--ease),box-shadow .5s}
+.soc.ig{--c:#d62f7f}
+.soc:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 150% at 0% 50%,color-mix(in srgb,var(--c) 20%,transparent),transparent 72%),linear-gradient(100deg,transparent 60%,#bf9e771f);opacity:.75;transition:opacity .5s}
+.socIc{flex:none;display:grid;place-items:center;width:clamp(58px,5.4vw,78px);aspect-ratio:1;border-radius:22px;color:#fff;background:linear-gradient(160deg,#ff3a50,#c4001f);box-shadow:0 10px 22px -12px #000c,inset 0 1px 0 #ffffff40}
+.soc.ig .socIc{background:radial-gradient(130% 130% at 20% 110%,#ffc56b 0,#f0573c 35%,#cf2c83 65%,#6b38c9 100%)}
+.socIc svg{width:48%;height:48%;stroke-width:1.8;transition:scale .5s var(--ease)}
+.socTx{min-width:0;display:flex;flex-direction:column;gap:5px}
+.socTx b{font-size:clamp(20px,1.9vw,28px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
+.socTx span{font-size:15px;line-height:1.35;color:#f0eae3cc}
+.socGo{flex:none;display:flex;align-items:center;gap:10px;margin-left:auto;font-size:15px;font-weight:600;color:var(--hi);white-space:nowrap}
+.socGo svg{width:18px;height:18px;rotate:-45deg;transition:translate .5s var(--ease)}
+.soc:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
+@media(hover:hover){
+ .soc:hover{border-color:var(--hi);translate:0 -4px;box-shadow:0 30px 50px -30px #000}
+ .soc:hover:before{opacity:1}
+ .soc:hover .socIc svg{scale:1.12}
+ .soc:hover .socGo svg{translate:3px -3px}
+}
+@media(max-width:1000px){.socGo{font-size:0;gap:0}}
+@media(max-width:700px){.social{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:28px}.soc{border-radius:20px;padding:16px 18px}.socIc{border-radius:17px}footer .social{margin-bottom:40px}.socTx span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.soc,.socIc svg,.socGo svg{transition:none}.soc:hover{translate:none}}
+
+/* Длинные названия стран («Доминиканская Республика») помещаются в узкую карточку */
+.geoCard[data-country="do"]{container-type:size}
+.geoCard[data-country="do"] .geoText b{font-size:min(1em,9.4cqw);letter-spacing:0}
+.geoCard[data-country="do"] .geoText .script{font-size:min(1.5em,15cqw)}

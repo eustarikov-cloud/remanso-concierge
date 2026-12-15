@@ -2,13 +2,13 @@
 // Нажатие на страну открывает окно: программы ВНЖ, объекты и клиники в этой стране.
 (() => {
   // Код, название в данных сайта (на русском), подпись рукописным шрифтом, фото.
-  const geo = [
+  const geo = byCountry([
     ['br', 'Бразилия', 'Brasil'], ['ar', 'Аргентина', 'Argentina'], ['uy', 'Уругвай', 'Uruguay'],
     ['py', 'Парагвай', 'Paraguay'], ['cl', 'Чили', 'Chile'], ['pa', 'Панама', 'Panamá'],
     ['cr', 'Коста-Рика', 'Costa Rica'], ['mx', 'Мексика', 'México'], ['co', 'Колумбия', 'Colombia'],
     ['do', 'Доминиканская Республика', 'Rep. Dominicana'], ['ec', 'Эквадор', 'Ecuador'], ['sv', 'Сальвадор', 'El Salvador'],
     ['gd', 'Гренада', 'Grenada', 'img/po/re-gdlasagesse-1.webp'], ['ae', 'ОАЭ', 'Emirates', 'img/po/re-aeicebeach-1.webp']
-  ].map(([code, ru, script, photo]) => ({code, ru, script, photo: photo || 'img/places/' + code + '.webp', name: tr(ru)}));
+  ], c => c[1]).map(([code, ru, script, photo]) => ({code, ru, script, photo: photo || 'img/places/' + code + '.webp', name: tr(ru)}));
 
   const programsIn = c => programs.flatMap((tab, t) => tab.rows.filter(r => r[0] === c.code).map(r => [t, tr(r[2])]));
   const propsIn = c => props.filter(p => p.country === c.ru);
