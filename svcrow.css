@@ -45,9 +45,9 @@
  .scard .caption{left:12px;right:12px;bottom:12px;font-size:15px}
 }
 /* Узкие карточки: у каждого фото своя точка кадрирования, чтобы главный предмет оставался в кадре */
-.scard[data-i="0"] img{object-position:60% 60%}
-.scard[data-i="1"] img{object-position:68% 50%}
-.scard[data-i="2"] img{object-position:45% 60%}
+.scard[data-i="0"] img{object-position:50% 55%}
+.scard[data-i="1"] img{object-position:50% 50%}
+.scard[data-i="2"] img{object-position:35% 55%}
 .scard[data-i="3"] img{object-position:40% 50%}
 .scard[data-i="4"] img{object-position:62% 40%}
 .scard[data-i="5"] img{object-position:45% 55%}
