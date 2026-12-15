@@ -82,7 +82,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{
 .caribbean ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 /* Страны: при 4 колонках две последние карточки растягиваются на ряд */
 @media(max-width:1120px) and (min-width:601px){
- .geoGrid .geoCard:nth-child(4n+1):nth-last-child(2),.geoGrid .geoCard:nth-child(4n+1):nth-last-child(2)+.geoCard{grid-column:span 2;aspect-ratio:auto}
+ .geoGrid .geoCard:nth-child(4n+1):nth-last-child(2),.geoGrid .geoCard:nth-child(4n+1):nth-last-child(2)+.geoCard{grid-column:span 2;aspect-ratio:3/2}
 }
 /* Кнопки-фильтры на планшете и телефоне — одна строка с прокруткой вбок */
 @media(max-width:850px){

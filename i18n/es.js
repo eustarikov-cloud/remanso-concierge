@@ -31,7 +31,7 @@ window.L = {
   footCta: 'Hablar de mi estrategia',
   footTopic: 'Mi estrategia internacional',
   leaderRole: 'Fundador de la empresa', leaderName: 'Yuri Baitler', fanTitle: 'Una estrategia. Un equipo.|Nueve áreas.', fanLead: 'Remanso Concierge es una plataforma internacional de acompañamiento personal: desde la relocalización internacional y la estructuración de negocios hasta inversiones, inmuebles, soluciones financieras y la organización de la vida en el extranjero.',
-  geoOver: 'Geografía', geoTitle: 'Países|donde trabajamos', geoLead: 'Programas, inmuebles y clínicas de cada país.', geoTags: ['Residencia', 'Inmuebles', 'Clínicas'], geoList: 'Todos los países',
+  geoOver: 'Geografía', geoTitle: 'Países|donde trabajamos', geoLead: 'Programas, inmuebles y clínicas de cada país.', geoUae: 'Emiratos Árabes Unidos', geoTags: ['Residencia', 'Inmuebles', 'Clínicas'], geoList: 'Todos los países',
   geoPrograms: 'Programas de residencia y ciudadanía', geoRealty: 'Inmuebles', geoClinics: 'Clínicas', geoMedTitle: 'Medicina', geoMedNone: 'Buscamos clínica y médico a través de nuestros socios.', geoMedAll: 'Todas las clínicas', geoTopic: 'Mudanza y servicios — {country}', geoEmpty: 'Para este país armamos una solución a pedido.', reScript: 'Colección Remanso',
   toManager: 'Hablar con un gestor', managerNote: 'Su gestor personal acuerda con usted la elección y las fechas. Respondemos en una hora.',
   travelSite: 'Viajes en el sitio de Remanso Travel', fanLabel: 'Nuestras áreas', prevService: 'Servicio anterior', nextService: 'Servicio siguiente', fanOf: '{n} de {m}', showCard: 'Mostrar tarjeta',

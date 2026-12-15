@@ -31,7 +31,7 @@ window.L = {
   footCta: 'Discuss my strategy',
   footTopic: 'My international strategy',
   leaderRole: 'Founder of the company', leaderName: 'Yuri Baitler', fanTitle: 'One strategy. One team.|Nine areas.', fanLead: 'Remanso Concierge is an international platform for personal support, from relocation and business structuring to investment, real estate, financial solutions and setting up life abroad.',
-  geoOver: 'Geography', geoTitle: 'Countries|where we work', geoLead: 'Programs, properties and clinics for each country.', geoTags: ['Residency', 'Real estate', 'Clinics'], geoList: 'All countries',
+  geoOver: 'Geography', geoTitle: 'Countries|where we work', geoLead: 'Programs, properties and clinics for each country.', geoUae: 'United Arab Emirates', geoTags: ['Residency', 'Real estate', 'Clinics'], geoList: 'All countries',
   geoPrograms: 'Residency and citizenship programs', geoRealty: 'Properties', geoClinics: 'Clinics', geoMedTitle: 'Medicine', geoMedNone: 'We will find a clinic and a doctor through our partners.', geoMedAll: 'All clinics', geoTopic: 'Relocation and services — {country}', geoEmpty: 'We will put together a solution for this country on request.', reScript: 'Colección Remanso',
   toManager: 'Talk to a manager', managerNote: 'Your personal manager agrees on the choice and dates with you. We reply within an hour.',
   travelSite: 'Trips on the Remanso Travel website', fanLabel: 'What we do', prevService: 'Previous service', nextService: 'Next service', fanOf: '{n} of {m}', showCard: 'Show card',
