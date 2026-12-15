@@ -90,7 +90,7 @@
       gsap.from(el, {y: rise, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 90%', once: true}}));
 
     // Карточки появляются группами, по рядам.
-    ST.batch('#medCountries .countryCard, #categories .direction, .steps article, #questions details, #cases .lines > *', {
+    ST.batch('#categories .direction, .steps article, #questions details, #cases .lines > *', {
       start: 'top 92%', once: true,
       onEnter: els => gsap.from(els, {y: rise, opacity: 0, stagger: .07, duration: .9, ease: 'power3.out', overwrite: true})
     });

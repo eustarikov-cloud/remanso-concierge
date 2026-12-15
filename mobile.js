@@ -12,7 +12,6 @@
   const blocks = [
     ['#prices', '#prices', false],
     ['#realty', '#realty .sheet', true],
-    ['#medicine', '#medicine', false],
     ['#help', '#help > .wrap', false],
     ['#global', '#global', false],
     ['#how', '#how', false],

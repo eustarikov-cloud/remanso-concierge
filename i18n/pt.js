@@ -4,7 +4,7 @@ window.L = {
  t: {
   leaderRole: 'Diretor da Remanso Concierge', fanTitle: 'Oito serviços,|um só gestor', fanLead: 'Escolha um serviço.',
   geoOver: 'Geografia', geoTitle: 'Países|onde atuamos', geoLead: 'Programas, imóveis e clínicas de cada país.', geoTags: ['Residência', 'Imóveis', 'Clínicas'], geoList: 'Todos os países',
-  geoPrograms: 'Programas de residência e cidadania', geoRealty: 'Imóveis', geoClinics: 'Clínicas', geoTopic: 'Mudança e serviços — {country}', geoEmpty: 'Para este país montamos uma solução sob pedido.', reScript: 'Colección Remanso',
+  geoPrograms: 'Programas de residência e cidadania', geoRealty: 'Imóveis', geoClinics: 'Clínicas', geoMedTitle: 'Medicina', geoMedNone: 'Encontramos clínica e médico com nossos parceiros.', geoMedAll: 'Todas as clínicas', geoTopic: 'Mudança e serviços — {country}', geoEmpty: 'Para este país montamos uma solução sob pedido.', reScript: 'Colección Remanso',
   toManager: 'Falar com um gerente', managerNote: 'Seu gestor pessoal combina a escolha e as datas com você. Respondemos em até uma hora.',
   travelSite: 'Viagens no site da Remanso Travel', fanLabel: 'Nossos serviços', prevService: 'Serviço anterior', nextService: 'Próximo serviço', fanOf: '{n} de {m}', showCard: 'Mostrar cartão',
   fan: ['Residência e cidadania', 'Imóveis', 'Saúde', 'Viagens', 'Voos privados', 'Carros com motorista', 'Eventos privados', 'Ajuda 24/7'],
@@ -41,7 +41,7 @@ window.L = {
   buyRows: [['Documentos do comprador', 'Documentos para comprar imóvel'], ['Panorama do mercado e preços', 'Panorama do mercado imobiliário'], ['Imóveis comerciais e terrenos', 'Imóveis comerciais e terrenos']],
   medOver: 'Saúde na América Latina', medTitle: 'Clínicas|e médicos', medTopic: 'Ajuda para escolher clínica', medCta: 'Encontrar uma clínica',
   medLead: 'Escolha um país. Agendamento, traslado e intérprete na consulta ficam conosco.',
-  medPopular: ['Odontologia', 'Cirurgia plástica', 'Parto', 'Check-up', 'Fertilidade', 'Cirurgia bariátrica'],
+  medPopular: ['Odontologia', 'Cirurgia plástica', 'Parto', 'Check-up', 'FIV'],
   medBack: 'Todos os países', medClinics: 'Clínicas', medDoctors: 'Médicos', medSearch: 'Buscar', medCity: 'Cidade', medField: 'Especialidade', reset: 'Limpar', showMore: 'Ver mais',
   allCities: 'Todas as cidades', allFields: 'Todas', found: 'Encontrados: ', medSearchClinic: 'Clínica ou procedimento', medSearchDoctor: 'Sobrenome ou clínica',
   medNothing: 'Nada encontrado. Altere os filtros ou fale conosco.', medAssign: 'Pedir a busca', medPick: 'Busca de especialista',

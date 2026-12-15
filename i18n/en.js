@@ -4,7 +4,7 @@ window.L = {
  t: {
   leaderRole: 'Head of Remanso Concierge', fanTitle: 'Eight services,|one manager', fanLead: 'Pick a service.',
   geoOver: 'Geography', geoTitle: 'Countries|where we work', geoLead: 'Programs, properties and clinics for each country.', geoTags: ['Residency', 'Real estate', 'Clinics'], geoList: 'All countries',
-  geoPrograms: 'Residency and citizenship programs', geoRealty: 'Properties', geoClinics: 'Clinics', geoTopic: 'Relocation and services — {country}', geoEmpty: 'We will put together a solution for this country on request.', reScript: 'Colección Remanso',
+  geoPrograms: 'Residency and citizenship programs', geoRealty: 'Properties', geoClinics: 'Clinics', geoMedTitle: 'Medicine', geoMedNone: 'We will find a clinic and a doctor through our partners.', geoMedAll: 'All clinics', geoTopic: 'Relocation and services — {country}', geoEmpty: 'We will put together a solution for this country on request.', reScript: 'Colección Remanso',
   toManager: 'Talk to a manager', managerNote: 'Your personal manager agrees on the choice and dates with you. We reply within an hour.',
   travelSite: 'Trips on the Remanso Travel website', fanLabel: 'Our services', prevService: 'Previous service', nextService: 'Next service', fanOf: '{n} of {m}', showCard: 'Show card',
   fan: ['Residency and citizenship', 'Real estate', 'Healthcare', 'Travel', 'Private flights', 'Chauffeured cars', 'Private events', 'Help 24/7'],
@@ -41,7 +41,7 @@ window.L = {
   buyRows: [['Buyer documents', 'Documents for buying property'], ['Market overview and prices', 'Property market overview'], ['Commercial property and land', 'Commercial property and land']],
   medOver: 'Healthcare in Latin America', medTitle: 'Clinics|and doctors', medTopic: 'Help choosing a clinic', medCta: 'Find a clinic',
   medLead: 'Pick a country. Booking, transfer and an interpreter at the visit are on us.',
-  medPopular: ['Dentistry', 'Plastic surgery', 'Childbirth', 'Check-up', 'Fertility', 'Bariatric surgery'],
+  medPopular: ['Dentistry', 'Plastic surgery', 'Childbirth', 'Check-up', 'IVF'],
   medBack: 'All countries', medClinics: 'Clinics', medDoctors: 'Doctors', medSearch: 'Search', medCity: 'City', medField: 'Specialty', reset: 'Reset', showMore: 'Show more',
   allCities: 'All cities', allFields: 'All', found: 'Found: ', medSearchClinic: 'Clinic or procedure', medSearchDoctor: 'Surname or clinic',
   medNothing: 'Nothing matches your search. Change the filters or message us.', medAssign: 'Ask us to find one', medPick: 'Specialist search',

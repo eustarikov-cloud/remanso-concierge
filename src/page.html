@@ -88,8 +88,7 @@
 <section id="realty" class="paper"><div class="sheet dark">
 <div class="wrap estateHead">
 <div class="estateIntro"><div class="over">{{reOver}}</div><h2>{{reTitle}}</h2><p>{{reLead}}</p></div>
-<div class="reActions"><button class="text" data-contact="{{reTopic}}">{{reCta}} <svg><use href="#arr"/></svg></button>
-<button class="text" data-view="propertyHelp">{{reHow}} <svg><use href="#arr"/></svg></button></div>
+<div class="reActions"><button class="text" data-contact="{{reTopic}}">{{reCta}} <svg><use href="#arr"/></svg></button></div>
 </div>
 <div class="wrap estateFilters">
 <div class="reTabs" id="reCountry" role="group" aria-label="{{reCountry}}"></div>
@@ -98,28 +97,6 @@
 <div class="wrap"><div id="listings" class="estateGrid"></div>
 <button class="text estateMore" id="reMore" hidden>{{showMore}} <span></span></button></div>
 </div></section>
-<div class="wrap">
-<section class="block" id="medicine">
-<div class="split"><div><div class="over">{{medOver}}</div><h2>{{medTitle}}</h2></div><button class="text" data-contact="{{medTopic}}">{{medCta}} <svg><use href="#arr"/></svg></button></div>
-<p class="sectionLead">{{medLead}}</p>
-<div class="chips light" id="medPopular">{{medChips}}</div>
-<div id="medBrowse">
-<div id="medCountries" class="placeGrid"></div>
-</div>
-<div id="medPanel" hidden>
-<div class="between"><button class="text" id="medBack">← {{medBack}}</button><h3 id="medTitle" tabindex="-1"></h3></div>
-<div class="float med">
-<div class="toggle"><button data-med="clinic" aria-pressed="true">{{medClinics}}</button><button data-med="doctor" aria-pressed="false">{{medDoctors}}</button></div>
-<div id="medFilters">
-<label>{{medSearch}}<input id="medSearch" type="search" autocomplete="off" maxlength="100"></label>
-<label>{{medCity}}<select id="medCity"></select></label>
-<label>{{medField}}<select id="medField"></select></label>
-</div>
-<div class="between"><p id="medCount" aria-live="polite"></p><button id="medReset" class="text">{{reset}}</button></div>
-<div id="medRows"></div><button id="medMore" class="outline">{{showMore}}</button>
-</div></div>
-</section>
-</div>
 <section class="dark help" id="help"><div class="wrap pair">
 <div class="lead"><div class="over">{{helpOver}}</div><h2>{{helpTitle}}</h2><p>{{helpLead}}</p>
 <button class="primary" data-contact="{{helpTopic}}">{{helpCta}} <svg><use href="#arr"/></svg></button></div>
@@ -147,4 +124,27 @@
 <div class="foot"><span>© Remanso Concierge</span><button data-view="legal">{{legal}}</button><a href="tel:+5548991247740">+55 48 99124-7740</a><a href="#top">{{toTop}} ↑</a></div></div></footer>
 <div class="dock" aria-label="{{dockLabel}}"><a class="fly" href="{{wa}}" target="_blank" rel="noopener noreferrer"><span class="flyIc"><span class="flyIn"><svg><use href="#wa"/></svg></span></span><span class="flyTx">WhatsApp</span></a><a class="fly plane" href="{{tg}}" target="_blank" rel="noopener noreferrer"><span class="flyIc"><span class="flyIn"><svg><use href="#plane"/></svg></span></span><span class="flyTx">Telegram</span></a></div>
 <dialog aria-labelledby="title"><div class="toolbar"><button id="back">← {{back}}</button><button id="close" aria-label="{{close}}">×</button></div><div id="content"></div></dialog>
+<!-- Каталог клиник: открывается из карточки «Медицина», меню и окна страны (medicine.js). -->
+<dialog id="medSheet" aria-labelledby="medSheetTitle"><div class="toolbar"><button class="medClose" aria-label="{{close}}">×</button></div>
+<section id="medicine" class="medSheetBody">
+<div class="split"><div><div class="over">{{medOver}}</div><h2 id="medSheetTitle">{{medTitle}}</h2></div><button class="text" data-contact="{{medTopic}}">{{medCta}} <svg><use href="#arr"/></svg></button></div>
+<p class="sectionLead">{{medLead}}</p>
+<div class="chips light" id="medPopular">{{medChips}}</div>
+<div id="medBrowse">
+<div id="medCountries" class="placeGrid"></div>
+</div>
+<div id="medPanel" hidden>
+<div class="between"><button class="text" id="medBack">← {{medBack}}</button><h3 id="medTitle" tabindex="-1"></h3></div>
+<div class="float med">
+<div class="toggle"><button data-med="clinic" aria-pressed="true">{{medClinics}}</button><button data-med="doctor" aria-pressed="false">{{medDoctors}}</button></div>
+<div id="medFilters">
+<label>{{medSearch}}<input id="medSearch" type="search" autocomplete="off" maxlength="100"></label>
+<label>{{medCity}}<select id="medCity"></select></label>
+<label>{{medField}}<select id="medField"></select></label>
+</div>
+<div class="between"><p id="medCount" aria-live="polite"></p><button id="medReset" class="text">{{reset}}</button></div>
+<div id="medRows"></div><button id="medMore" class="outline">{{showMore}}</button>
+</div></div>
+</section>
+</dialog>
 </body></html>

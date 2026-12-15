@@ -4,7 +4,7 @@ window.L = {
  t: {
   leaderRole: 'Director de Remanso Concierge', fanTitle: 'Ocho servicios,|un solo gestor', fanLead: 'Elija un servicio.',
   geoOver: 'Geografía', geoTitle: 'Países|donde trabajamos', geoLead: 'Programas, inmuebles y clínicas de cada país.', geoTags: ['Residencia', 'Inmuebles', 'Clínicas'], geoList: 'Todos los países',
-  geoPrograms: 'Programas de residencia y ciudadanía', geoRealty: 'Inmuebles', geoClinics: 'Clínicas', geoTopic: 'Mudanza y servicios — {country}', geoEmpty: 'Para este país armamos una solución a pedido.', reScript: 'Colección Remanso',
+  geoPrograms: 'Programas de residencia y ciudadanía', geoRealty: 'Inmuebles', geoClinics: 'Clínicas', geoMedTitle: 'Medicina', geoMedNone: 'Buscamos clínica y médico a través de nuestros socios.', geoMedAll: 'Todas las clínicas', geoTopic: 'Mudanza y servicios — {country}', geoEmpty: 'Para este país armamos una solución a pedido.', reScript: 'Colección Remanso',
   toManager: 'Hablar con un gestor', managerNote: 'Su gestor personal acuerda con usted la elección y las fechas. Respondemos en una hora.',
   travelSite: 'Viajes en el sitio de Remanso Travel', fanLabel: 'Nuestros servicios', prevService: 'Servicio anterior', nextService: 'Servicio siguiente', fanOf: '{n} de {m}', showCard: 'Mostrar tarjeta',
   fan: ['Residencia y ciudadanía', 'Inmuebles', 'Salud', 'Viajes', 'Vuelos privados', 'Autos con chofer', 'Eventos privados', 'Ayuda 24/7'],
@@ -41,7 +41,7 @@ window.L = {
   buyRows: [['Documentos del comprador', 'Documentos para comprar un inmueble'], ['Panorama del mercado y precios', 'Panorama del mercado inmobiliario'], ['Locales comerciales y terrenos', 'Inmuebles comerciales y terrenos']],
   medOver: 'Salud en América Latina', medTitle: 'Clínicas|y médicos', medTopic: 'Ayuda para elegir clínica', medCta: 'Encontrar una clínica',
   medLead: 'Elija un país. Cita, traslado e intérprete en la consulta corren por nuestra cuenta.',
-  medPopular: ['Odontología', 'Cirugía plástica', 'Parto', 'Chequeo', 'Fertilidad', 'Cirugía bariátrica'],
+  medPopular: ['Odontología', 'Cirugía plástica', 'Parto', 'Chequeo', 'FIV'],
   medBack: 'Todos los países', medClinics: 'Clínicas', medDoctors: 'Médicos', medSearch: 'Buscar', medCity: 'Ciudad', medField: 'Especialidad', reset: 'Restablecer', showMore: 'Ver más',
   allCities: 'Todas las ciudades', allFields: 'Todas', found: 'Resultados: ', medSearchClinic: 'Clínica o procedimiento', medSearchDoctor: 'Apellido o clínica',
   medNothing: 'No hay resultados. Cambie los filtros o escríbanos.', medAssign: 'Encargar la búsqueda', medPick: 'Búsqueda de especialista',

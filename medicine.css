@@ -94,3 +94,27 @@
  #medicine .med{padding:16px}
  #medTitle{font-size:clamp(19px,5.7vw,24px);overflow-wrap:anywhere}
 }
+
+/* Окно каталога клиник (#medSheet): широкое окно на компьютере, на телефоне — во весь экран. */
+#medSheet{width:min(1180px,96vw);max-height:92dvh;overflow:auto;background:#0a111d;border-radius:26px}
+#medSheet .toolbar{background:transparent;justify-content:flex-end;pointer-events:none;padding:14px 14px 0}
+#medSheet .medClose{pointer-events:auto;font:300 27px Arial;background:var(--paper);color:var(--ink);border-radius:50%;width:43px;height:43px;text-align:center}
+#medSheet .medSheetBody{padding:0 clamp(20px,3.4vw,48px) clamp(28px,3.4vw,48px);margin-top:-20px}
+#medSheet .medSheetBody h2{outline:0}
+@media(max-width:700px){
+ #medSheet{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ #medSheet .medSheetBody{margin-top:-8px}
+}
+/* Раздел «Медицина» в окне страны */
+.geoMed{margin-top:26px;padding-top:22px;border-top:1px solid #ffffff17}
+.geoMed h3{font:600 20px/1.2 Onest,Arial,sans-serif;margin:0 0 14px}
+.geoMedDirs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.geoMedDirs span{padding:7px 12px;border-radius:999px;border:1px solid #dbba6955;color:var(--hi);font-size:13px;font-weight:500}
+.geoMedList{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.geoMedList li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 14px;border-radius:14px;background:#ffffff0a}
+.geoMedList b{font-weight:600;font-size:15px}
+.geoMedList small{color:#ffffff8c;font-size:13px;white-space:nowrap}
+.geoMedActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+@media(max-width:480px){.geoMedList li{flex-direction:column;gap:2px}}
+#medSheet #medPanel > .between{padding-right:58px}
+@media(max-width:700px){#medSheet #medPanel > .between{padding-right:52px}}

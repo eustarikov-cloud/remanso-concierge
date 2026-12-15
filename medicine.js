@@ -154,4 +154,25 @@ $('#medBack').onclick=closeCountry;
 all('[data-med]').forEach(b=>b.onclick=()=>{byDoc=b.dataset.med==='doctor';setup(true)});
 town.onchange=()=>{teamClinic=null;refreshFields()};field.onchange=()=>render();query.oninput=()=>{teamClinic=null;render()};
 more.onclick=()=>render(true);$('#medReset').onclick=()=>setup();
+// Окно каталога: открывается из меню, карточки «Медицина» и окна страны (сразу на нужной стране).
+const sheet=$('#medSheet');
+window.openMedicine=country=>{
+ if(dialog.open)dismiss(true);
+ if(!sheet.open)sheet.showModal();
+ const i=country?nations.indexOf(country):-1;
+ const card=i>=0&&grid.querySelector('[data-nation="'+i+'"]');
+ if(card){if(card!==selected)card.click()}
+ else{if(selected)closeCountry();sheet.scrollTop=0;$('#medSheetTitle').focus?.({preventScroll:true})}
+};
+$('.medClose').onclick=()=>sheet.close();
+sheet.onclick=e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}};
+// Для окна страны: самые частые направления и несколько клиник этой страны.
+window.clinicPreview=country=>loadCatalog().then(()=>{
+ const list=groups.get(country)||[];
+ const count=new Map();
+ for(const c of list)for(const d of unique([...(c.departments||[]),...c.doctors.flatMap(specs)]))count.set(d,(count.get(d)||0)+1);
+ const dirs=[...count].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+ const top=[...list].filter(c=>!c.demo).sort((a,b)=>b.doctors.length-a.doctors.length).slice(0,3);
+ return {dirs,top,total:list.length};
+});
 })();

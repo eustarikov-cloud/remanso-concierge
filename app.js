@@ -120,7 +120,8 @@ dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();
 document.addEventListener('click',e=>{
  const button=e.target.closest('button,a');if(!button)return;
  if(button.matches('a[href^="#"]')){
-   e.preventDefault();const target=$(button.getAttribute('href'));if(!target)return;if(dialog.open)dismiss(true);
+   e.preventDefault();if(button.getAttribute('href')==='#medicine'){$('.lang')?.removeAttribute('open');return openMedicine()}
+   const target=$(button.getAttribute('href'));if(!target)return;if(dialog.open)dismiss(true);
    $('.lang')?.removeAttribute('open');
    target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView();
    const h=button.getAttribute('href');history.replaceState(null,'',location.pathname+(h==='#top'?'':h));return;

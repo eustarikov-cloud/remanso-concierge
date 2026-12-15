@@ -36,6 +36,7 @@
   function open(i) {
     const [, kind, value] = subjects[i];
     if (kind === 'url') return window.open(value, '_blank', 'noopener');
+    if (kind === '#medicine') return openMedicine();
     if (kind[0] === '#') { const target = $(kind); target.setAttribute('tabindex', '-1'); target.focus({preventScroll: true}); target.scrollIntoView(); return; }
     show(kind, value);
   }
