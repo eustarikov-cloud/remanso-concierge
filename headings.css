@@ -7,7 +7,7 @@
 :root{--hSize:clamp(34px,4.65vw,67px)}
 main section > .wrap h2,main section > h2,main section h2:where(#fanTitle,#geoTitle),
 .fanHead h2,.globeHead h2,.estateIntro h2,main .block h2,.lead h2,.split h2,footer h2{
- font-family:Onest,Arial,sans-serif;font-size:var(--hSize);font-weight:600;line-height:1.04;letter-spacing:-.04em;text-transform:none;text-wrap:balance}
+ font-family:Onest,system-ui,sans-serif;font-size:var(--hSize);font-weight:600;line-height:1.04;letter-spacing:-.04em;text-transform:none;text-wrap:balance}
 h2 .accent{display:block;color:var(--hi)}
 
 /* Подпись над заголовком — только текст, без золотой чёрточки */
@@ -29,6 +29,15 @@ h2 .accent{display:block;color:var(--hi)}
  html[lang=pt] .intro .introCopy h1{font-size:7.9vw}
 }
 /* Позиционирование под заголовком («Ваш family office…») — обычный текст, без мелкой подписи над заголовком. */
-.heroSub{margin:22px 0 0;font:500 clamp(19px,1.6vw,25px)/1.3 Onest,Arial,sans-serif;letter-spacing:-.01em;color:var(--paper);max-width:28ch}
+.heroSub{margin:22px 0 0;font:500 clamp(19px,1.6vw,25px)/1.3 Onest,system-ui,sans-serif;letter-spacing:-.01em;color:var(--paper);max-width:28ch}
 .heroSub + .heroLead{margin-top:14px;color:#ffffffa6}
 @media(max-width:600px){.heroSub{margin-top:16px;font-size:19px}}
+
+/* Правки по проверке дизайна (15.12) */
+/* Логотип: подпись «CONCIERGE» не мельче 11 px, чтобы читалась на любом экране. */
+.brand small{font-size:11px;letter-spacing:.28em;margin-top:7px}
+@media(max-width:600px){.brand small{font-size:11px;letter-spacing:.16em;margin-top:5px}}
+/* Выбранная вкладка ВНЖ: свой золотой фон у кнопки (не только у бегущей подложки), тёмный текст читается всегда. */
+#programTabs button[aria-selected=true]{background:var(--gold);transition:background .35s}
+/* Лист недвижимости: отступы по краям задаёт сам лист. */
+#realty .sheet .wrap{width:min(1260px,100%)}

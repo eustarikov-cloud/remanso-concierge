@@ -14,14 +14,14 @@
  #countries[aria-labelledby="citizenship"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 .countryCard{min-width:0;display:flex;flex-direction:column;align-items:stretch;container-type:inline-size;border-radius:22px;transition:transform .44s var(--ease)}
-.placeFace,.placeGrid .countryCard{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;aspect-ratio:5/8;min-height:262px;background:linear-gradient(145deg,#596a79,var(--navy));color:white;text-align:center;box-shadow:0 8px 22px -16px #10234285;transition:box-shadow .4s,transform .44s var(--ease)}
+.placeFace,.placeGrid .countryCard{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;aspect-ratio:5/8;min-height:262px;background:linear-gradient(145deg,#596a79,var(--navy));color:white;text-align:center;box-shadow:0 8px 22px -16px #00000085;transition:box-shadow .4s,transform .44s var(--ease)}
 .placeGrid .countryCard{aspect-ratio:4/5;width:100%;min-height:235px}
 .placeImage,.placeFace:before,.placeGrid .countryCard:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .placeImage{object-fit:cover;transition:transform .84s var(--ease)}
 .placeFace:before,.placeGrid .countryCard:before{content:'';z-index:-1;background:linear-gradient(180deg,#0e1a2e00 24%,#0e1a2e50 43%,#0e1a2ec4 64%,#081322f7 100%)}
 .placeGrid .countryCard:before{background:linear-gradient(180deg,#0e1a2e00 16%,#0e1a2e66 38%,#0e1a2ed6 68%,#081322f7)}
-.placeGrid .countryCard[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 10px 25px -12px #10234288}
-.placeGrid .countryCard[aria-pressed=true]:after{content:'✓';font:700 16px/28px Arial;position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--hi);color:var(--ink)}
+.placeGrid .countryCard[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 10px 25px -12px #00000088}
+.placeGrid .countryCard[aria-pressed=true]:after{content:'✓';font:700 16px/28px Onest,system-ui,sans-serif;position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--hi);color:var(--ink)}
 .nation{display:flex;flex-direction:column;align-items:center;gap:9px;font:400 clamp(17px,10cqw,26px)/1.17 Onest;letter-spacing:.035em;text-transform:uppercase;text-shadow:0 2px 8px #0009;text-wrap:balance;overflow-wrap:anywhere;width:98%}
 .nation img{width:clamp(22px,12cqw,30px);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px #fff6,0 3px 12px #0004}
 .unit,.placeStats{width:84%;border-top:1px solid #ffffff50;margin:clamp(10px,7cqw,18px) 0 3px;padding-top:clamp(10px,6cqw,16px);font-size:clamp(11px,6.5cqw,14px);line-height:1.4;font-weight:600;color:#edf0f4}
@@ -43,7 +43,7 @@
 @media(hover:hover) and (pointer:fine){
  .countryCard:is(:hover,:focus-visible){transform:translateY(-4px)}
  .countryCard:is(:hover,:focus-visible) .placeImage{transform:scale(1.06)}
- .countryCard:is(:hover,:focus-visible) .placeFace{box-shadow:0 14px 25px -13px #0e1a2e80}
+ .countryCard:is(:hover,:focus-visible) .placeFace{box-shadow:0 14px 25px -13px #00080}
  .countryCard:is(:hover,:focus-visible) svg{transform:none}
 }
 @media(prefers-reduced-motion:no-preference){

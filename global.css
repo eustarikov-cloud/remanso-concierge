@@ -3,9 +3,9 @@
 #global .globalCard{position:relative;overflow:hidden;isolation:isolate;gap:14px;min-height:100%;padding:clamp(22px,2vw,30px);border-radius:22px;background:linear-gradient(165deg,#101a2b 0%,#0a111d 60%,#070b12 100%);border:1px solid #ffffff14;box-shadow:0 30px 60px -40px #000;text-align:left;color:var(--paper);transition:border-color .4s,translate .5s var(--ease),box-shadow .5s}
 #global .globalCard:before{content:'';position:absolute;inset:-1px;z-index:-1;background:radial-gradient(120% 70% at 0% 0%,#dbba6922,transparent 60%);opacity:.7;transition:opacity .5s}
 #global .gTop{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-#global .gNum{font:600 clamp(40px,3.6vw,58px)/.9 Onest,Arial,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #dbba69aa}
+#global .gNum{font:600 clamp(40px,3.6vw,58px)/.9 Onest,system-ui,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #dbba69aa}
 #global .globalCard small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--hi)}
-#global .globalCard strong{font:600 clamp(21px,1.7vw,26px)/1.15 Onest,Arial,sans-serif;letter-spacing:-.02em;margin-top:6px}
+#global .globalCard strong{font:600 clamp(21px,1.7vw,26px)/1.15 Onest,system-ui,sans-serif;letter-spacing:-.02em;margin-top:6px}
 #global .globalCard q{display:block;font-size:15px;line-height:1.45;color:#ffffffd9;padding-left:14px;border-left:2px solid var(--hi);quotes:'«' '»'}
 #global .gText{color:#ffffff8c;font-size:14px;line-height:1.55;font-weight:400;display:block;-webkit-line-clamp:unset;overflow:visible}
 #global .gResult{margin-top:auto;padding-top:16px;border-top:1px solid #ffffff17;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2px 10px;font-size:15px;font-weight:600;color:var(--paper)}

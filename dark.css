@@ -80,8 +80,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{
 .estateGrid .estateFacts span:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* Карибские страны: две колонки, нечётная последняя на всю ширину */
 .caribbean ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.caribbean li{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.caribbean li:last-child:nth-child(odd){grid-column:1/-1}
 /* Страны: при 4 колонках две последние карточки растягиваются на ряд */
 @media(max-width:1120px) and (min-width:601px){
  .geoGrid .geoCard:nth-child(4n+1):nth-last-child(2),.geoGrid .geoCard:nth-child(4n+1):nth-last-child(2)+.geoCard{grid-column:span 2;aspect-ratio:auto}
