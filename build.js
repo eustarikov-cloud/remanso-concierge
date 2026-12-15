@@ -52,7 +52,7 @@ for (const code of langs) {
     langs: langs.map(l => '<a href="' + (l === 'ru' ? './' : l + '/') + '" hreflang="' + l + '"' + (l === code ? ' aria-current="page"' : '') + '>' + l.toUpperCase() + '</a>').join(''),
     // Карибы: карточки с фото (img/cbi), порядок стран в i18n: kn, gd, dm, ag, lc. Нажатие — вопрос менеджеру об этой стране.
     cbiList: t.cbiCountries.map((c, i) => { const f = ['kn', 'gd', 'dm', 'ag', 'lc'][i]; return '<li><button class="cbiCard" data-contact="' + esc(t.cbiTitle + ' — ' + c) + '"><img alt="" loading="lazy" decoding="async" src="img/cbi/' + f + '-600.webp" srcset="img/cbi/' + f + '-600.webp 600w, img/cbi/' + f + '-1000.webp 1000w" sizes="240px"><span class="cbiNum">' + String(i + 1).padStart(2, '0') + '</span><span class="cbiName">' + esc(c) + '</span></button></li>'; }).join(''),
-    // Кнопки YouTube и Instagram: в «Слове основателя» и в подвале.
+    // Плашки YouTube и Instagram в подвале.
     social: '<div class="social">' + [
       ['yt', 'https://www.youtube.com/@Baitler-remanso', t.socYt, '@Baitler-remanso', t.socYtGo],
       ['ig', 'https://www.instagram.com/the_baitler', t.socIg, t.socIgName + ' · @the_baitler', t.socIgGo]

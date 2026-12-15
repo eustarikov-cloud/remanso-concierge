@@ -108,7 +108,7 @@ footer .footCta{margin:30px 0 4px}
  .actions{gap:5px}
 }
 
-/* Плашки «Наш YouTube» и «Наш Instagram»: «Слово основателя» и подвал */
+/* Плашки YouTube и Instagram в подвале */
 .social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:40px}
 footer .social{margin:0 0 56px}
 .soc{--c:#ff1f3d;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:clamp(16px,1.8vw,26px);padding:clamp(18px,2vw,28px);border-radius:24px;border:1px solid #bf9e7766;background:#0b1a1e;color:var(--paper);transition:border-color .4s,translate .5s var(--ease),box-shadow .5s}
