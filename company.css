@@ -119,7 +119,7 @@ footer .social{margin:0 0 56px}
 .socIc svg{width:48%;height:48%;stroke-width:1.8;transition:scale .5s var(--ease)}
 .socTx{min-width:0;display:flex;flex-direction:column;gap:5px}
 .socTx b{font-size:clamp(20px,1.9vw,28px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
-.socTx span{font-size:15px;line-height:1.35;color:#f0eae3cc}
+.socTx span{font-size:15px;line-height:1.35;text-wrap:balance;color:#f0eae3cc}
 .socGo{flex:none;display:flex;align-items:center;gap:10px;margin-left:auto;font-size:15px;font-weight:600;color:var(--hi);white-space:nowrap}
 .socGo svg{width:18px;height:18px;rotate:-45deg;transition:translate .5s var(--ease)}
 .soc:focus-visible{outline:2px solid var(--hi);outline-offset:4px}

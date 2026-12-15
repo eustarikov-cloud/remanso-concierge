@@ -54,7 +54,7 @@ for (const code of langs) {
     cbiList: t.cbiCountries.map((c, i) => { const f = ['kn', 'gd', 'dm', 'ag', 'lc'][i]; return '<li><button class="cbiCard" data-contact="' + esc(t.cbiTitle + ' — ' + c) + '"><img alt="" loading="lazy" decoding="async" src="img/cbi/' + f + '-600.webp" srcset="img/cbi/' + f + '-600.webp 600w, img/cbi/' + f + '-1000.webp 1000w" sizes="240px"><span class="cbiNum">' + String(i + 1).padStart(2, '0') + '</span><span class="cbiName">' + esc(c) + '</span></button></li>'; }).join(''),
     // Плашки YouTube и Instagram в подвале.
     social: '<div class="social">' + [
-      ['yt', 'https://www.youtube.com/@Baitler-remanso', t.socYt, '@Baitler-remanso', t.socYtGo],
+      ['yt', 'https://www.youtube.com/@Baitler-remanso', t.socYt, 'БАЙТЛЕР | REMANSO FAMILY OFFICE', t.socYtGo],
       ['ig', 'https://www.instagram.com/the_baitler', t.socIg, t.socIgName + ' · @the_baitler', t.socIgGo]
     ].map(([id, url, title, name, go]) => '<a class="soc ' + id + '" href="' + url + '" target="_blank" rel="noopener noreferrer"><span class="socIc"><svg aria-hidden="true"><use href="#' + id + '"/></svg></span><span class="socTx"><b>' + esc(title) + '</b><span>' + esc(name) + '</span></span><span class="socGo">' + esc(go) + '<svg aria-hidden="true"><use href="#arr"/></svg></span></a>').join('') + '</div>',
     flagsList: t.flags.map(([a, b], i) => '<li><span class="cloth">0' + (i + 1) + '</span><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
