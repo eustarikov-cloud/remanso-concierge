@@ -1,0 +1,30 @@
+// Короткие термины: страны, подписи программ, типы и статусы объектов.
+// Строка: [русский, английский, испанский, португальский]. Новые подписи в programs.js и data.js добавляйте сюда.
+window.TERMS = [
+ ['Аргентина','Argentina','Argentina','Argentina'], ['Бразилия','Brazil','Brasil','Brasil'], ['Уругвай','Uruguay','Uruguay','Uruguai'],
+ ['Парагвай','Paraguay','Paraguay','Paraguai'], ['Коста-Рика','Costa Rica','Costa Rica','Costa Rica'], ['Чили','Chile','Chile','Chile'],
+ ['Панама','Panama','Panamá','Panamá'], ['Гренада','Grenada','Granada','Granada'], ['ОАЭ','UAE','EAU','Emirados Árabes'],
+ ['Мексика','Mexico','México','México'], ['Колумбия','Colombia','Colombia','Colômbia'], ['Доминиканская Республика','Dominican Republic','República Dominicana','República Dominicana'],
+ ['Эквадор','Ecuador','Ecuador','Equador'], ['Сальвадор','El Salvador','El Salvador','El Salvador'],
+ ['Апартаменты','Apartment','Departamento','Apartamento'], ['Дом / вилла','House / villa','Casa / villa','Casa / vila'], ['Отельный номер','Hotel unit','Unidad hotelera','Unidade hoteleira'],
+ ['Проект','Off-plan','En proyecto','Na planta'], ['Готов','Ready','Terminado','Pronto'], ['Строится','Under construction','En construcción','Em obras'],
+ ['за м²','per m²','por m²','por m²'],
+ ['Сопровождение','Full support','Acompañamiento','Assessoria completa'], ['Временное проживание','Temporary residency','Residencia temporal','Residência temporária'],
+ ['Постоянное проживание','Permanent residency','Residencia permanente','Residência permanente'], ['Основной заявитель','Main applicant','Solicitante principal','Requerente principal'],
+ ['Восстановление лесов','Reforestation','Reforestación','Reflorestamento'], ['Туристические проекты','Tourism projects','Proyectos turísticos','Projetos turísticos'],
+ ['Северные штаты','Northern states','Estados del norte','Estados do Norte'], ['Инвестиции в бизнес','Business investment','Inversión en empresas','Investimento em empresas'],
+ ['Натурализация','Naturalization','Naturalización','Naturalização'], ['Семейный заявитель','Family applicant','Solicitante con familia','Requerente com família'],
+ ['При льготном основании','With a preferential basis','Con causal preferente','Com base preferencial'], ['Зависит от основания','Depends on the basis','Depende de la causal','Depende da base legal'],
+ ['Доход в месяц','Monthly income','Ingreso mensual','Renda mensal'], ['Вариант с депозитом','Deposit option','Opción con depósito','Opção com depósito'],
+ ['Доход на человека','Income per person','Ingreso por persona','Renda por pessoa'], ['Срок ВНЖ','Residency term','Plazo de residencia','Prazo da residência'],
+ ['За иждивенца','Per dependant','Por dependiente','Por dependente'], ['Пассивный доход в месяц','Monthly passive income','Ingreso pasivo mensual','Renda passiva mensal'],
+ ['Недвижимость, Friendly Nations','Real estate, Friendly Nations','Inmuebles, Países Amigos','Imóveis, Países Amigos'], ['Qualified Investor','Qualified Investor','Inversionista Calificado','Investidor Qualificado'],
+ ['Депозит или акции','Deposit or shares','Depósito o acciones','Depósito ou ações'], ['Ценные бумаги','Securities','Valores','Valores mobiliários'], ['Жильё','Housing','Vivienda','Imóvel residencial'],
+ ['Другие регионы','Other regions','Otras regiones','Outras regiões'], ['Рассмотрение','Processing','Trámite','Análise'],
+ ['Земля и недвижимость','Land and real estate','Tierras e inmuebles','Terrenos e imóveis'], ['Акции или бизнес','Shares or business','Acciones o empresa','Ações ou empresa'],
+ ['Налоговое резидентство','Tax residency','Residencia fiscal','Residência fiscal'], ['Проживание','Residence','Residencia','Residência'],
+ ['Другие основания','Other grounds','Otras causales','Outras bases'], ['Общий срок','Standard term','Plazo general','Prazo geral'],
+ ['2 года','2 years','2 años','2 anos'], ['24 месяца','24 months','24 meses','24 meses'], ['от 3 лет','from 3 years','desde 3 años','a partir de 3 anos'],
+ ['5 лет','5 years','5 años','5 anos'], ['от 1 года','from 1 year','desde 1 año','a partir de 1 ano'], ['4 года','4 years','4 años','4 anos'],
+ ['7 лет','7 years','7 años','7 anos'], ['2–5 лет','2–5 years','2–5 años','2–5 anos'], ['2–4 месяца','2–4 months','2–4 meses','2–4 meses']
+];

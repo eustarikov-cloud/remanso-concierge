@@ -1,0 +1,28 @@
+/* Телефон: блоки страницы — раскрывающиеся списки (логика в mobile.js).
+   Свёрнутый блок — одна строка: золотая подпись, заголовок и «+» справа. */
+@media(max-width:700px){
+ /* !important: у отдельных блоков (#prices, #how) свои отступы с id-селекторами */
+ main .mSec,#realty.mSec .sheet{margin-block:0!important;padding-block:0!important}
+ main .mSec{border-top:1px solid #ffffff14}
+ #realty.mSec .sheet{border-top:0}
+ .mHead{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:24px 0}
+ .mHead .over{grid-column:1;margin:0}
+ .mHead h2{grid-column:1;font-size:clamp(26px,7.4vw,32px)!important;margin:0}
+ .mHead h2 .accent{display:inline}
+ .mToggle{grid-column:2;grid-row:1/span 2;position:static;width:44px;height:44px;border-radius:50%;border:1px solid #dbba6966;display:grid;place-items:center;transition:background .4s,border-color .4s}
+ /* Нажимается вся строка заголовка */
+ .mToggle:after{content:'';position:absolute;inset:0}
+ .mToggle span,.mToggle span:before{display:block;width:14px;height:1.5px;background:var(--hi);transition:rotate .5s var(--ease),background .4s}
+ .mToggle span{position:relative}
+ .mToggle span:before{content:'';position:absolute;inset:0;rotate:90deg}
+ .mToggle[aria-expanded=true]{background:var(--hi);border-color:var(--hi)}
+ .mToggle[aria-expanded=true] span{rotate:180deg;background:var(--ink)}
+ .mToggle[aria-expanded=true] span:before{rotate:0deg;background:var(--ink)}
+ .mToggle:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+ .mBody{overflow:clip;padding-bottom:40px}
+ .mBody > :first-child{margin-top:0}
+ /* У секций со своей разметкой — без лишних отступов сверху внутри */
+ .mBody .fanHead,.mBody .globeHead,.mBody .estateHead,.mBody .split,.mBody .lead{margin-top:0}
+ #help.mSec .wrap.pair{display:block}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.mToggle,.mToggle span,.mToggle span:before{transition:none}}

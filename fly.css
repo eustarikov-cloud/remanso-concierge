@@ -1,0 +1,38 @@
+/*
+ From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/smart-moth-68
+ MIT License, Copyright (c) adamgiebl (Adam Giebl)
+
+ Анимированные кнопки связи (WhatsApp, Telegram). Цвета и форма берутся
+ из классов сайта (.primary, .outline, .msg, .dock a); здесь только движение:
+ при наведении значок уезжает в центр кнопки, увеличивается и «парит»,
+ а надпись улетает вправо. Сдвиг до центра считает fly.js (--fly-x).
+*/
+.fly{position:relative;overflow:hidden;isolation:isolate}
+.fly .flyIc{display:block;flex:none}
+.fly .flyIn{display:block}
+/* Официальные значки WhatsApp и Telegram (Simple Icons, CC0): во всех кнопках одного размера */
+.fly .flyIc svg{display:block;width:20px;height:20px;transform-origin:center center;transition:transform .3s ease-in-out}
+.fly .flyTx{display:block;transition:transform .3s ease-in-out}
+.fly:active{transform:scale(.95)}
+
+@media (hover:hover){
+ .fly:hover .flyIn{animation:flyFloat .6s ease-in-out infinite alternate}
+ .fly:hover .flyIc svg{transform:translateX(var(--fly-x,1.2em)) scale(1.15)}
+ .fly:hover .flyTx{transform:translateX(calc(100% + 3em))}
+}
+/* На телефоне наведения нет: короткий отклик только в момент нажатия */
+@media (hover:none){
+ .fly:active .flyIc svg{transform:scale(1.15)}
+}
+
+@keyframes flyFloat{
+ from{transform:translateY(.1em)}
+ to{transform:translateY(-.1em)}
+}
+
+@media (prefers-reduced-motion:reduce){
+ .fly .flyIc svg,.fly .flyTx{transition:none}
+ .fly:hover .flyIn{animation:none}
+ .fly:hover .flyIc svg{transform:none}
+ .fly:hover .flyTx{transform:none}
+}

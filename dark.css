@@ -1,0 +1,102 @@
+/* Remanso Concierge v13: тёмная тема и фото руководителя.
+   Подключается последним и перекрывает светлые (кремовые) разделы из style.css и redesign.css. */
+:root{--ink:#06080c;--navy:#121a29;--paper:#f2eee6;--panel:#0d131f;--muted:#a9b1bf;--line:#ffffff1c;--bg:#05070b}
+body{background:var(--bg) linear-gradient(180deg,#05070b 0,#0a1020 18%,#06080d 42%,#0a1121 66%,#05070b 100%);color:var(--paper)}
+.dark,.hero{background:transparent;--line:#ffffff1f;--muted:#b6bdc9}
+.over{color:var(--hi)}
+.outline{border-color:#ffffff40;color:var(--paper)}
+.outline:hover,.chips.light button:hover{background:#ffffff10}
+.chips.light button{border-color:#ffffff30}
+select,input{color:var(--paper);border-color:#ffffff33;color-scheme:dark}
+.filters select,#search{background:#ffffff08;border-color:var(--line)}
+.toggle{background:#ffffff0d}
+dialog{color:var(--paper);box-shadow:0 40px 90px #000c;border:1px solid #ffffff14}
+#close{color:var(--ink)}
+#content .topic{background:#ffffff0d}
+.globalCard{border-color:#ffffff12;box-shadow:0 24px 50px -34px #000}
+.steps b{color:var(--hi)}
+.steps article{border-top-color:#dbba6966}
+.rules li:before{color:var(--gold)}
+.programBar{background:#05070bdb}
+#programTabs{background:#ffffff0d;border:1px solid #ffffff17}
+#programTabs:before{background:var(--gold)}
+#programTabs button[aria-selected=true]{color:var(--ink)!important}
+#programTabs button:not([aria-selected=true]):hover{background:#ffffff14}
+.medRequest{background:#ffffff14}
+.medRequest:hover{background:#ffffff24}
+
+/* Первый экран: портрет руководителя справа, текст слева */
+.hero{background:#050609;min-height:clamp(680px,92svh,940px)}
+.hero:after{display:none}
+/* Верх портрета (макушка) на линии подписи над заголовком, подпись к портрету на линии нижнего края текста */
+.hero{--heroBottom:clamp(40px,6vw,90px)}
+.intro{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch;padding-bottom:0}
+.introCopy{align-self:stretch;display:flex;flex-direction:column;padding-bottom:var(--heroBottom)}
+.introCopy .trust{margin-top:auto}
+.introCopy .heroActions{margin-bottom:clamp(36px,4vw,56px)}
+.leader{margin:0;position:relative}
+.leader img{display:block;width:100%}
+.heroLeader{justify-self:end;align-self:stretch;width:100%;max-width:640px;min-height:min(80svh,820px);isolation:isolate}
+.heroLeader:before{content:'';position:absolute;inset:8% -12% 0;z-index:-1;background:radial-gradient(closest-side,#1a2846a6,transparent)}
+.heroLeader img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 3%,#000 70%,transparent 98%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 3%,#000 70%,transparent 98%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+.heroLeader figcaption{position:absolute;left:50%;bottom:var(--heroBottom);line-height:1;translate:-50% 0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffffffc7;white-space:nowrap}
+
+/* Полоса услуг сразу под первым экраном */
+.fanBand{padding:clamp(70px,8vw,120px) 0 clamp(60px,7vw,100px);border-top:1px solid #ffffff12}
+.fanWrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(32px,5vw,80px)}
+.fanHead h2{font-size:clamp(34px,4.2vw,64px);line-height:1.05}
+.fanHead p{margin-top:18px;color:var(--muted);max-width:36ch}
+
+/* Страны и недвижимость на тёмном фоне */
+#realty.paper{background:transparent}
+#realty .sheet{background:#0b1220;border-top:1px solid #dbba6926}
+
+
+footer.dark{background:transparent;border-top:1px solid #ffffff12}
+.footContacts a{background:#ffffff08}
+
+@media(max-width:1120px){
+ .fanWrap{grid-template-columns:1fr}
+ .fanHead{text-align:center}
+ .fanHead .over{justify-content:center}
+ .fanHead p{margin-inline:auto}
+}
+@media(max-width:850px){
+ .hero{min-height:0}
+ .intro{display:flex;flex-direction:column;align-items:stretch;padding:calc(var(--header) + 4px) 0 44px;gap:0}
+ .heroLeader{order:-1;height:auto;min-height:0;max-width:none;aspect-ratio:4/5;max-height:72svh;margin:0 auto -26%;width:min(100%,520px)}
+ .heroLeader figcaption{display:none}
+ .introCopy{position:relative;z-index:1;padding-bottom:0;align-self:stretch;display:block}
+  }
+
+/* Тёмно-золотые подписи были рассчитаны на кремовый фон: на тёмном берём светлое золото */
+#medRows small,.globalCard small,.globalCard i,.quick svg{color:var(--hi)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline-color:var(--hi)}
+
+/* Ровные сетки без дыр */
+/* Факты в карточке объекта — всегда одной строкой, последний обрезается многоточием */
+.estateGrid .estateFacts{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.estateGrid .estateFacts span{flex:none}
+.estateGrid .estateFacts span:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* Карибские страны: две колонки, нечётная последняя на всю ширину */
+.caribbean ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.caribbean li{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caribbean li:last-child:nth-child(odd){grid-column:1/-1}
+/* Страны: при 4 колонках две последние карточки растягиваются на ряд */
+@media(max-width:1120px) and (min-width:601px){
+ .geoGrid .geoCard:nth-child(4n+1):nth-last-child(2),.geoGrid .geoCard:nth-child(4n+1):nth-last-child(2)+.geoCard{grid-column:span 2;aspect-ratio:auto}
+}
+/* Кнопки-фильтры на планшете и телефоне — одна строка с прокруткой вбок */
+@media(max-width:850px){
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+ .chips::-webkit-scrollbar{display:none}
+ .chips button{flex:none;white-space:nowrap}
+}
+/* Правила: на планшете и телефоне — ровная сетка 2×2 */
+@media(max-width:1120px){
+ .rules ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+}
+@media(max-width:480px){.rules ul{grid-template-columns:1fr}}
+/* Пункты меню в шапке не переносятся на вторую строку */
+header nav :is(a,button){white-space:nowrap}
+@media(max-width:1340px) and (min-width:1101px){header nav{gap:clamp(12px,1.6vw,22px)}header nav :is(a,button){font-size:13px}}

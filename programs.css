@@ -1,0 +1,79 @@
+#prices{margin-top:clamp(66px,7vw,108px)}
+.programBar{position:sticky;top:var(--header);z-index:2;margin-top:17px;padding:11px 0;background:#f4f1eaed;backdrop-filter:blur(12px)}
+#programTabs{display:inline-flex;position:relative;isolation:isolate;background:#e8e2d2a1;border-radius:42px;padding:5px;gap:4px;max-width:100%}
+#programTabs:before{content:'';position:absolute;inset-block:5px;left:0;width:var(--tab-width,0px);background:var(--ink);border-radius:inherit;transform:translateX(var(--tab-x,0));z-index:-1;transition:transform .42s var(--ease),width .42s var(--ease)}
+#programTabs button{font-size:15px;line-height:1.32;text-align:center;min-height:46px;border-radius:30px;padding:10px 24px;font-weight:700}
+#programTabs button[aria-selected=true]{color:var(--hi)}
+#programTabs button:not([aria-selected=true]):hover{background:#ffffffa1}
+
+#countries{margin-top:16px}
+#countries,.placeGrid{display:grid;gap:clamp(10px,1.25vw,18px);grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1100px){.placeGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1250px){
+ #countries{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #countries[aria-labelledby="citizenship"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+.countryCard{min-width:0;display:flex;flex-direction:column;align-items:stretch;container-type:inline-size;border-radius:22px;transition:transform .44s var(--ease)}
+.placeFace,.placeGrid .countryCard{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;aspect-ratio:5/8;min-height:262px;background:linear-gradient(145deg,#596a79,var(--navy));color:white;text-align:center;box-shadow:0 8px 22px -16px #10234285;transition:box-shadow .4s,transform .44s var(--ease)}
+.placeGrid .countryCard{aspect-ratio:4/5;width:100%;min-height:235px}
+.placeImage,.placeFace:before,.placeGrid .countryCard:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.placeImage{object-fit:cover;transition:transform .84s var(--ease)}
+.placeFace:before,.placeGrid .countryCard:before{content:'';z-index:-1;background:linear-gradient(180deg,#0e1a2e00 24%,#0e1a2e50 43%,#0e1a2ec4 64%,#081322f7 100%)}
+.placeGrid .countryCard:before{background:linear-gradient(180deg,#0e1a2e00 16%,#0e1a2e66 38%,#0e1a2ed6 68%,#081322f7)}
+.placeGrid .countryCard[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 10px 25px -12px #10234288}
+.placeGrid .countryCard[aria-pressed=true]:after{content:'✓';font:700 16px/28px Arial;position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--hi);color:var(--ink)}
+.nation{display:flex;flex-direction:column;align-items:center;gap:9px;font:400 clamp(17px,10cqw,26px)/1.17 Onest;letter-spacing:.035em;text-transform:uppercase;text-shadow:0 2px 8px #0009;text-wrap:balance;overflow-wrap:anywhere;width:98%}
+.nation img{width:clamp(22px,12cqw,30px);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px #fff6,0 3px 12px #0004}
+.unit,.placeStats{width:84%;border-top:1px solid #ffffff50;margin:clamp(10px,7cqw,18px) 0 3px;padding-top:clamp(10px,6cqw,16px);font-size:clamp(11px,6.5cqw,14px);line-height:1.4;font-weight:600;color:#edf0f4}
+.placeStats{display:flex;justify-content:space-evenly;width:90%;margin-bottom:clamp(13px,7cqw,21px)}
+.placeStats span{width:50%}
+.placeStats span+span{border-left:1px solid #ffffff50}
+.placeStats b{display:block;font:400 clamp(20px,9cqw,26px)/1.3 Onest;color:var(--hi)}
+.captionLine{color:var(--muted);font-size:clamp(12px,7cqw,14px);line-height:1.4;font-weight:500;text-wrap:pretty;margin:13px 4px 6px}
+.amount{margin-bottom:clamp(16px,9cqw,24px);font:400 clamp(19px,13cqw,32px)/1.24 Onest;font-variant-numeric:tabular-nums;color:var(--hi);white-space:nowrap}
+.digit{display:inline-block;height:1.24em;overflow:hidden;vertical-align:bottom;line-height:1.24em}
+.digit>span{display:block;transform:translateY(calc(-600% / 7))}
+.digit i{display:block;height:1.24em;text-align:center;font-style:normal}
+.countryMore{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(13px,7cqw,15px);font-weight:700;margin:auto 4px 0}
+.countryMore svg{transform:rotate(-38deg);transition:transform .45s var(--ease)}
+.programData{margin:14px 0 22px}
+.programData div{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.programData b{white-space:nowrap}
+.related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+@media(hover:hover) and (pointer:fine){
+ .countryCard:is(:hover,:focus-visible){transform:translateY(-4px)}
+ .countryCard:is(:hover,:focus-visible) .placeImage{transform:scale(1.06)}
+ .countryCard:is(:hover,:focus-visible) .placeFace{box-shadow:0 14px 25px -13px #0e1a2e80}
+ .countryCard:is(:hover,:focus-visible) svg{transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .counting .digit>span{animation:rollNumber .95s cubic-bezier(.18,.68,.26,1) calc(var(--order)*40ms + var(--lag,0ms)) backwards}
+ .digit:nth-child(2n){--lag:55ms}.digit:nth-child(3n){--lag:100ms}
+ @keyframes rollNumber{from{transform:translateY(0)}to{transform:translateY(calc(-600% / 7))}}
+}
+@media(max-width:1240px){header nav{gap:14px;font-size:13px}}
+@media(max-width:920px){
+
+ .related{gap:0 20px}
+}
+@media(max-width:680px){
+ #programTabs{display:grid;grid-template-columns:1.14fr 1fr 1.06fr;padding:4px;gap:1px;border-radius:19px}
+ #programTabs button{padding:7px 2px;font-size:clamp(11px,3.1vw,14px);border-radius:16px}
+ .programBar{margin-top:15px}
+ .related{grid-template-columns:1fr}
+ .programData div{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .countryCard:hover,.countryCard:is(:hover,:focus-visible) .placeImage{transform:none}
+}
+@media(max-width:680px){
+ #countries,.placeGrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:19px}
+ .countryCard,.placeFace,.placeGrid .countryCard{border-radius:16px}
+ .placeFace{min-height:240px}
+ .countryMore svg{width:17px}
+}
+@media(max-width:374px){
+ .programData div{flex-wrap:wrap;gap:3px 12px}
+ .nation{font-size:15px}
+ .unit{width:96%;font-size:10.5px}
+}
