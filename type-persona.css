@@ -1,0 +1,37 @@
+/* Шрифты как на remansopersona.com: заголовки Oswald 500 заглавными, текст Raleway.
+   Подключается последним, только когда в build.js стоит fontSet='persona'.
+   Вернуть прежний вид (Onest): в build.js поставить fontSet='onest' и запустить node build.js.
+   «#_» в :is() нужен только для веса правила: такого элемента на странице нет. */
+:root{--sans:Raleway,-apple-system,"Segoe UI",Arial,sans-serif;--head:Oswald,"Arial Narrow","Roboto Condensed",sans-serif;--hSize:clamp(33px,4.5vw,64px)}
+html{font-synthesis:none}
+/* У Raleway по умолчанию «старинные» цифры разной высоты: везде ставим обычные */
+body *{font-variant-numeric:lining-nums!important}
+body :is(.amount,.placeStats b){font-variant-numeric:lining-nums tabular-nums!important}
+
+/* Заголовки */
+body :is(h1,h2,h3,.philEnd strong,.slogan,#_){font-family:var(--head);font-weight:500;text-transform:uppercase;letter-spacing:.01em}
+body :is(main section h2,footer h2,#_){line-height:1.12}
+body .intro .introCopy h1{line-height:1.14}
+
+/* Заглавные буквы выше строчных: абзацу под заголовком нужен воздух */
+body main h2 + p{margin-top:18px}
+@media(min-width:701px){body :is(#prices,#global,#medicine) .split h2{margin-bottom:18px}}
+
+/* Названия карточек, стран и объектов */
+body :is(.caption,.nation,.cbiName,.label strong,.globalCard strong,.directions strong,.property strong,.geoText b,.socTx b,.whyList dt,#_),body #global .globalCard strong,body #listings .property h3{
+ font-family:var(--head);font-weight:500;letter-spacing:.015em;text-transform:uppercase}
+/* Подпись внутри карточки услуги — обычным текстом */
+body :is(.scard .tag,#_){font-family:var(--sans);text-transform:none;letter-spacing:0}
+/* Цифры и цены */
+body :is(.amount,.estatePrice,.estateBottom b,.trust b,.steps b,.placeStats b,.quick a,.flags .cloth,.gNum,.reMarquee .track,#_),body #global .gNum,body #listings .estatePrice{
+ font-family:var(--head);font-weight:500;letter-spacing:.01em}
+
+/* Логотип */
+body :is(.brand,#_){font-family:var(--head);font-weight:500;font-size:22px;letter-spacing:.2em}
+body :is(.brand small,#_){font-family:var(--sans);font-weight:600;letter-spacing:.36em}
+@media(max-width:600px){body :is(.brand,#_){font-size:19px;letter-spacing:.16em}body :is(.brand small,#_){letter-spacing:.2em}}
+
+/* Oswald уже прежнего шрифта: длинным названиям стран уменьшение почти не нужно */
+body .geoCard:is([data-country="do"],[data-country="ae"]) .geoText b{font-size:min(1em,10.5cqw)}
+/* Имя основателя: тонкий шрифт, как просил заказчик */
+body .heroLeader figcaption b{font-weight:400;letter-spacing:.01em}

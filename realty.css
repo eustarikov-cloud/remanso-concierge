@@ -21,7 +21,7 @@
 .estateTop span,.estateBottom span{background:#0e1d21d4;padding:5px 10px;border-radius:22px;font-size:12px;line-height:1.45;font-weight:600;border:1px solid #fff3}
 .estateTop span:first-child{background:#f8f4e8;color:var(--ink)}
 .estateBottom{bottom:6%}
-.estateBottom b,.estatePrice{font:400 clamp(20px,1.7vw,28px)/1.22 Onest,sans-serif}
+.estateBottom b,.estatePrice{font:400 clamp(20px,1.7vw,28px)/1.22 var(--sans)}
 .estateBottom span{flex:none}
 .estateCopy{padding:clamp(15px,1.55vw,24px);display:flex;flex-direction:column;flex:1}
 .estateCopy h3{font-size:clamp(23px,1.9vw,30px);text-wrap:pretty;letter-spacing:-.01em}

@@ -4,7 +4,7 @@
 
 .caribbean{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px 28px;margin-top:clamp(18px,2vw,28px);padding:clamp(20px,2.2vw,30px) clamp(22px,2.6vw,36px);background:#0a1619;border:1px solid #ffffff17;border-radius:22px;color:var(--paper)}
 .caribbean .over{margin-bottom:8px}
-.caribbean h3{font:600 clamp(20px,1.7vw,26px)/1.2 Onest,system-ui,sans-serif;letter-spacing:-.02em}
+.caribbean h3{font:600 clamp(20px,1.7vw,26px)/1.2 var(--sans);letter-spacing:-.02em}
 
 /* Кнопка списка: текст и тонкая золотая стрелка, без рамок */
 .cbiToggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:var(--paper);border-bottom:1px solid #d4bc9a66}
@@ -25,7 +25,7 @@
 .cbiCard img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .cbiCard:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#050a0b55,transparent 30%,transparent 50%,#050a0bed)}
 .cbiNum{position:absolute;left:14px;top:12px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--hi)}
-.cbiName{position:absolute;left:14px;right:14px;bottom:14px;font:600 16px/1.2 Onest,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.cbiName{position:absolute;left:14px;right:14px;bottom:14px;font:600 16px/1.2 var(--sans);letter-spacing:-.01em;text-wrap:balance}
 .cbiCard:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 @media(hover:hover){
  .cbiCard:hover{translate:0 -6px;box-shadow:0 26px 50px -22px #000,0 0 0 1px #d4bc9a80}

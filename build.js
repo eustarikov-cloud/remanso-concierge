@@ -3,6 +3,8 @@
 // Результат: index.html (русский), en/index.html, es/index.html, pt/index.html и clinics-summary.js.
 'use strict';
 // Порядок стран во всех списках: сначала самые востребованные. Тот же порядок записан в data.js (countryOrder).
+// Шрифты: 'persona' — как на remansopersona.com (Oswald + Raleway), 'onest' — прежний вид.
+const fontSet = 'persona';
 const version = Date.now().toString(36);
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = __dirname;
@@ -50,6 +52,9 @@ for (const code of langs) {
     base: code === 'ru' ? '' : '<base href="../">',
     tg: esc(tg), wa: esc(wa),
     langs: langs.map(l => '<a href="' + (l === 'ru' ? './' : l + '/') + '" hreflang="' + l + '"' + (l === code ? ' aria-current="page"' : '') + '>' + l.toUpperCase() + '</a>').join(''),
+    // Окно выбора языка при первом открытии (gate.css, gate.js).
+    gateList: [['ru', 'Русский', 'Выберите язык сайта'], ['en', 'English', 'Choose your language'], ['es', 'Español', 'Elija su idioma'], ['pt', 'Português', 'Escolha o seu idioma']]
+      .map(([l, name, ask]) => '<a href="' + (l === 'ru' ? './' : l + '/') + '" hreflang="' + l + '" lang="' + l + '" data-ask="' + ask + '"><i>' + l.toUpperCase() + '</i><b>' + name + '</b><svg aria-hidden="true"><use href="#arr"/></svg></a>').join(''),
     // Карибы: карточки с фото (img/cbi), порядок стран в i18n: kn, gd, dm, ag, lc. Нажатие — вопрос менеджеру об этой стране.
     cbiList: t.cbiCountries.map((c, i) => { const f = ['kn', 'gd', 'dm', 'ag', 'lc'][i]; return '<li><button class="cbiCard" data-contact="' + esc(t.cbiTitle + ' — ' + c) + '"><img alt="" loading="lazy" decoding="async" src="img/cbi/' + f + '-600.webp" srcset="img/cbi/' + f + '-600.webp 600w, img/cbi/' + f + '-1000.webp 1000w" sizes="240px"><span class="cbiNum">' + String(i + 1).padStart(2, '0') + '</span><span class="cbiName">' + esc(c) + '</span></button></li>'; }).join(''),
     // Плашки YouTube и Instagram в подвале.
@@ -60,6 +65,7 @@ for (const code of langs) {
     flagsList: t.flags.map(([a, b], i) => '<li><span class="cloth">0' + (i + 1) + '</span><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
     whyList: t.why.map(([a, b]) => '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join(''),
     fdParas: t.fdText.map(x => '<p>' + esc(x) + '</p>').join(''),
+    fontLink: fontSet === 'persona' ? '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="type-persona.css">' : '',
     rulesList: t.rules.map(r => '<li>' + esc(r) + '</li>').join(''),
     medChips: t.medPopular.map(m => '<button data-contact="' + esc(t.medOver + ' — ' + m) + '">' + esc(m) + '</button>').join('')
   };

@@ -33,13 +33,13 @@ h1 .accent{display:block;color:var(--hi)}
 .heroActions .outline svg{color:var(--gold)}
 .trust{list-style:none;padding:0;margin:clamp(28px,3.4vw,46px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border-top:1px solid #ffffff2e;padding-top:20px}
 .trust li{font-size:13px;line-height:1.4;color:#d5d9de}
-.trust b{display:block;font:400 26px/1.15 Onest,sans-serif;color:var(--hi);margin-bottom:4px}
+.trust b{display:block;font:400 26px/1.15 var(--sans);color:var(--hi);margin-bottom:4px}
 .directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .directions a{position:relative;display:flex;flex-direction:column;min-height:clamp(168px,15vw,212px);padding:22px 22px 20px;border-radius:20px;background:#1022278c;border:1px solid #ffffff26;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .35s,border-color .35s,transform .45s var(--ease)}
 .directions a:hover{background:#102227d9;border-color:#d4bc9aa8;transform:translateY(-4px)}
 .directions svg{width:34px;height:34px;color:var(--gold);stroke-width:1.5}
 .directions small{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.14em;color:#ffffff8c}
-.directions strong{margin-top:auto;font:400 clamp(20px,1.65vw,26px)/1.18 Onest,sans-serif;letter-spacing:-.01em;padding-right:26px}
+.directions strong{margin-top:auto;font:400 clamp(20px,1.65vw,26px)/1.18 var(--sans);letter-spacing:-.01em;padding-right:26px}
 .directions span{font-size:13px;line-height:1.45;color:#cfd5dd;margin-top:6px;font-weight:500}
 .directions i{position:absolute;right:20px;bottom:18px;font-style:normal;color:var(--gold);font-size:20px;transition:transform .35s var(--ease)}
 .directions a:hover i{transform:translateX(4px)}
@@ -51,7 +51,7 @@ h1 .accent{display:block;color:var(--hi)}
 .caribbean p{margin-top:10px;font-size:15px}
 .caribbean ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .note{margin-top:18px;font-size:14px;max-width:none}
-.progHead{font:700 14px Onest,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:8px 0 4px}
+.progHead{font:700 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:8px 0 4px}
 #content .progSteps li{margin-block:7px}
 
 /* Фильтры-чипсы */
@@ -101,7 +101,7 @@ h1 .accent{display:block;color:var(--hi)}
 .globalCard{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.5vw,34px);border-radius:22px;background:var(--panel);box-shadow:0 18px 44px -30px #00059;border:1px solid transparent;transition:border-color .3s,transform .45s var(--ease)}
 .globalCard:hover{border-color:#d4bc9a;transform:translateY(-3px)}
 .globalCard small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7d6548}
-.globalCard strong{font:400 clamp(22px,1.9vw,29px)/1.2 Onest,sans-serif}
+.globalCard strong{font:400 clamp(22px,1.9vw,29px)/1.2 var(--sans)}
 .globalCard span{color:var(--muted);font-weight:500;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .globalCard i{font-style:normal;font-size:14px;margin-top:auto;color:#7d6548}
 .rules{margin-top:28px;border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
@@ -188,7 +188,7 @@ main .block h2,.lead h2,.estateIntro h2,footer h2{font-size:clamp(34px,4.2vw,64p
 .script{font-family:'Herr Von Muellerhoff',cursive;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0}
 
 /* Карусель услуг: значок внешней ссылки для Remanso Travel */
-.openIcon.external{font:500 20px/1 Onest,sans-serif;display:grid;place-items:center}
+.openIcon.external{font:500 20px/1 var(--sans);display:grid;place-items:center}
 
 /* Страны */
 .globe{position:relative;padding:clamp(80px,10vw,150px) 0 clamp(60px,7vw,100px);overflow:hidden;scroll-margin-top:0}
@@ -208,7 +208,7 @@ main .block h2,.lead h2,.estateIntro h2,footer h2{font-size:clamp(34px,4.2vw,64p
 
 /* Недвижимость: лист и бегущая строка */
 .reMarquee{overflow:hidden;padding:clamp(64px,8vw,120px) 0 clamp(18px,3vw,40px);white-space:nowrap;pointer-events:none}
-.reMarquee .track{display:inline-flex;align-items:center;font:600 clamp(54px,10vw,168px)/1 Onest,sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:var(--paper)}
+.reMarquee .track{display:inline-flex;align-items:center;font:600 clamp(54px,10vw,168px)/1 var(--sans);letter-spacing:-.045em;text-transform:uppercase;color:var(--paper)}
 .reMarquee span{padding-right:.18em}
 .reMarquee em{font:400 .6em/1.3 'Herr Von Muellerhoff',cursive;color:var(--script);text-transform:none;letter-spacing:0;padding:0 .45em 0 .1em;translate:0 .1em}
 @media(max-width:850px){
@@ -233,7 +233,7 @@ main .block h2,.lead h2,.estateIntro h2,footer h2{font-size:clamp(34px,4.2vw,64p
 .geoCard:hover{border-color:#d4bc9aa8;translate:0 -4px;box-shadow:0 26px 50px -30px #000}
 .geoCard:hover img{transform:scale(1.06)}
 .geoText{position:absolute;left:clamp(10px,1vw,16px);right:clamp(10px,1vw,16px);bottom:clamp(12px,1.1vw,18px);display:flex;flex-direction:column;gap:2px}
-.geoText b{font:600 clamp(14px,1.15vw,17px)/1.15 Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.geoText b{font:600 clamp(14px,1.15vw,17px)/1.15 var(--sans);letter-spacing:.06em;text-transform:uppercase}
 .geoText .script{font-size:clamp(26px,2.2vw,34px);line-height:1;color:var(--script);rotate:-5deg;transform-origin:0 50%;margin:-2px 0 6px 2px;white-space:nowrap}
 .geoText small{display:flex;flex-wrap:wrap;gap:4px}
 .geoText small span{font-size:11px;line-height:1.5;padding:1px 7px;border-radius:20px;background:#ffffff1f;border:1px solid #ffffff26;color:#ffffffd9}
