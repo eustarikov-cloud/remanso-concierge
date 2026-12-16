@@ -88,10 +88,10 @@ function countryDetails(id) {
   }
   function switchTab(i){
     if(tabs[i].getAttribute('aria-selected')==='true')return;
-    const section=$('#prices');
-    const wasPinned=section.getBoundingClientRect().top < $('header').offsetHeight;
+    // Если карточки уже ушли под закреплённые вкладки, показываем новые с первой строки; сами вкладки не двигаются.
+    const line=$('.programBar').getBoundingClientRect().bottom,hidden=line-panel.getBoundingClientRect().top;
     choose(i);
-    if(wasPinned)section.scrollIntoView({behavior:'instant'});
+    if(hidden>30)scrollTo({top:scrollY-hidden,behavior:'instant'});
   }
   tabs.forEach((b,i)=>{
     b.onclick=()=>switchTab(i);

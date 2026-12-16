@@ -58,7 +58,7 @@
       const card = $('#medCountries [data-nation="' + i + '"]');
       if (card && card.getAttribute('aria-expanded') !== 'true') card.click();
     }
-    setTimeout(() => target.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'}), 220);
+    setTimeout(() => goTo(target), 220);
   });
 
   // Карточка страны: фото, название, подпись и что у нас там есть.

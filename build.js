@@ -65,7 +65,8 @@ for (const code of langs) {
     flagsList: t.flags.map(([a, b], i) => '<li><span class="cloth">0' + (i + 1) + '</span><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
     whyList: t.why.map(([a, b]) => '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join(''),
     fdParas: t.fdText.map(x => '<p>' + esc(x) + '</p>').join(''),
-    fontLink: fontSet === 'persona' ? '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="type-persona.css">' : '',
+    // Шрифты первого экрана грузятся заранее, чтобы заголовок не дёргался при открытии.
+    fontLink: fontSet === 'persona' ? ['oswald', 'raleway'].flatMap(f => (code === 'ru' ? ['cyrillic', 'latin'] : ['latin']).map(set => '<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/' + f + '-' + set + '-' + (f === 'oswald' ? 500 : 400) + '-normal.woff2">')).join('') + '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="type-persona.css">' : '',
     rulesList: t.rules.map(r => '<li>' + esc(r) + '</li>').join(''),
     medChips: t.medPopular.map(m => '<button data-contact="' + esc(t.medOver + ' — ' + m) + '">' + esc(m) + '</button>').join('')
   };

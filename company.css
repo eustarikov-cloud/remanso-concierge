@@ -151,3 +151,9 @@ footer .social{margin:0 0 56px}
 }
 /* Телефон: в окне «Международных финансов» видны и хранилище, и подпись договора */
 @media(max-width:850px){.dirPhoto img[src*="s-finance-"]{object-position:50% 66%}}
+
+/* Вопросы и ответы: отступы внутри ответа, чтобы он раскрывался без скачка (smooth.js) */
+#questions .ans{display:flow-root}
+#questions .ans p{margin:0 0 22px;animation:none}
+#questions details[open]{padding-bottom:0}
+#questions details.closing summary:after{transform:none}

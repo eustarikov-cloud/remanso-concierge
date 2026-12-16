@@ -33,8 +33,6 @@ const realty = (() => {
       filter[key] = b.dataset.value;
       all('#' + id + ' button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       draw();
-      const top = $('#realty').getBoundingClientRect().top;
-      if (top < 0) $('#realty').scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
     };
   }
 

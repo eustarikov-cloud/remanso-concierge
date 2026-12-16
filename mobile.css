@@ -21,6 +21,7 @@
  .mToggle:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
  .mBody{overflow:clip;padding-bottom:40px}
  .mBody > :first-child{margin-top:0}
+ .mBody > .split + .sectionLead{margin-top:20px}
  /* У секций со своей разметкой — без лишних отступов сверху внутри */
  .mBody .fanHead,.mBody .globeHead,.mBody .estateHead,.mBody .split,.mBody .lead{margin-top:0}
  #help.mSec .wrap.pair{display:block}

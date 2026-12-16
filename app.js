@@ -49,11 +49,19 @@ function searchServices(query){
  $('#results').innerHTML=results?lines(results):p(T.noMatches);
 }
 const props=byCountry(data.props,p=>p.country);
-$('#questions').innerHTML=data.faq.map(([q,a])=>'<details name="faq"><summary>'+html(q)+'</summary>'+p(a)+'</details>').join('');
+$('#questions').innerHTML=data.faq.map(([q,a])=>'<details name="faq"><summary>'+html(q)+'</summary><div class="ans">'+p(a)+'</div></details>').join('');
 $('#globalCases').innerHTML=L.global.map((g,i)=>'<button class="globalCard" data-global="'+i+'"><span class="gTop"><b class="gNum">'+String(i+1).padStart(2,'0')+'</b><small>'+html(g.tag)+'</small></span><strong>'+html(g.title)+'</strong><q>'+html(g.ask)+'</q><span class="gText">'+html(g.text)+'</span><span class="gResult"><em>'+html(T.glResult)+'</em><span>'+html(g.result)+'</span><svg aria-hidden="true"><use href="#arr"/></svg></span></button>').join('');
 function cases(expanded){
  $('#cases').innerHTML=data.cases.slice(0,expanded?data.cases.length:5).map((x,i)=>row(x.label,'case',i)).join('')+'<button class="extra" aria-expanded="'+expanded+'">'+(expanded?T.collapse:T.showMoreCases)+'</button>';
- $('#cases .extra').onclick=()=>{cases(!expanded);$(expanded?'#cases .extra':'#cases button:nth-child(6)').focus({preventScroll:true})}
+ $('#cases .extra').onclick=()=>{
+  const box=$('#cases'),from=box.offsetHeight;
+  cases(!expanded);$(expanded?'#cases .extra':'#cases button:nth-child(6)').focus({preventScroll:true});
+  // Список растёт и сворачивается плавно, а не одним скачком.
+  if(window.gsap&&!reduced.matches){
+   gsap.killTweensOf(box);gsap.set(box,{clearProps:'height,overflow'});
+   gsap.fromTo(box,{height:from,overflow:'clip'},{height:box.offsetHeight,duration:.55,ease:'power3.inOut',clearProps:'height,overflow'});
+   if(!expanded)gsap.fromTo([...box.children].slice(5),{opacity:0,y:12},{opacity:1,y:0,duration:.5,stagger:.04,delay:.12,ease:'power3.out',clearProps:'opacity,transform'});
+  }}
 }
 cases(false);
 const pics=['escort','events','travel','jet','villa','business','docs','security'];
@@ -135,7 +143,7 @@ document.addEventListener('click',e=>{
    e.preventDefault();if(button.getAttribute('href')==='#medicine'){$('.lang')?.removeAttribute('open');return openMedicine()}
    const target=$(button.getAttribute('href'));if(!target)return;if(dialog.open)dismiss(true);
    $('.lang')?.removeAttribute('open');
-   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView();
+   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});goTo(target);
    const h=button.getAttribute('href');history.replaceState(null,'',location.pathname+(h==='#top'?'':h));return;
  }
  for(const key of ['view','contact','cat','case','prop','service','program','global'])if(key in button.dataset){

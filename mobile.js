@@ -51,6 +51,7 @@
 
   function destroy() {
     built.forEach(({sec, root, head, body, moved}) => {
+      window.smoothSwap?.current?.progress(1);
       gsap?.killTweensOf([body, ...body.children]);
       [...body.childNodes].forEach(node => root.insertBefore(node, head));
       moved.forEach(([el, mark]) => { mark.replaceWith(el); });
@@ -63,25 +64,23 @@
   function toggle(entry, open, instant) {
     const {body, btn, sec, head} = entry;
     if ((btn.getAttribute('aria-expanded') === 'true') === open) return;
-    btn.setAttribute('aria-expanded', String(open));
-    sec.classList.toggle('mOpen', open);
-    if (open) built.forEach(other => other !== entry && toggle(other, false, instant));
-    if (instant || still()) {
-      body.hidden = !open;
-      if (gsap) gsap.set(body, {clearProps: 'height,opacity'});
-      return;
-    }
-    gsap.killTweensOf([body, ...body.children]);
-    if (open) {
-      body.hidden = false;
-      gsap.fromTo(body, {height: 0, opacity: 0}, {height: 'auto', opacity: 1, duration: .75, ease: 'expo.out', clearProps: 'height,opacity',
-        onComplete: () => { const top = head.getBoundingClientRect().top; if (top < 0 || top > innerHeight * .4) head.scrollIntoView({behavior: 'smooth', block: 'start'}); }});
-      gsap.fromTo(body.children, {y: 34, opacity: 0, rotationX: -18, transformPerspective: 900, transformOrigin: '50% 0%'},
-        {y: 0, opacity: 1, rotationX: 0, duration: .9, ease: 'expo.out', stagger: .07, delay: .08, clearProps: 'transform,opacity'});
-    } else {
-      gsap.to(body, {height: 0, opacity: 0, duration: .45, ease: 'power3.inOut',
-        onComplete: () => { body.hidden = true; gsap.set(body, {clearProps: 'height,opacity'}); }});
-    }
+    window.smoothSwap?.current?.progress(1);
+    const mark = (b, on) => { b.btn.setAttribute('aria-expanded', String(on)); b.sec.classList.toggle('mOpen', on); };
+    const others = open ? built.filter(b => b !== entry && b.btn.getAttribute('aria-expanded') === 'true') : [];
+    mark(entry, open); others.forEach(b => mark(b, false));
+    const shut = open ? others : [entry];
+    const settle = () => {
+      shut.forEach(b => { b.body.hidden = true; });
+      if (gsap) gsap.set([body, ...others.map(b => b.body)], {clearProps: 'height,opacity,overflow,paddingBottom'});
+    };
+    if (open) body.hidden = false;
+    if (instant || still()) return settle();
+    // Заголовок блока не прыгает: либо стоит на месте, либо плавно подъезжает под шапку.
+    const top = head.getBoundingClientRect().top, line = $('header').offsetHeight + 6;
+    const far = open && (top < line || top > innerHeight * .4);
+    window.smoothSwap(head, {open: open ? body : null, close: shut.map(b => b.body), target: far ? line : top, done: settle});
+    if (open) gsap.fromTo(body.children, {y: 26, opacity: 0},
+      {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .05, delay: .15, clearProps: 'transform,opacity'});
   }
 
   // Раскрыть блок, внутри которого лежит элемент (переход по меню, по карточке услуги, по ссылке).

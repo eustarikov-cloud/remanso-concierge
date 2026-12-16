@@ -164,6 +164,9 @@ window.openMedicine=country=>{
  if(card){if(card!==selected)card.click()}
  else{if(selected)closeCountry();sheet.scrollTop=0;$('#medSheetTitle').focus?.({preventScroll:true})}
 };
+// Прямая ссылка на сайт с #medicine сразу открывает каталог (после выбора языка, если это первый визит).
+const byHash=()=>{if(location.hash==='#medicine'&&!document.documentElement.classList.contains('gated'))openMedicine()};
+addEventListener('load',byHash);addEventListener('hashchange',byHash);document.addEventListener('gate:closed',byHash);
 $('.medClose').onclick=()=>sheet.close();
 sheet.onclick=e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}};
 // Для окна страны: самые частые направления и несколько клиник этой страны.

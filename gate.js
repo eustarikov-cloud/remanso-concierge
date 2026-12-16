@@ -17,6 +17,7 @@
   const close = () => {
     others.forEach(el => el.inert = false);
     root.classList.remove('gated', 'gateLeaving');
+    document.dispatchEvent(new Event('gate:closed'));
   };
   // Возврат кнопкой «Назад»: браузер может показать сохранённую страницу с открытым окном.
   addEventListener('pageshow', e => { if (e.persisted) { let s; try { s = localStorage.getItem(key); } catch {} if (s) close(); } });

@@ -19,29 +19,33 @@
     gsap.to('.heroLeader img', {yPercent: 8, ease: 'none',
       scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
 
-    // Услуги: карточки влетают из разных углов в 3D — с поворотом, размытием и разгоном,
+    // Услуги: карточки влетают из разных углов в 3D — с поворотом и разгоном,
     // фото внутри «открывается шторкой» с разных сторон, затем проявляется подпись.
     // На компьютере — весь ряд сразу, на телефоне — по рядам сетки в 2 колонки, левая карточка слева, правая справа.
     const corners = [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
     const shutters = ['inset(100% 0% 0% 0%)', 'inset(0% 0% 100% 0%)', 'inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 100%)'];
     // У фото и карточек есть CSS-переходы для наведения; на время анимации их выключаем, иначе GSAP «вязнет».
     const quiet = els => { els.forEach(el => el.style.transition = 'none'); return () => els.forEach(el => el.style.transition = ''); };
-    const flyIn = (cards, idx) => {
-      const tl = gsap.timeline({onComplete: quiet([...cards, ...cards.map(c => c.querySelector('img'))])});
-      tl.fromTo(cards, {
-        x: (k, el) => (narrow ? (idx(el) % 2 ? 1 : -1) * 120 : corners[idx(el)][0] * (160 + idx(el) * 14)),
-        y: (k, el) => (narrow ? 90 + (idx(el) % 3) * 30 : corners[idx(el)][1] * 190),
-        rotation: (k, el) => (narrow ? (idx(el) % 2 ? 9 : -9) : corners[idx(el)][0] * (10 + idx(el) % 3 * 4)),
-        rotationY: (k, el) => (narrow ? (idx(el) % 2 ? -50 : 50) : corners[idx(el)][0] * -55),
-        rotationX: (k, el) => corners[idx(el)][1] * 25,
-        scale: .7, opacity: 0, filter: narrow ? 'none' : 'blur(10px)', transformPerspective: 1300, transformOrigin: '50% 50%'
-      }, {x: 0, y: 0, rotation: 0, rotationY: 0, rotationX: 0, scale: 1, opacity: 1, filter: 'blur(0px)',
-        duration: 1.5, ease: 'expo.out', stagger: {each: .08, from: narrow ? 'start' : 'edges'}, clearProps: 'transform,opacity,filter'})
-      .fromTo(cards.map(c => c.querySelector('img')), {clipPath: (k, el) => shutters[idx(el.closest('.scard')) % 4], scale: 1.45},
-        {clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.6, ease: 'expo.inOut', stagger: {each: .08, from: narrow ? 'start' : 'edges'}, clearProps: 'clipPath,transform'}, '<.05')
-      .fromTo(cards.map(c => c.querySelector('.caption')), {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .06, clearProps: 'transform,opacity'}, '<.7')
-      .fromTo(cards.map(c => c.querySelector('.edition')), {opacity: 0}, {opacity: 1, duration: .6, stagger: .05, clearProps: 'opacity'}, '<.1');
-    };
+    // Карточки стартуют по одной с шагом each, каждая в своём кадре: если запустить весь ряд сразу,
+    // браузер десятки раз за кадр пересчитывает стили, и прокрутка дёргается.
+    const oneByOne = (els, each, start, fromEdges) => els.forEach((el, k) =>
+      gsap.delayedCall((fromEdges ? Math.min(k, els.length - 1 - k) : k) * each + (fromEdges && k > els.length / 2 ? each / 2 : 0), () => { if (el.isConnected) start(el, k); }));
+    const flyIn = (cards, idx) => oneByOne(cards, .08, el => {
+      const i = idx(el), img = el.querySelector('img');
+      const tl = gsap.timeline({onComplete: quiet([el, img])});
+      tl.fromTo(el, {
+        x: narrow ? (i % 2 ? 1 : -1) * 120 : corners[i][0] * (160 + i * 14),
+        y: narrow ? 90 + (i % 3) * 30 : corners[i][1] * 190,
+        rotation: narrow ? (i % 2 ? 9 : -9) : corners[i][0] * (10 + i % 3 * 4),
+        rotationY: narrow ? (i % 2 ? -50 : 50) : corners[i][0] * -55,
+        rotationX: corners[i][1] * 25,
+        scale: .7, opacity: 0, transformPerspective: 1300, transformOrigin: '50% 50%'
+      }, {x: 0, y: 0, rotation: 0, rotationY: 0, rotationX: 0, scale: 1, opacity: 1, duration: 1.5, ease: 'expo.out', clearProps: 'transform,opacity'})
+      .fromTo(img, {clipPath: shutters[i % 4], scale: 1.45},
+        {clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath,transform'}, '<.05')
+      .fromTo(el.querySelector('.caption'), {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: .9, ease: 'power3.out', clearProps: 'transform,opacity'}, '<.7')
+      .fromTo(el.querySelector('.edition'), {opacity: 0}, {opacity: 1, duration: .6, clearProps: 'opacity'}, '<.1');
+    }, !narrow);
     const svcCards = gsap.utils.toArray('.svcRow .scard');
     const svcIdx = el => svcCards.indexOf(el);
     gsap.set(svcCards, {opacity: 0});
@@ -61,14 +65,16 @@
     gsap.set(geoCards, {opacity: 0});
     ST.batch(geoCards, {start: 'top 92%', once: true, onEnter: els => {
       const n = cols();
-      gsap.timeline({onComplete: quiet([...els, ...els.map(el => el.querySelector('img'))])})
-        .fromTo(els, {
-          rotationY: el => { const c = geoCards.indexOf(el) % n; return c < n / 2 ? 70 : -70; },
-          x: el => { const c = geoCards.indexOf(el) % n; return (c - (n - 1) / 2) * (narrow ? 50 : 30); },
-          y: narrow ? 70 : 110, z: -300, scale: .8, opacity: 0, transformPerspective: 1100, transformOrigin: el => (geoCards.indexOf(el) % n < n / 2 ? '0% 50%' : '100% 50%')
-        }, {rotationY: 0, x: 0, y: 0, z: 0, scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: .07, clearProps: 'transform,opacity'})
-        .fromTo(els.map(el => el.querySelector('img')), {scale: 1.5}, {scale: 1, duration: 1.9, ease: 'expo.out', stagger: .07, clearProps: 'transform'}, '<')
-        .fromTo(els.flatMap(el => [...el.querySelectorAll('.geoText > *')]), {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .03, clearProps: 'transform,opacity'}, '<.45');
+      oneByOne(els, .07, el => {
+        const c = geoCards.indexOf(el) % n, img = el.querySelector('img');
+        gsap.timeline({onComplete: quiet([el, img])})
+          .fromTo(el, {
+            rotationY: c < n / 2 ? 70 : -70, x: (c - (n - 1) / 2) * (narrow ? 50 : 30), y: narrow ? 70 : 110, z: -300, scale: .8, opacity: 0,
+            transformPerspective: 1100, transformOrigin: c < n / 2 ? '0% 50%' : '100% 50%'
+          }, {rotationY: 0, x: 0, y: 0, z: 0, scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out', clearProps: 'transform,opacity'})
+          .fromTo(img, {scale: 1.5}, {scale: 1, duration: 1.9, ease: 'expo.out', clearProps: 'transform'}, '<')
+          .fromTo(el.querySelector('.geoText'), {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', clearProps: 'transform,opacity'}, '<.45');
+      });
     }});
 
     // Программы: карточки стран «выпадают» сверху — раскрываются, как карты, каждая со своим наклоном.
@@ -77,14 +83,15 @@
     let dropped = false;
     const dropCards = () => {
       const cards = gsap.utils.toArray('#countries .countryCard');
-      cards.forEach(c => c.style.transition = 'none');
-      gsap.fromTo(cards,
-        {y: narrow ? -40 : -90, rotationX: -80, rotation: i => tilt[i % 6], opacity: 0, transformPerspective: 1200, transformOrigin: '50% 0%'},
-        {y: 0, rotationX: 0, rotation: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: {each: .085, from: 'start'},
-          clearProps: 'transform,opacity', onComplete: () => cards.forEach(c => c.style.transition = '')});
-      gsap.fromTo('#countries .placeImage', {scale: 1.4}, {scale: 1, duration: 1.8, ease: 'expo.out', stagger: .085, clearProps: 'transform'});
-      gsap.fromTo('#countries .nation, #countries .unit, #countries .amount, #countries .captionLine, #countries .countryMore',
-        {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .025, delay: .25, clearProps: 'transform,opacity'});
+      gsap.set(cards, {opacity: 0});
+      oneByOne(cards, .085, (el, i) => {
+        el.style.transition = 'none';
+        gsap.fromTo(el,
+          {y: narrow ? -40 : -90, rotationX: -80, rotation: tilt[i % 6], opacity: 0, transformPerspective: 1200, transformOrigin: '50% 0%'},
+          {y: 0, rotationX: 0, rotation: 0, opacity: 1, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity', onComplete: () => el.style.transition = ''});
+        gsap.fromTo(el.querySelector('.placeImage'), {scale: 1.4}, {scale: 1, duration: 1.8, ease: 'expo.out', clearProps: 'transform'});
+        gsap.fromTo(el.querySelectorAll('.nation, .amount'), {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .06, delay: .25, clearProps: 'transform,opacity'});
+      });
     };
     gsap.set('#countries .countryCard', {opacity: 0});
     ST.create({trigger: '#countries', start: 'top 85%', once: true, onEnter: () => { dropped = true; dropCards(); }});
@@ -105,14 +112,14 @@
     // вопрос клиента, текст и итог выезжают по очереди, золотая черта итога растягивается слева направо.
     const glCards = gsap.utils.toArray('#globalCases .globalCard');
     gsap.set(glCards, {opacity: 0});
-    ST.batch(glCards, {start: 'top 90%', once: true, onEnter: els => {
-      gsap.timeline({onComplete: quiet(els)})
-        .fromTo(els, {rotationX: -75, y: narrow ? 60 : 120, z: -200, opacity: 0, transformPerspective: 1200, transformOrigin: '50% 100%'},
-          {rotationX: 0, y: 0, z: 0, opacity: 1, duration: 1.3, ease: 'expo.out', stagger: .12, clearProps: 'transform,opacity'})
-        .fromTo(els.map(el => el.querySelector('.gNum')), {yPercent: 100, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .12, clearProps: 'transform,opacity'}, '<.15')
-        .fromTo(els.flatMap(el => [...el.querySelectorAll('small, strong, q, .gText')]), {y: 22, opacity: 0}, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .04, clearProps: 'transform,opacity'}, '<.1')
-        .fromTo(els.map(el => el.querySelector('.gResult')), {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', stagger: .12, clearProps: 'clipPath'}, '<.3');
-    }});
+    ST.batch(glCards, {start: 'top 90%', once: true, onEnter: els => oneByOne(els, .12, el => {
+      gsap.timeline({onComplete: quiet([el])})
+        .fromTo(el, {rotationX: -75, y: narrow ? 60 : 120, z: -200, opacity: 0, transformPerspective: 1200, transformOrigin: '50% 100%'},
+          {rotationX: 0, y: 0, z: 0, opacity: 1, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity'})
+        .fromTo(el.querySelector('.gNum'), {yPercent: 100, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity'}, '<.15')
+        .fromTo(el.querySelectorAll('strong, q, .gText'), {y: 22, opacity: 0}, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .04, clearProps: 'transform,opacity'}, '<.1')
+        .fromTo(el.querySelector('.gResult'), {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', clearProps: 'clipPath'}, '<.3');
+    })});
 
     // Страны: заголовок появляется так же, как в остальных блоках.
     gsap.utils.toArray('.globeHead > *').forEach(el =>
@@ -173,7 +180,23 @@
     };
   });
 
+  // Прямая ссылка на раздел (…/#prices): первый пересчёт анимаций обрывает плавный переход браузера,
+  // поэтому, пока человек сам не начал листать, после загрузки встаём на раздел сразу.
+  const section = location.hash.length > 1 && location.hash !== '#medicine' && document.getElementById(location.hash.slice(1));
+  if (section) {
+    let free = true;
+    const stop = () => { free = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => removeEventListener(t, stop)); ST.removeEventListener('refresh', land); };
+    const land = () => { if (free) section.scrollIntoView({behavior: 'instant'}); };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, stop, {passive: true}));
+    ST.addEventListener('refresh', land);
+    addEventListener('load', () => { land(); setTimeout(() => { land(); stop(); }, 900); });
+  }
+
   // Когда меняется высота страницы (открыли клиники, показали ещё кейсы), точки срабатывания пересчитываются.
   let timer;
-  new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(() => ST.refresh(), 200); }).observe(document.body);
+  // Во время прокрутки пересчёт откладываем: он обрывает плавное движение к разделу и даёт рывок.
+  let moved = 0;
+  addEventListener('scroll', () => { moved = performance.now(); }, {passive: true});
+  const refresh = () => { if (performance.now() - moved < 140 || window.goTo?.stop || window.smoothSwap?.current) timer = setTimeout(refresh, 100); else ST.refresh(); };
+  new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(refresh, 200); }).observe(document.body);
 })();
