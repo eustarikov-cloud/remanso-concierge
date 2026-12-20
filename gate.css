@@ -3,10 +3,10 @@
 html.gated body{overflow:hidden}
 html.gated .langGate{position:fixed;inset:0;z-index:1000;display:grid;overflow-y:auto;overscroll-behavior:contain;
  padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));
- background:radial-gradient(90% 70% at 50% 38%,#0c2229a6,#000a0dd9 72%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ background:radial-gradient(90% 70% at 50% 38%,#1a2444a6,#0f1729d9 72%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
  color:var(--paper);transition:opacity .5s var(--ease)}
-.gatePanel{margin:auto;width:min(640px,100%);padding:44px 44px 40px;text-align:center;border-radius:26px;border:1px solid #bf9e7740;
- background:radial-gradient(110% 80% at 50% 0%,#17343c,#0a1b20 52%,#071317);box-shadow:0 50px 110px -30px #000;animation:gateIn .8s var(--ease) both}
+.gatePanel{margin:auto;width:min(640px,100%);padding:44px 44px 40px;text-align:center;border-radius:26px;border:1px solid #c8a85b40;
+ background:radial-gradient(110% 80% at 50% 0%,#26355c,#18223b 52%,#131c31);box-shadow:0 50px 110px -30px #000;animation:gateIn .8s var(--ease) both}
 .gatePanel img{display:block;width:68px;height:68px;margin:0 auto 18px}
 .gateName{margin:0;font-family:var(--head,var(--sans));font-weight:500;font-size:31px;line-height:1.1;letter-spacing:.2em;margin-right:-.2em;color:var(--paper)}
 .gateName small{display:block;margin-top:9px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.42em;color:var(--gold)}
@@ -17,10 +17,10 @@ html.gated .langGate{position:fixed;inset:0;z-index:1000;display:grid;overflow-y
 .gateList a i{flex:none;width:26px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--gold)}
 .gateList a b{flex:1;font-family:var(--head,var(--sans));font-weight:500;font-size:21px;line-height:1.2;letter-spacing:.015em}
 .gateList a svg{flex:none;width:20px;height:20px;color:var(--gold);transition:transform .4s var(--ease)}
-.gateList a.sug{border-color:var(--gold);background:#bf9e771f}
+.gateList a.sug{border-color:var(--gold);background:#c8a85b1f}
 .gateList a:focus-visible{outline:2px solid var(--goldHover);outline-offset:3px}
-.gateList a:active{background:#bf9e7740}
-@media(hover:hover){.gateList:hover a.sug:not(:hover){border-color:#ffffff21;background:#ffffff08}.gateList a:hover{border-color:var(--goldHover);background:#bf9e7733}.gateList a:hover svg{transform:translateX(5px)}}
+.gateList a:active{background:#c8a85b40}
+@media(hover:hover){.gateList:hover a.sug:not(:hover){border-color:#ffffff21;background:#ffffff08}.gateList a:hover{border-color:var(--goldHover);background:#c8a85b33}.gateList a:hover svg{transform:translateX(5px)}}
 html.gateLeaving .langGate{opacity:0;pointer-events:none}
 @keyframes gateIn{from{opacity:0;transform:translateY(26px) scale(.97)}}
 @media(max-width:560px){

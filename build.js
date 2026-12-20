@@ -19,6 +19,8 @@ const load = file => { const box = {window: {}}; vm.runInNewContext(fs.readFileS
   // На сайте — не больше пяти клиник на страну. Отбор и порядок — clinics-pick.js; страны, которых там нет, идут целиком.
   // Полный справочник clinics-full.js остаётся у нас и на сайт не выкладывается.
   const pick = require('./clinics-pick.js');
+  // Сальвадор убран из географии по просьбе заказчика (20.12.2026).
+  box.catalog = box.catalog.filter(c => c.country !== 'Сальвадор');
   box.catalog = [...new Set(box.catalog.map(c => c.country))].flatMap(country => {
     const own = box.catalog.filter(c => c.country === country);
     if (!pick[country]) { if (own.length > 5) throw new Error('Больше пяти клиник без отбора: ' + country); return own; }
@@ -43,7 +45,11 @@ const load = file => { const box = {window: {}}; vm.runInNewContext(fs.readFileS
 const template = fs.readFileSync(path.join(root, 'src/page.html'), 'utf8');
 for (const code of langs) {
   if (!fs.existsSync(path.join(root, 'i18n', code + '.js'))) { console.warn('Пропущен язык ' + code + ': нет i18n/' + code + '.js'); continue; }
-  const L = load('i18n/' + code + '.js'), t = L.t;
+  const L = load('i18n/' + code + '.js');
+  // Тексты, которых ещё нет в переводе, временно берутся из русского: список печатается, чтобы их перевести.
+  const ru = load('i18n/ru.js').t, lack = Object.keys(ru).filter(k => !(k in L.t));
+  if (lack.length) console.warn(code + ': нет перевода для ' + lack.join(', '));
+  const t = {...ru, ...L.t};
   const tg = 'https://t.me/RemansoConciergeBot?start=site_' + code;
   const wa = 'https://wa.me/5548991247740?text=' + encodeURIComponent(t.waHello);
   const special = {
@@ -67,6 +73,19 @@ for (const code of langs) {
     fdParas: t.fdText.map(x => '<p>' + esc(x) + '</p>').join(''),
     // Шрифты первого экрана грузятся заранее, чтобы заголовок не дёргался при открытии.
     fontLink: fontSet === 'persona' ? ['oswald', 'raleway'].flatMap(f => (code === 'ru' ? ['cyrillic', 'latin'] : ['latin']).map(set => '<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/' + f + '-' + set + '-' + (f === 'oswald' ? 500 : 400) + '-normal.woff2">')).join('') + '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="type-persona.css">' : '',
+    // Задачи клиентов: вопрос, короткий ответ и куда ведёт (раздел страницы или окно направления).
+    tasksList: t.tasks.map(([q, a, to], i) => {
+      const inner = '<span class="taskNum">' + String(i + 1).padStart(2, '0') + '</span><strong>' + esc(q) + '</strong><span class="taskA">' + esc(a) + '</span><svg class="taskGo" aria-hidden="true"><use href="#arr"/></svg>';
+      return '<li>' + (typeof to === 'number' ? '<button class="task" type="button" data-dir="' + to + '">' + inner + '</button>' : '<a class="task" href="' + to + '">' + inner + '</a>') + '</li>';
+    }).join(''),
+    pmList: t.pmList.map(x => '<li>' + esc(x) + '</li>').join(''),
+    lgTopics: t.lgTopics.map(([a, b], i) => '<li><b>' + String(i + 1).padStart(2, '0') + '</b><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
+    lgSteps: t.lgSteps.map(([a, b]) => '<li><strong>' + esc(a) + '</strong><span>' + esc(b) + '</span></li>').join(''),
+    lifeCities: t.lifeCities.map(x => '<li>' + esc(x) + '</li>').join(''),
+    lifePoints: t.lifePoints.map(([a, b]) => '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join(''),
+    // Команда: основатель с фото и роли специалистов. Новые люди добавляются в i18n (team) вместе с фото в img/team.
+    teamCards: t.team.map(([name, role, text]) => '<article class="member"><img src="img/leader/lead16-800.webp" alt="' + esc(name) + '" loading="lazy" decoding="async"><div><small>' + esc(role) + '</small><h3>' + esc(name) + '</h3><p>' + esc(text) + '</p></div></article>').join('') +
+      '<article class="roles"><h3>' + esc(t.teamRolesTitle) + '</h3><ul>' + t.teamRoles.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></article>',
     rulesList: t.rules.map(r => '<li>' + esc(r) + '</li>').join(''),
     medChips: t.medPopular.map(m => '<button data-contact="' + esc(t.medOver + ' — ' + m) + '">' + esc(m) + '</button>').join('')
   };

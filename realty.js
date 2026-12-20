@@ -36,14 +36,17 @@ const realty = (() => {
     };
   }
 
-  // На телефоне сначала 4 объекта, остальные по кнопке. На компьютере сразу все.
-  const phone = matchMedia('(max-width: 600px)'), FIRST = 4;
+  // Без фильтра — пять избранных проектов (первый крупно), остальные по кнопке «Показать ещё».
+  // Со страной — все объекты этой страны.
+  const FEATURED = ['brjurere', 'paoreef', 'gdlasagesse', 'brterra', 'pypalmanova'];
   const more = $('#reMore');
   let open = false;
   function draw() {
     matches = props.map((x, i) => i).filter(i => (!filter.country || props[i].country === filter.country));
-    const n = matches.length;
-    const shown = phone.matches && !open ? matches.slice(0, FIRST) : matches;
+    if (!filter.country) matches.sort((a, b) => (FEATURED.indexOf(props[a].code) + 1 || 99) - (FEATURED.indexOf(props[b].code) + 1 || 99));
+    const n = matches.length, pick = !filter.country && !open;
+    const shown = pick ? matches.slice(0, FEATURED.length) : matches;
+    list.classList.toggle('featured', pick);
     $('#total').textContent = n + ' ' + plural(n, T.objects);
     list.innerHTML = n ? shown.map(card).join('') : '<p class="estateEmpty">' + html(T.reEmpty) + '</p>';
     more.hidden = shown.length >= n;
@@ -56,7 +59,6 @@ const realty = (() => {
     open = true; draw();
     list.children[from]?.querySelector('h3 button')?.focus({preventScroll: true});
   };
-  phone.addEventListener('change', draw);
 
   chips('reCountry', 'country');
   draw();

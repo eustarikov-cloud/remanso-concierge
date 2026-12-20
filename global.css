@@ -1,9 +1,9 @@
 /* «Капитал и бизнес за рубежом»: четыре задачи — вопрос клиента, что делаем, итог. */
 #global .globalGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:1400px}
-#global .globalCard{position:relative;overflow:hidden;isolation:isolate;gap:14px;min-height:100%;padding:clamp(22px,2vw,30px);border-radius:22px;background:linear-gradient(165deg,#102227 0%,#0a1619 60%,#070e10 100%);border:1px solid #ffffff14;box-shadow:0 30px 60px -40px #000;text-align:left;color:var(--paper);transition:border-color .4s,translate .5s var(--ease),box-shadow .5s}
-#global .globalCard:before{content:'';position:absolute;inset:-1px;z-index:-1;background:radial-gradient(120% 70% at 0% 0%,#d4bc9a22,transparent 60%);opacity:.7;transition:opacity .5s}
+#global .globalCard{position:relative;overflow:hidden;isolation:isolate;gap:14px;min-height:100%;padding:clamp(22px,2vw,30px);border-radius:22px;background:linear-gradient(165deg,#141c33 0%,#172036 60%,#111a2e 100%);border:1px solid #ffffff14;box-shadow:0 30px 60px -40px #000;text-align:left;color:var(--paper);transition:border-color .4s,translate .5s var(--ease),box-shadow .5s}
+#global .globalCard:before{content:'';position:absolute;inset:-1px;z-index:-1;background:radial-gradient(120% 70% at 0% 0%,#dcc59622,transparent 60%);opacity:.7;transition:opacity .5s}
 #global .gTop{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-#global .gNum{font:600 clamp(40px,3.6vw,58px)/.9 var(--sans);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #d4bc9aaa}
+#global .gNum{font:600 clamp(40px,3.6vw,58px)/.9 var(--sans);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #dcc596aa}
 #global .globalCard small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--hi)}
 #global .globalCard strong{font:600 clamp(21px,1.7vw,26px)/1.15 var(--sans);letter-spacing:-.02em;margin-top:6px}
 #global .globalCard q{display:block;font-size:15px;line-height:1.45;color:#ffffffd9;padding-left:14px;border-left:2px solid var(--hi);quotes:'«' '»'}
@@ -13,7 +13,7 @@
 #global .gResult svg{width:18px;height:18px;color:var(--hi);stroke-width:1.6;transition:translate .5s var(--ease)}
 #global .globalCard:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 @media(hover:hover){
- #global .globalCard:hover{border-color:#d4bc9a80;translate:0 -6px;box-shadow:0 40px 70px -40px #000,0 0 0 1px #d4bc9a40}
+ #global .globalCard:hover{border-color:#dcc59680;translate:0 -6px;box-shadow:0 40px 70px -40px #000,0 0 0 1px #dcc59640}
  #global .globalCard:hover:before{opacity:1}
  #global .globalCard:hover .gResult svg{translate:5px 0}
 }

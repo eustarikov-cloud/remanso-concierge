@@ -2,12 +2,12 @@
    Карибы — одна узкая карточка: заголовок, кнопка «5 стран» со списком и «Узнать условия».
    Список раскрывается анимацией GSAP (programs.js). Выпадение карточек стран — в scroll.js. */
 
-.caribbean{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px 28px;margin-top:clamp(18px,2vw,28px);padding:clamp(20px,2.2vw,30px) clamp(22px,2.6vw,36px);background:#0a1619;border:1px solid #ffffff17;border-radius:22px;color:var(--paper)}
+.caribbean{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px 28px;margin-top:clamp(18px,2vw,28px);padding:clamp(20px,2.2vw,30px) clamp(22px,2.6vw,36px);background:#172036;border:1px solid #ffffff17;border-radius:22px;color:var(--paper)}
 .caribbean .over{margin-bottom:8px}
 .caribbean h3{font:600 clamp(20px,1.7vw,26px)/1.2 var(--sans);letter-spacing:-.02em}
 
 /* Кнопка списка: текст и тонкая золотая стрелка, без рамок */
-.cbiToggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:var(--paper);border-bottom:1px solid #d4bc9a66}
+.cbiToggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:var(--paper);border-bottom:1px solid #dcc59666}
 .cbiToggle svg{width:16px;height:16px;color:var(--hi);rotate:90deg;transition:rotate .5s var(--ease)}
 .cbiToggle[aria-expanded=true] svg{rotate:-90deg}
 .cbiToggle:hover{border-color:var(--hi)}
@@ -28,7 +28,7 @@
 .cbiName{position:absolute;left:14px;right:14px;bottom:14px;font:600 16px/1.2 var(--sans);letter-spacing:-.01em;text-wrap:balance}
 .cbiCard:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 @media(hover:hover){
- .cbiCard:hover{translate:0 -6px;box-shadow:0 26px 50px -22px #000,0 0 0 1px #d4bc9a80}
+ .cbiCard:hover{translate:0 -6px;box-shadow:0 26px 50px -22px #000,0 0 0 1px #dcc59680}
  .cbiCard:hover img{transform:scale(1.07)}
 }
 @media(max-width:700px){

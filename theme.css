@@ -1,0 +1,234 @@
+/* Remanso Family Office: палитра как на remanso.travel.
+   Основной цвет — глубокий синий, золото — только мелкие акценты (подписи, линии), бежевый — кнопки и мелкие детали.
+   Светлые разделы (.light, .sand) — как белые и бежевые блоки на remanso.travel. Подключается последним. */
+:root{--navy:#273251;--deep:#1b2440;--ink:#141c33;--bg:#1d2644;--panel:#1f2947;--paper:#f6f3ee;--muted:#bcc2d2;--line:#ffffff1c;
+ --gold:#dbba69;--hi:#dbba69;--goldHover:#e7cd8c;--script:#dbba69;--beige:#e4dccb;--sand:#efe9dc;--cream:#f7f6f3;--text:#1a1f2e;--textMuted:#4a5066;
+ --r:22px;--rs:14px}
+body{background:var(--bg) linear-gradient(180deg,#1b2440 0,#222c4b 22%,#1d2644 48%,#222c4b 74%,#1b2440 100%)}
+/* Блоки шире: экран используется полнее */
+.wrap{width:min(1380px,100% - 2 * var(--pad))}
+/* Кнопки: мягкие и закруглённые; главная — бежево-золотая, как на remanso.travel */
+.primary,.outline,button.text,.footContacts a,.soc{border-radius:999px}
+.primary{background:var(--beige);color:var(--text);border-color:transparent}
+.primary:hover{background:#efe6d2}
+.outline{border-color:#ffffff4d}
+/* Мягкие формы карточек и окон */
+dialog{border-radius:28px}
+:is(.scard .print,.geoCard,.country,.globalCard,.property,.cbiCard,.caribbean,.steps article,.soc,.footContacts a){border-radius:var(--r)}
+/* Акцентная вторая строка заголовка — тёплый бежевый вместо золота */
+h1 .accent,h2 .accent{color:var(--beige)}
+.over{color:var(--gold);letter-spacing:.16em}
+
+/* Светлые разделы: текст тёмный */
+.light,.sand{--paper:var(--text);--muted:var(--textMuted);--line:#1a1f2e1f;color:var(--text)}
+.light{background:var(--cream)}
+.sand{background:var(--beige)}
+:is(.light,.sand) :is(h2,h3,dt,strong){color:var(--text)}
+:is(.light,.sand) h2 .accent{color:#8a6a26}
+:is(.light,.sand) .over{color:#6e5219}
+:is(.light,.sand) p{color:var(--textMuted)}
+:is(.light,.sand) .primary{background:var(--navy);color:#fff}
+:is(.light,.sand) .primary:hover{background:#33406a}
+:is(.light,.sand) .outline{border-color:#1a1f2e40;color:var(--text)}
+:is(.light,.sand) button.text{color:var(--text)}
+.band{padding:clamp(70px,8vw,120px) 0}
+
+/* Выгоды направлений — без галочек, мягкими плашками */
+.perks{gap:10px}
+.perks li{padding:8px 16px;border:1px solid #ffffff26;border-radius:999px;font-size:14px;background:#ffffff08}
+.perks li:before{display:none}
+@media(max-width:700px){.perks{flex-direction:row;flex-wrap:wrap}.perks li{font-size:13px;padding:7px 13px}}
+
+/* Первый экран: заметная кнопка по ПМЖ */
+.heroActions{flex-wrap:wrap}
+.pmBtn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-weight:600;font-size:15px;transition:background .3s,color .3s}
+.pmBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.pmBtn:hover{background:var(--gold);color:var(--text)}
+.heroLeader:before{background:radial-gradient(closest-side,#3a4a7a99,transparent)}
+
+/* Общие заголовки светлых и новых блоков */
+:is(.tasksHead,.legalHead,.lifeHead,.teamHead){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(40px,6vw,100px);align-items:end}
+:is(.tasksHead,.legalHead,.lifeHead,.teamHead) h2{font-size:clamp(34px,4.2vw,64px);margin:0}
+:is(.tasksHead,.lifeHead,.teamHead)>p,.legalLead p{margin:0;font-size:17px;line-height:1.6;max-width:52ch}
+.legalLead .primary{margin-top:26px}
+
+/* Задачи клиентов */
+.tasks{padding:clamp(70px,8vw,120px) 0}
+.taskGrid{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+.task{position:relative;display:flex;flex-direction:column;gap:12px;height:100%;width:100%;text-align:left;padding:26px 24px 60px;border-radius:var(--r);background:#fff;border:1px solid #1a1f2e14;color:var(--text);box-shadow:0 18px 40px -30px #1b244059;transition:translate .45s var(--ease),box-shadow .45s,border-color .3s}
+.task:hover{translate:0 -4px;border-color:#27325159;box-shadow:0 26px 50px -28px #1b244080}
+.taskNum{font:500 15px var(--head,inherit);color:#6e5219;letter-spacing:.08em}
+.task strong{font:500 clamp(19px,1.45vw,23px)/1.2 var(--head,inherit);text-transform:uppercase;letter-spacing:.01em;color:var(--text)}
+.taskA{font-size:15px;line-height:1.55;color:var(--textMuted)}
+.taskGo{position:absolute;right:22px;bottom:22px;width:34px;height:34px;padding:8px;border-radius:50%;background:var(--navy);color:#fff;fill:none;stroke:currentColor;stroke-width:2;transition:background .3s,rotate .45s var(--ease)}
+.task:hover .taskGo{background:var(--gold);color:var(--text);rotate:-45deg}
+
+/* Вопросы по ПМЖ */
+.pmzh{margin-top:clamp(28px,3vw,44px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px 60px;align-items:center;padding:clamp(30px,4vw,56px);border-radius:28px;background:linear-gradient(120deg,#273251,#1d2644 70%);color:#fff;scroll-margin-top:calc(var(--header) + 20px)}
+.pmzh .over{color:var(--gold)}
+.pmzh h3{margin:10px 0 14px;font-size:clamp(30px,3.4vw,48px);color:#fff}
+.pmzh p{color:#d4d9e5;max-width:60ch;font-size:16px;line-height:1.6;margin:0}
+.pmzh ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.pmzh li{padding:7px 14px;border-radius:999px;background:#ffffff12;font-size:14px;color:#eef0f5}
+.pmActions{display:flex;flex-direction:column;gap:12px;min-width:250px}
+.pmActions .primary{background:var(--beige);color:var(--text)}
+.pmActions .outline{border-color:#ffffff4d;color:#fff;justify-content:center}
+
+/* Страны: две группы */
+.geoGrid{display:block}
+.geoSet+.geoSet{margin-top:clamp(28px,3vw,44px)}
+.geoGroup{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.geoSetGrid{display:grid;gap:clamp(10px,1.2vw,18px)}
+.geoSet.la .geoSetGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.geoSet.la .geoCard{aspect-ratio:4/3}
+.geoSet.cb .geoSetGrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.geoCard{border-radius:var(--r)}
+.geoCard:is([data-country="tt"],[data-country="kn"],[data-country="ag"]){container-type:size}
+.geoCard:is([data-country="tt"],[data-country="kn"],[data-country="ag"]) .geoText b{font-size:min(1em,10cqw)}
+@media(max-width:1120px){
+ .geoSet.la .geoSetGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .geoSet.la .geoCard:first-child{grid-column:span 3;aspect-ratio:3/1}
+ .geoSet.cb .geoSetGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .geoSet.cb .geoCard:first-child{grid-column:span 2;aspect-ratio:auto}
+}
+@media(max-width:600px){
+ .geoSet.la .geoSetGrid,.geoSet.cb .geoSetGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .geoSet.la .geoCard:first-child{grid-column:auto;aspect-ratio:3/4}
+ .geoSet.la .geoCard{aspect-ratio:3/4}
+ .geoSet.cb .geoCard:first-child{grid-column:span 2;aspect-ratio:2/1}
+}
+
+/* Юридические и финансовые консультации */
+.legal{padding:clamp(70px,8vw,120px) 0}
+.legalGrid{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+.legalGrid li{padding:28px 28px 30px;border-radius:var(--r);background:#f7f3ea;border:1px solid #1a1f2e12}
+.legalGrid b{display:block;font:500 15px var(--head,inherit);letter-spacing:.08em;color:#6e5219}
+.legalGrid h3{margin:16px 0 10px;font-size:clamp(20px,1.6vw,24px)}
+.legalGrid p{margin:0;font-size:15px;line-height:1.55}
+.legalSteps{list-style:none;margin:clamp(30px,3.5vw,48px) 0 0;padding:28px clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-radius:var(--r);background:var(--navy);counter-reset:s}
+.legalSteps li{position:relative;padding-left:46px;counter-increment:s}
+.legalSteps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--text);font:600 15px var(--head,inherit)}
+.legalSteps strong{display:block;color:#fff;font:500 18px var(--head,inherit);text-transform:uppercase;letter-spacing:.02em}
+.legalSteps span{display:block;margin-top:6px;color:#c9cfdc;font-size:14px;line-height:1.5}
+.legalNote{margin:18px 0 0;font-size:14px}
+
+/* Опыт жизни в регионе */
+.life{padding:clamp(70px,8vw,120px) 0}
+.lifeCities{list-style:none;padding:0;margin:clamp(30px,3.5vw,44px) 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.lifeCities li{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid #1a1f2e17;font-weight:600;color:var(--text)}
+.lifeCities li:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.lifeGrid{margin:clamp(24px,3vw,36px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+.lifeGrid>div{padding:26px;border-radius:var(--r);background:#fff;border:1px solid #1a1f2e12}
+.lifeGrid dt{font:500 20px/1.2 var(--head,inherit);text-transform:uppercase;color:var(--text)}
+.lifeGrid dd{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--textMuted)}
+
+/* Теория пяти флагов. Часть 1: философия и интервью */
+#about{padding-bottom:clamp(60px,7vw,110px)}
+.philVideo{margin-top:clamp(36px,4vw,60px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ytLite{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 30px 70px -30px #000}
+.ytLite img,.ytLite iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.ytLite img{transition:transform .9s var(--ease),filter .5s}
+.ytLite:hover img{transform:scale(1.04);filter:brightness(.85)}
+.ytPlay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#ff2a3d;color:#fff;box-shadow:0 12px 30px #0006;transition:scale .4s var(--ease)}
+.ytPlay svg{width:30px;height:30px;margin-left:4px}
+.ytLite:hover .ytPlay{scale:1.08}
+.videoTitle{margin:12px 0 0;font:500 clamp(22px,2vw,30px)/1.2 var(--head,inherit);text-transform:uppercase;color:#fff;max-width:none}
+.videoText p:not(.videoTitle){font-size:16px;line-height:1.6}
+/* Часть 2: сами флаги на бежевом фоне */
+.flagsBand{padding:clamp(70px,8vw,120px) 0}
+.flagsBand h2{font-size:clamp(30px,3.6vw,54px);max-width:20ch;margin:0}
+.flagsBand .flags{border-bottom-color:#1a1f2e26}
+.flagsBand .flags h3{color:var(--text)}
+.flagsNote{margin:28px 0 0;font-size:17px;max-width:70ch}
+
+/* Как мы работаем: шаги на одной линии */
+#how .steps{list-style:none;padding:0;position:relative;counter-reset:none}
+#how .steps li{position:relative;padding:30px 26px 30px;border-radius:var(--r);background:#fff;border:1px solid #1a1f2e12}
+#how .steps b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font:500 18px var(--head,inherit)}
+#how .steps h3{margin:20px 0 10px;color:var(--text)}
+#how .steps p{margin:0;color:var(--textMuted)}
+@media(min-width:1121px){
+ #how .steps:before{content:'';position:absolute;left:26px;right:26px;top:53px;height:1px;background:linear-gradient(90deg,#9a7a2e66,#9a7a2e22)}
+ #how .steps li{background:transparent;border:0;padding:30px 20px 0 0}
+}
+.light #how .rules{border-top-color:#1a1f2e1f}
+.light .rules li{color:var(--text)}
+
+/* Команда */
+.teamGrid{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(12px,1.3vw,20px)}
+.member{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);border-radius:var(--r);overflow:hidden;background:var(--navy);color:#fff}
+.member img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:50% 12%}
+.member div{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end}
+.member small{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.member h3{margin:10px 0 12px;font-size:clamp(26px,2.4vw,36px);color:#fff!important}
+.member p{margin:0;color:#c9cfdc!important}
+.roles{padding:clamp(24px,3vw,40px);border-radius:var(--r);background:#fff;border:1px solid #1a1f2e12}
+.roles h3{margin:0 0 18px;font-size:22px}
+.roles ul{list-style:none;margin:0;padding:0}
+.roles li{padding:13px 0;border-top:1px solid #1a1f2e14;font-weight:600;color:var(--text);display:flex;gap:12px;align-items:center}
+.roles li:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+
+/* Вопросы: светлый блок */
+.light #faq{padding-block:clamp(70px,8vw,120px)}
+.light #questions details{border-color:#1a1f2e1f}
+.light #questions summary{color:var(--text)}
+.light #questions p{color:var(--textMuted)}
+
+/* Подвал: спокойнее и читаемее */
+footer.dark{background:#161e36;border-top:0}
+footer .footLead{color:#c9cfdc;font-size:17px;line-height:1.6;max-width:62ch}
+.footContacts a{background:#ffffff0a;border-color:#ffffff1f;border-radius:var(--r)}
+.footContacts span{font-weight:500;letter-spacing:.02em;color:#aeb6c8}
+.footContacts b{font-weight:600;font-size:16px;letter-spacing:0}
+.slogan{color:#ffffff59;letter-spacing:.02em}
+.slogan span{color:var(--beige)}
+.disclaimer{color:#8f97ab;font-size:12.5px;line-height:1.7}
+.foot{font-size:14px;color:#aeb6c8;gap:14px 28px}
+.foot a,.foot button{color:#d4d9e5}
+
+@media(max-width:1120px){
+ .taskGrid,.lifeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .legalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .legalSteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pmzh{grid-template-columns:1fr}
+ .philVideo{grid-template-columns:1fr}
+ .teamGrid{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+ :is(.tasksHead,.legalHead,.lifeHead,.teamHead){grid-template-columns:1fr;align-items:start}
+}
+@media(max-width:700px){
+ .tasks{padding:56px 0}
+ .taskGrid{grid-template-columns:1fr;gap:8px;margin-top:26px}
+ .task{flex-direction:row;align-items:center;padding:16px 56px 16px 18px;gap:12px}
+ .task .taskA{display:none}
+ .task strong{font-size:17px}
+ .taskGo{bottom:auto;top:50%;translate:0 -50%;right:14px;width:30px;height:30px;padding:7px}
+ .pmzh{padding:26px 22px}
+ .pmActions{min-width:0}
+ .legal,.life,.flagsBand{padding:0}
+ .legalGrid,.lifeGrid,.legalSteps{grid-template-columns:1fr}
+ .member{grid-template-columns:1fr}
+ .member img{min-height:0;aspect-ratio:4/3}
+ main .light,main .sand{border-top:0}
+}
+
+/* Без лишних подложек: светлые и бежевые полосы не дают отступам «вытекать» наружу */
+.light,.sand{display:flow-root}
+/* Недвижимость: без отдельного тёмного листа, на общем синем фоне */
+#realty .sheet{background:transparent;border-top:0;clip-path:none!important;transform:none!important}
+/* Пять избранных проектов: первый крупно, четыре рядом */
+#realty .estateGrid.featured{grid-template-columns:repeat(4,minmax(0,1fr))}
+#realty .estateGrid.featured .property:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+#realty .estateGrid.featured .property:first-child h3{font-size:clamp(24px,2.2vw,34px)}
+@media(max-width:1180px){#realty .estateGrid.featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#realty .estateGrid.featured{grid-template-columns:1fr}#realty .estateGrid.featured .property:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/3.4}}
+
+/* Портрет основателя без фона: стоит прямо на синем, за ним мягкий свет */
+.heroLeader:before{inset:4% -8% 6%;background:radial-gradient(closest-side,#3d4f86cc,#27325166 55%,transparent)}
+.heroLeader img{-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%);-webkit-mask-composite:source-over;mask-composite:add;object-fit:cover;object-position:50% 0}
+.member{background:linear-gradient(160deg,#33416b,#1d2644)}
+.member img{object-fit:cover;object-position:50% 8%}
+/* Плашки YouTube и Instagram в подвале — в синей гамме */
+.soc{background:radial-gradient(60% 150% at 0% 50%,color-mix(in srgb,var(--c) 18%,transparent),transparent 72%),linear-gradient(120deg,#26315099,#1b244099)!important;border-color:#ffffff1f!important}
+.light #team{padding-block:clamp(70px,8vw,120px)}@media(max-width:700px){.light #team{padding-block:0}}

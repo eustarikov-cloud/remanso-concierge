@@ -2535,20 +2535,6 @@ const catalog = [
   ]
  },
  {
-  "country": "Сальвадор",
-  "code": "sv",
-  "city": "El Salvador",
-  "name": "clinic Endodontics",
-  "source": "clinic-endodontics",
-  "doctors": [
-   {
-    "name": "Stefany Colato",
-    "field": "Эндодонтист",
-    "source": "stefany-colato"
-   }
-  ]
- },
- {
   "country": "Аргентина",
   "code": "ar",
   "city": "Буэнос-Айрес",

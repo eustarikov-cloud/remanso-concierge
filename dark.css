@@ -1,7 +1,7 @@
 /* Remanso Concierge v13: тёмная тема и фото руководителя.
    Подключается последним и перекрывает светлые (кремовые) разделы из style.css и redesign.css. */
-:root{--ink:#000a0d;--navy:#0c1b20;--paper:#f0eae3;--panel:#071317;--muted:#a3abad;--line:#ffffff1a;--bg:#000a0d;--gold:#bf9e77;--hi:#bf9e77;--goldHover:#d4bc9a;--script:#e2c27a}
-body{background:var(--bg) linear-gradient(180deg,#05090a 0,#0b181b 18%,#060b0c 42%,#0b191c 66%,#05090a 100%);color:var(--paper)}
+:root{--ink:#0f1729;--navy:#1b2541;--paper:#f0eae3;--panel:#131c31;--muted:#a3abad;--line:#ffffff1a;--bg:#0f1729;--gold:#c8a85b;--hi:#c8a85b;--goldHover:#dcc596;--script:#dbba69}
+body{background:var(--bg) linear-gradient(180deg,#0e1628 0,#18223b 18%,#111a2e 42%,#18223b 66%,#0e1628 100%);color:var(--paper)}
 .dark,.hero{background:transparent;--line:#ffffff1f;--muted:#b6bdc9}
 .over{color:var(--hi)}
 .outline{border-color:#ffffff40;color:var(--paper)}
@@ -15,9 +15,9 @@ dialog{color:var(--paper);box-shadow:0 40px 90px #000c;border:1px solid #ffffff1
 #content .topic{background:#ffffff0d}
 .globalCard{border-color:#ffffff12;box-shadow:0 24px 50px -34px #000}
 .steps b{color:var(--hi)}
-.steps article{border-top-color:#d4bc9a66}
+.steps article{border-top-color:#dcc59666}
 .rules li:before{color:var(--gold)}
-.programBar{background:#05090adb}
+.programBar{background:#0e1628db}
 #programTabs{background:#ffffff0d;border:1px solid #ffffff17}
 #programTabs:before{background:var(--gold)}
 #programTabs button[aria-selected=true]{color:var(--ink)!important}
@@ -26,7 +26,7 @@ dialog{color:var(--paper);box-shadow:0 40px 90px #000c;border:1px solid #ffffff1
 .medRequest:hover{background:#ffffff24}
 
 /* Первый экран: портрет руководителя справа, текст слева */
-.hero{background:#050808;min-height:clamp(680px,92svh,940px)}
+.hero{background:#101830;min-height:clamp(680px,92svh,940px)}
 .hero:after{display:none}
 /* Верх портрета (макушка) на линии подписи над заголовком, подпись к портрету на линии нижнего края текста */
 .hero{--heroBottom:clamp(40px,6vw,90px)}
@@ -37,7 +37,7 @@ dialog{color:var(--paper);box-shadow:0 40px 90px #000c;border:1px solid #ffffff1
 .leader{margin:0;position:relative}
 .leader img{display:block;width:100%}
 .heroLeader{justify-self:end;align-self:stretch;width:100%;max-width:640px;min-height:min(80svh,820px);isolation:isolate}
-.heroLeader:before{content:'';position:absolute;inset:8% -12% 0;z-index:-1;background:radial-gradient(closest-side,#1a373fa6,transparent)}
+.heroLeader:before{content:'';position:absolute;inset:8% -12% 0;z-index:-1;background:radial-gradient(closest-side,#2c3c66a6,transparent)}
 .heroLeader img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 3%,#000 70%,transparent 98%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 3%,#000 70%,transparent 98%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
 .heroLeader figcaption{position:absolute;left:50%;bottom:var(--heroBottom);line-height:1;translate:-50% 0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffffffc7;white-space:nowrap}
 
@@ -49,7 +49,7 @@ dialog{color:var(--paper);box-shadow:0 40px 90px #000c;border:1px solid #ffffff1
 
 /* Страны и недвижимость на тёмном фоне */
 #realty.paper{background:transparent}
-#realty .sheet{background:#0b191c;border-top:1px solid #d4bc9a26}
+#realty .sheet{background:#18223b;border-top:1px solid #dcc59626}
 
 
 footer.dark{background:transparent;border-top:1px solid #ffffff12}
@@ -99,5 +99,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{
 header nav :is(a,button){white-space:nowrap}
 @media(max-width:1340px) and (min-width:1101px){header nav{gap:clamp(12px,1.6vw,22px)}header nav :is(a,button){font-size:13px}}
 
-/* Палитра WhiteWill: фон почти чёрный, белый текст остаётся белым, заголовки молочные (#f0eae3), все бывшие золотые акценты — песочные (#bf9e77). Рукописные подписи стран — прежнее золото (--script). */
+/* Палитра WhiteWill: фон почти чёрный, белый текст остаётся белым, заголовки молочные (#f0eae3), все бывшие золотые акценты — песочные (#c8a85b). Рукописные подписи стран — прежнее золото (--script). */
 h2,h3{color:var(--paper)}

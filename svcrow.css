@@ -24,7 +24,7 @@
  .svcRow .scard:hover{flex-grow:1.6}
  .svcRow .scard:hover img{filter:none;transform:scale(1.05)}
  .svcRow .scard:hover{translate:0 -8px}
- .svcRow .scard:hover .print{box-shadow:0 34px 60px -22px #000,0 0 0 1px #d4bc9a80}
+ .svcRow .scard:hover .print{box-shadow:0 34px 60px -22px #000,0 0 0 1px #dcc59680}
  .scard:hover .go{translate:.3em 0}
  .scard:hover .caption{left:12px;right:8px;font-size:clamp(15px,1.2vw,22px);letter-spacing:0}
 }

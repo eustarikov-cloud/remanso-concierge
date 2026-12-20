@@ -5,7 +5,7 @@ window.TERMS = [
  ['Парагвай','Paraguay','Paraguay','Paraguai'], ['Коста-Рика','Costa Rica','Costa Rica','Costa Rica'], ['Чили','Chile','Chile','Chile'],
  ['Панама','Panama','Panamá','Panamá'], ['Гренада','Grenada','Granada','Granada'], ['ОАЭ','UAE','EAU','Emirados Árabes'],
  ['Мексика','Mexico','México','México'], ['Колумбия','Colombia','Colombia','Colômbia'], ['Доминиканская Республика','Dominican Republic','República Dominicana','República Dominicana'],
- ['Эквадор','Ecuador','Ecuador','Equador'], ['Сальвадор','El Salvador','El Salvador','El Salvador'],
+ ['Эквадор','Ecuador','Ecuador','Equador'], ['Сальвадор','El Salvador','El Salvador','El Salvador'], ['Перу','Peru','Perú','Peru'], ['Тринидад и Тобаго','Trinidad and Tobago','Trinidad y Tobago','Trinidad e Tobago'], ['Сент-Китс и Невис','Saint Kitts and Nevis','San Cristóbal y Nieves','São Cristóvão e Névis'], ['Антигуа и Барбуда','Antigua and Barbuda','Antigua y Barbuda','Antígua e Barbuda'], ['Доминика','Dominica','Dominica','Dominica'], ['Сент-Люсия','Saint Lucia','Santa Lucía','Santa Lúcia'],
  ['Апартаменты','Apartment','Departamento','Apartamento'], ['Дом / вилла','House / villa','Casa / villa','Casa / vila'], ['Отельный номер','Hotel unit','Unidad hotelera','Unidade hoteleira'],
  ['Проект','Off-plan','En proyecto','Na planta'], ['Готов','Ready','Terminado','Pronto'], ['Строится','Under construction','En construcción','Em obras'],
  ['за м²','per m²','por m²','por m²'],

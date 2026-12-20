@@ -61,12 +61,12 @@
     // Страны: карточки переворачиваются из глубины — левые слева, правые справа, фото приближается,
     // название и подпись от руки выезжают следом.
     const geoCards = gsap.utils.toArray('#geoGrid .geoCard');
-    const cols = () => getComputedStyle($('#geoGrid')).gridTemplateColumns.split(' ').length;
+    // Колонки считаем в своей группе стран (Латинская Америка или Карибы).
+    const place = el => { const g = el.parentElement, n = getComputedStyle(g).gridTemplateColumns.split(' ').length; return [[...g.children].indexOf(el) % n, n]; };
     gsap.set(geoCards, {opacity: 0});
     ST.batch(geoCards, {start: 'top 92%', once: true, onEnter: els => {
-      const n = cols();
       oneByOne(els, .07, el => {
-        const c = geoCards.indexOf(el) % n, img = el.querySelector('img');
+        const [c, n] = place(el), img = el.querySelector('img');
         gsap.timeline({onComplete: quiet([el, img])})
           .fromTo(el, {
             rotationY: c < n / 2 ? 70 : -70, x: (c - (n - 1) / 2) * (narrow ? 50 : 30), y: narrow ? 70 : 110, z: -300, scale: .8, opacity: 0,
@@ -103,7 +103,7 @@
       gsap.from(el, {y: rise, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 90%', once: true}}));
 
     // Карточки появляются группами, по рядам.
-    ST.batch('#categories .direction, .steps article, .whyList > div, #questions details, #cases .lines > *', {
+    ST.batch('#categories .direction, .steps li, .whyList > div, #questions details, .taskGrid li, .legalGrid li, .legalSteps li, .lifeGrid > div, .lifeCities li, .teamGrid > *', {
       start: 'top 92%', once: true,
       onEnter: els => gsap.from(els, {y: rise, opacity: 0, stagger: .07, duration: .9, ease: 'power3.out', overwrite: true})
     });
@@ -125,11 +125,7 @@
     gsap.utils.toArray('.globeHead > *').forEach(el =>
       gsap.from(el, {y: rise, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 90%', once: true}}));
 
-    // Недвижимость, как в PaperDrops: тёмный лист опускается, расправляется и раскрывается во всю ширину.
-    gsap.fromTo('#realty .sheet',
-      {clipPath: narrow ? 'inset(0% 5% 0% 5% round 26px)' : 'inset(0% 10% 0% 10% round 40px)', rotationX: narrow ? 10 : 18, y: narrow ? 60 : 140, scale: .97, transformPerspective: 1500, transformOrigin: '50% 0%'},
-      {clipPath: 'inset(0% 0% 0% 0% round 0px)', rotationX: 0, y: 0, scale: 1, ease: 'none',
-        scrollTrigger: {trigger: '#realty', start: 'top 98%', end: 'top 8%', scrub: .7}});
+    // Тёмный лист недвижимости убран (правки 20.12.2026): раздел стоит на общем фоне без отдельной анимации.
     // Объекты и страны появляются по очереди, как в Queued Scroll Reveal от Osmo: карточки, которые
     // одновременно доехали до экрана, встают в очередь и проявляются одна за другой.
     // Если прокрутить обратно вверх, карточка снова прячется и при возвращении появится заново.

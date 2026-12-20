@@ -2,11 +2,11 @@
 
 /* Шапка: язык и мессенджеры */
 .actions{gap:10px}
-.msg{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 15px;border-radius:40px;border:1px solid #d4bc9a80;font-size:14px}
+.msg{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 15px;border-radius:40px;border:1px solid #dcc59680;font-size:14px}
 .msg svg{width:17px;height:17px;color:var(--gold)}
 .msg.wa{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .msg.wa svg{color:var(--ink)}
-.msg:hover{background:#d4bc9a26}.msg.wa:hover{background:var(--goldHover);border-color:var(--goldHover)}
+.msg:hover{background:#dcc59626}.msg.wa:hover{background:var(--goldHover);border-color:var(--goldHover)}
 .lang{position:relative}
 .lang summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 8px;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.08em;border:0;width:auto}
 .lang summary::-webkit-details-marker{display:none}
@@ -35,8 +35,8 @@ h1 .accent{display:block;color:var(--hi)}
 .trust li{font-size:13px;line-height:1.4;color:#d5d9de}
 .trust b{display:block;font:400 26px/1.15 var(--sans);color:var(--hi);margin-bottom:4px}
 .directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.directions a{position:relative;display:flex;flex-direction:column;min-height:clamp(168px,15vw,212px);padding:22px 22px 20px;border-radius:20px;background:#1022278c;border:1px solid #ffffff26;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .35s,border-color .35s,transform .45s var(--ease)}
-.directions a:hover{background:#102227d9;border-color:#d4bc9aa8;transform:translateY(-4px)}
+.directions a{position:relative;display:flex;flex-direction:column;min-height:clamp(168px,15vw,212px);padding:22px 22px 20px;border-radius:20px;background:#141c338c;border:1px solid #ffffff26;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .35s,border-color .35s,transform .45s var(--ease)}
+.directions a:hover{background:#141c33d9;border-color:#dcc596a8;transform:translateY(-4px)}
 .directions svg{width:34px;height:34px;color:var(--gold);stroke-width:1.5}
 .directions small{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.14em;color:#ffffff8c}
 .directions strong{margin-top:auto;font:400 clamp(20px,1.65vw,26px)/1.18 var(--sans);letter-spacing:-.01em;padding-right:26px}
@@ -61,21 +61,21 @@ h1 .accent{display:block;color:var(--hi)}
 .chips button:hover{border-color:var(--gold)}
 .chips [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .chips.small button{min-height:34px;font-size:13px;padding:5px 12px}
-.chips.light button{border-color:#162f3640}
-.chips.light button:hover{background:#1022270d}
+.chips.light button{border-color:#27325140}
+.chips.light button:hover{background:#141c330d}
 
 /* Недвижимость: сетка карточек, которые появляются по очереди */
 #realty.paper{padding:0;background:var(--paper);overflow:clip}
-#realty .sheet{padding:0 0 clamp(70px,8vw,120px);background:#12272c;will-change:clip-path,transform}
+#realty .sheet{padding:0 0 clamp(70px,8vw,120px);background:#1d2844;will-change:clip-path,transform}
 .estateHead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}
 .estateIntro{max-width:640px}
 .estateIntro p{font-size:16px;margin-top:16px;color:var(--muted)}
 .reActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
-.reActions .text{border-bottom:1px solid #d4bc9a99}
+.reActions .text{border-bottom:1px solid #dcc59699}
 .estateFilters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:clamp(26px,3vw,40px);padding:18px 0;border-top:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f}
 .estateGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.6vw,24px);margin-top:clamp(26px,3vw,40px)}
-#listings .property{display:flex;flex-direction:column;background:#162f36;border:1px solid #d4bc9a33;border-radius:22px;overflow:hidden;transition:border-color .35s,box-shadow .45s,translate .45s var(--ease)}
-#listings .property:hover{border-color:#d4bc9aa8;translate:0 -4px;box-shadow:0 26px 50px -30px #000}
+#listings .property{display:flex;flex-direction:column;background:#273251;border:1px solid #dcc59633;border-radius:22px;overflow:hidden;transition:border-color .35s,box-shadow .45s,translate .45s var(--ease)}
+#listings .property:hover{border-color:#dcc596a8;translate:0 -4px;box-shadow:0 26px 50px -30px #000}
 #listings .property:hover .estateCover img{transform:scale(1.05)}
 .estateCover{aspect-ratio:4/3;flex:none}
 .estateBottom{justify-content:flex-end}
@@ -88,7 +88,7 @@ h1 .accent{display:block;color:var(--hi)}
 .estateActions{margin-top:auto}
 .estateCopy .estateActions{margin-top:18px}
 .estateEmpty{padding:40px 0}
-.estateMore{display:flex;margin:28px auto 0;border-color:#d4bc9a99}
+.estateMore{display:flex;margin:28px auto 0;border-color:#dcc59699}
 .estateMore span{opacity:.65}
 
 /* Медицина и общие вводки */
@@ -99,21 +99,21 @@ h1 .accent{display:block;color:var(--hi)}
 /* Международные задачи и правила */
 .globalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .globalCard{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.5vw,34px);border-radius:22px;background:var(--panel);box-shadow:0 18px 44px -30px #00059;border:1px solid transparent;transition:border-color .3s,transform .45s var(--ease)}
-.globalCard:hover{border-color:#d4bc9a;transform:translateY(-3px)}
-.globalCard small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7d6548}
+.globalCard:hover{border-color:#dcc596;transform:translateY(-3px)}
+.globalCard small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6a26}
 .globalCard strong{font:400 clamp(22px,1.9vw,29px)/1.2 var(--sans)}
 .globalCard span{color:var(--muted);font-weight:500;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.globalCard i{font-style:normal;font-size:14px;margin-top:auto;color:#7d6548}
+.globalCard i{font-style:normal;font-size:14px;margin-top:auto;color:#8a6a26}
 .rules{margin-top:28px;border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
 .rules .over{margin:0}
 .rules ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
 .rules li{font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}
-.rules li:before{content:'✓';color:#7d6548;font-weight:700}
+.rules li:before{content:'✓';color:#8a6a26;font-weight:700}
 
 /* Подвал */
 .footLead{margin-top:16px;color:#d5d9de}
 footer .footContacts{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 30px}
-.footContacts a{display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:18px;border:1px solid #d4bc9a80;background:#10222799;backdrop-filter:blur(8px);min-width:260px}
+.footContacts a{display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:18px;border:1px solid #dcc59680;background:#141c3399;backdrop-filter:blur(8px);min-width:260px}
 .footContacts a:hover{border-color:var(--hi)}
 .footContacts svg{width:26px;height:26px;color:var(--gold)}
 .footContacts span{display:flex;flex-direction:column;font-size:13px;color:#cfd5dd;font-weight:600}
@@ -123,9 +123,9 @@ footer .footContacts{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 30px}
 /* Панель связи на телефоне */
 .dock{display:none}
 @media(max-width:850px){
- .dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;padding:7px;border-radius:20px;background:#102227f0;backdrop-filter:blur(14px);box-shadow:0 14px 36px -10px #0009;transform:translateY(140%);transition:transform .45s var(--ease)}
+ .dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;padding:7px;border-radius:20px;background:#141c33f0;backdrop-filter:blur(14px);box-shadow:0 14px 36px -10px #0009;transform:translateY(140%);transition:transform .45s var(--ease)}
  .dock.on{transform:none}
- .dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;color:var(--paper);border:1px solid #d4bc9a80;font-size:15px}
+ .dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;color:var(--paper);border:1px solid #dcc59680;font-size:15px}
  .dock a:first-child{background:var(--gold);color:var(--ink);border-color:var(--gold)}
  .dock svg{width:18px;height:18px}
  body{padding-bottom:0}
@@ -200,9 +200,9 @@ main .block h2,.lead h2,.estateIntro h2,footer h2{font-size:clamp(34px,4.2vw,64p
 .mega .script{position:absolute;left:50%;top:58%;translate:-50% -50%;rotate:-7deg;font-size:.5em;line-height:1.3;white-space:nowrap;color:var(--script);pointer-events:none;padding:0 .2em}
 
 /* Окно страны */
-.geoPhoto{position:relative;margin:0 0 22px;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#162f36}
+.geoPhoto{position:relative;margin:0 0 22px;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#273251}
 .geoPhoto img{display:block;width:100%;height:100%;object-fit:cover}
-.geoPhoto:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#102227cc)}
+.geoPhoto:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#141c33cc)}
 .geoPhoto figcaption{position:absolute;left:20px;bottom:4px;z-index:1;font:400 clamp(44px,8vw,64px)/1.2 'Herr Von Muellerhoff',cursive;color:var(--script)}
 .geoRows button small{margin-left:auto;margin-right:14px;font-size:13px;font-weight:500;opacity:.7;text-align:right}
 
@@ -227,10 +227,10 @@ main .block h2,.lead h2,.estateIntro h2,footer h2{font-size:clamp(34px,4.2vw,64p
 
 /* Страны: сетка карточек, появляются по очереди, как объекты недвижимости */
 .geoGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(34px,4.5vw,64px)}
-.geoCard{position:relative;display:block;aspect-ratio:3/4;border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;text-align:left;border:1px solid #ffffff1a;background:#152d33;transition:border-color .35s,translate .45s var(--ease),box-shadow .45s}
+.geoCard{position:relative;display:block;aspect-ratio:3/4;border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;text-align:left;border:1px solid #ffffff1a;background:#222d4b;transition:border-color .35s,translate .45s var(--ease),box-shadow .45s}
 .geoCard img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .geoCard:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,#081214e6 92%)}
-.geoCard:hover{border-color:#d4bc9aa8;translate:0 -4px;box-shadow:0 26px 50px -30px #000}
+.geoCard:hover{border-color:#dcc596a8;translate:0 -4px;box-shadow:0 26px 50px -30px #000}
 .geoCard:hover img{transform:scale(1.06)}
 .geoText{position:absolute;left:clamp(10px,1vw,16px);right:clamp(10px,1vw,16px);bottom:clamp(12px,1.1vw,18px);display:flex;flex-direction:column;gap:2px}
 .geoText b{font:600 clamp(14px,1.15vw,17px)/1.15 var(--sans);letter-spacing:.06em;text-transform:uppercase}

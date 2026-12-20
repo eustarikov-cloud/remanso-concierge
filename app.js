@@ -63,12 +63,12 @@ function cases(expanded){
    if(!expanded)gsap.fromTo([...box.children].slice(5),{opacity:0,y:12},{opacity:1,y:0,duration:.5,stagger:.04,delay:.12,ease:'power3.out',clearProps:'opacity,transform'});
   }}
 }
-cases(false);
+if($('#cases'))cases(false);
 const pics=['escort','events','travel','jet','villa','business','docs','security'];
 function animate(el,key){el.classList.remove(key);void el.offsetWidth;el.classList.add(key)}
-// Девять направлений (тексты — L.dirs, названия — T.fan): фото карточки и куда ведёт вторая кнопка окна.
+// Восемь направлений (тексты — L.dirs, названия — T.fan): фото карточки и куда ведёт вторая кнопка окна.
 const svcPic=(name,sizes)=>'srcset="img/svc/s-'+name+'-900.webp?v=16 900w, img/svc/s-'+name+'-1800.webp?v=16 1800w" sizes="'+sizes+'" src="img/svc/s-'+name+'-900.webp?v=16"';
-const DIRS=[['residency','#prices'],['medicine','#medicine'],['realty','#realty'],['finance','#global'],['jet','cat',3],['travel','url'],['car','cat',3],['concierge','#help'],['business','cat',5]];
+const DIRS=[['residency','#prices'],['medicine','#medicine'],['realty','#realty'],['finance','#global'],['travel','url'],['concierge','cat',3],['business','cat',5],['legal','#legal']];
 function direction(n){
  const d=L.dirs[n],[pic,to,cat]=DIRS[n],more=html(T.dirMore[n]);
  return {title:d.head,
@@ -146,8 +146,8 @@ document.addEventListener('click',e=>{
    target.setAttribute('tabindex','-1');target.focus({preventScroll:true});goTo(target);
    const h=button.getAttribute('href');history.replaceState(null,'',location.pathname+(h==='#top'?'':h));return;
  }
- for(const key of ['view','contact','cat','case','prop','service','program','global'])if(key in button.dataset){
-   const v=button.dataset[key];show(key==='view'?v:key,v);return;
+ for(const key of ['view','contact','cat','case','prop','service','program','global','dir'])if(key in button.dataset){
+   const v=button.dataset[key];show(key==='view'?v:key==='dir'?'direction':key,v);return;
  }
 });
 // Языковое меню закрывается кликом вне его.
@@ -159,3 +159,11 @@ function move(){
  if(scrollY<hero.offsetHeight+80&&!reduced.matches)hero.style.setProperty('--dy',Math.min(20,scrollY*.03)+'px');
 }
 move();addEventListener('scroll',move,{passive:true});
+// Интервью на YouTube: сначала только обложка, сам плеер загружается по нажатию (страница не тяжелеет).
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.ytLite');if(!b||b.querySelector('iframe'))return;
+ const f=document.createElement('iframe');
+ f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
+ f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+ b.append(f);
+});

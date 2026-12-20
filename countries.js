@@ -2,13 +2,19 @@
 // Нажатие на страну открывает окно: программы ВНЖ, объекты и клиники в этой стране.
 (() => {
   // Код, название в данных сайта (на русском), подпись рукописным шрифтом, фото.
+  // Группа: la — Латинская Америка, cb — Карибский бассейн. Перу — направление путешествий (Remanso Travel).
   const geo = byCountry([
-    ['br', 'Бразилия', 'Brasil'], ['ar', 'Аргентина', 'Argentina'], ['uy', 'Уругвай', 'Uruguay'],
-    ['py', 'Парагвай', 'Paraguay'], ['cl', 'Чили', 'Chile'], ['pa', 'Панама', 'Panamá'],
-    ['cr', 'Коста-Рика', 'Costa Rica'], ['mx', 'Мексика', 'México'], ['co', 'Колумбия', 'Colombia'],
-    ['do', 'Доминиканская Республика', 'Rep. Dominicana'], ['ec', 'Эквадор', 'Ecuador'], ['sv', 'Сальвадор', 'El Salvador'],
-    ['gd', 'Гренада', 'Grenada', 'img/po/re-gdlasagesse-1.webp'], ['ae', 'ОАЭ', 'Emirates']
-  ], c => c[1]).map(([code, ru, script, photo]) => ({code, ru, script, photo: photo || 'img/places/' + code + '.webp', name: code === 'ae' ? T.geoUae : tr(ru)}));
+    ['br', 'Бразилия', 'Brasil', 'la'], ['ar', 'Аргентина', 'Argentina', 'la'], ['uy', 'Уругвай', 'Uruguay', 'la'],
+    ['py', 'Парагвай', 'Paraguay', 'la'], ['cl', 'Чили', 'Chile', 'la'], ['pa', 'Панама', 'Panamá', 'la'],
+    ['cr', 'Коста-Рика', 'Costa Rica', 'la'], ['mx', 'Мексика', 'México', 'la'], ['co', 'Колумбия', 'Colombia', 'la'],
+    ['pe', 'Перу', 'Perú', 'la'],
+    ['do', 'Доминиканская Республика', 'Rep. Dominicana', 'cb'], ['gd', 'Гренада', 'Grenada', 'cb', 'img/po/re-gdlasagesse-1.webp'],
+    ['tt', 'Тринидад и Тобаго', 'Trinidad & Tobago', 'cb'], ['kn', 'Сент-Китс и Невис', 'St Kitts & Nevis', 'cb', 'img/cbi/kn-600.webp'],
+    ['ag', 'Антигуа и Барбуда', 'Antigua', 'cb', 'img/cbi/ag-600.webp'], ['dm', 'Доминика', 'Dominica', 'cb', 'img/cbi/dm-600.webp'],
+    ['lc', 'Сент-Люсия', 'Saint Lucia', 'cb', 'img/cbi/lc-600.webp']
+  ], c => c[1]).map(([code, ru, script, group, photo]) => ({code, ru, script, group, photo: photo || 'img/places/' + code + '.webp', name: tr(ru)}));
+  // Карибские страны с гражданством за инвестиции и страны путешествий
+  const cbi = ['kn', 'gd', 'dm', 'ag', 'lc'], travel = ['pe'];
 
   const programsIn = c => programs.flatMap((tab, t) => tab.rows.filter(r => r[0] === c.code).map(r => [t, tr(r[2])]));
   const propsIn = c => props.filter(p => p.country === c.ru);
@@ -21,6 +27,8 @@
     let rows = '';
     if (progs.length) rows += '<button data-goto="prices:' + progs[0][0] + '">' + html(T.geoPrograms) + '<small>' + html(unique(progs.map(x => x[1])).join(' · ')) + '</small></button>';
     if (objects.length) rows += '<button data-goto="realty:' + html(c.ru) + '">' + html(T.geoRealty) + '<small>' + objects.length + '</small></button>';
+    if (cbi.includes(c.code)) rows += '<button data-goto="prices:2">' + html(T.cbiTitle) + '<small>' + html(T.geoCbi) + '</small></button>';
+    if (travel.includes(c.code)) rows += '<a href="https://remanso.travel/" target="_blank" rel="noopener">' + html(T.travelSite) + ' ↗</a>';
     const body = '<figure class="geoPhoto"><img alt="" src="' + c.photo + '"><figcaption>' + html(c.script) + '</figcaption></figure>' +
       (rows ? '<div class="lines geoRows">' + rows + '</div>' : '') +
       // Медицина: направления и клиники страны подгружаются из каталога; где клиник нет — подбор через менеджера.
@@ -62,13 +70,14 @@
   });
 
   // Карточка страны: фото, название, подпись и что у нас там есть.
-  $('#geoGrid').innerHTML = geo.map(c => {
-    const has = [programsIn(c).length, propsIn(c).length, clinicsIn(c)];
+  const card = c => {
+    const has = [programsIn(c).length || cbi.includes(c.code), propsIn(c).length, clinicsIn(c), travel.includes(c.code)];
     const tags = T.geoTags.filter((_, i) => has[i]).map(t => '<span>' + html(t) + '</span>').join('');
     return '<button class="geoCard" role="listitem" data-country="' + c.code + '" aria-haspopup="dialog">' +
       '<img alt="" loading="lazy" decoding="async" src="' + c.photo + '">' +
       '<span class="geoText"><b>' + html(c.name) + '</b><em class="script" aria-hidden="true">' + html(c.script) + '</em>' +
       (tags ? '<small>' + tags + '</small>' : '') + '</span></button>';
-  }).join('');
+  };
+  $('#geoGrid').innerHTML = ['la', 'cb'].map((g, i) => '<div class="geoSet ' + g + '"><p class="geoGroup">' + html(T.geoGroups[i]) + '</p><div class="geoSetGrid">' + geo.filter(c => c.group === g).map(card).join('') + '</div></div>').join('');
   $('#geoGrid').onclick = e => { const b = e.target.closest('[data-country]'); if (b) show('country', b.dataset.country); };
 })();

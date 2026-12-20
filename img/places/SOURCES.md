@@ -17,3 +17,5 @@
 - **sv.webp** · [Monumento al Salvador del Mundo 1.jpg](<https://commons.wikimedia.org/wiki/File:Monumento_al_Salvador_del_Mundo_1.jpg>) — Frankjh · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 
 Флаги взяты из [flag-icons](https://github.com/lipis/flag-icons) по [лицензии MIT](../flags/LICENSE.txt).
+- **pe.webp** · Мачу-Пикчу, Перу — изображение создано в Higgsfield для сайта Remanso Family Office (20.12.2026)
+- **tt.webp** · Залив Маракас, Тринидад и Тобаго — изображение создано в Higgsfield для сайта Remanso Family Office (20.12.2026)
