@@ -50,7 +50,7 @@ for (const code of langs) {
   const ru = load('i18n/ru.js').t, lack = Object.keys(ru).filter(k => !(k in L.t));
   if (lack.length) console.warn(code + ': нет перевода для ' + lack.join(', '));
   const t = {...ru, ...L.t};
-  const tg = 'https://t.me/RemansoConciergeBot?start=site_' + code;
+  const tg = 'https://t.me/Remanso_Concierge';
   const wa = 'https://wa.me/5548991247740?text=' + encodeURIComponent(t.waHello);
   const special = {
     lang: code, LANG: code.toUpperCase(),
@@ -68,20 +68,20 @@ for (const code of langs) {
       ['yt', 'https://www.youtube.com/@Baitler-remanso', t.socYt, 'БАЙТЛЕР | REMANSO FAMILY OFFICE', t.socYtGo],
       ['ig', 'https://www.instagram.com/the_baitler', t.socIg, t.socIgName + ' · @the_baitler', t.socIgGo]
     ].map(([id, url, title, name, go]) => '<a class="soc ' + id + '" href="' + url + '" target="_blank" rel="noopener noreferrer"><span class="socIc"><svg aria-hidden="true"><use href="#' + id + '"/></svg></span><span class="socTx"><b>' + esc(title) + '</b><span>' + esc(name) + '</span></span><span class="socGo">' + esc(go) + '<svg aria-hidden="true"><use href="#arr"/></svg></span></a>').join('') + '</div>',
-    flagsList: t.flags.map(([a, b], i) => '<li><span class="cloth">0' + (i + 1) + '</span><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
+    flagsList: t.flags.map(([a, b], i) => '<li><span class="flagImg"><img src="img/tiles/flag-' + (i + 1) + '.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span><span class="cloth">0' + (i + 1) + '</span><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
     whyList: t.why.map(([a, b]) => '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join(''),
     fdParas: t.fdText.map(x => '<p>' + esc(x) + '</p>').join(''),
     // Шрифты первого экрана грузятся заранее, чтобы заголовок не дёргался при открытии.
     fontLink: fontSet === 'persona' ? ['oswald', 'raleway'].flatMap(f => (code === 'ru' ? ['cyrillic', 'latin'] : ['latin']).map(set => '<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/' + f + '-' + set + '-' + (f === 'oswald' ? 500 : 400) + '-normal.woff2">')).join('') + '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="type-persona.css">' : '',
     // Задачи клиентов: вопрос, короткий ответ и куда ведёт (раздел страницы или окно направления).
     tasksList: t.tasks.map(([q, a, to], i) => {
-      const inner = '<span class="taskNum">' + String(i + 1).padStart(2, '0') + '</span><strong>' + esc(q) + '</strong><span class="taskA">' + esc(a) + '</span><svg class="taskGo" aria-hidden="true"><use href="#arr"/></svg>';
+      const inner = '<span class="taskImg"><img src="img/tiles/task-' + (i + 1) + '.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span class="taskNum">' + String(i + 1).padStart(2, '0') + '</span><strong>' + esc(q) + '</strong><span class="taskA">' + esc(a) + '</span><svg class="taskGo" aria-hidden="true"><use href="#arr"/></svg>';
       return '<li>' + (typeof to === 'number' ? '<button class="task" type="button" data-dir="' + to + '">' + inner + '</button>' : '<a class="task" href="' + to + '">' + inner + '</a>') + '</li>';
     }).join(''),
     pmList: t.pmList.map(x => '<li>' + esc(x) + '</li>').join(''),
-    lgTopics: t.lgTopics.map(([a, b], i) => '<li><b>' + String(i + 1).padStart(2, '0') + '</b><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
+    lgTopics: t.lgTopics.map(([a, b], i) => '<li><span class="lgImg"><img src="img/tiles/lg-' + (i + 1) + '.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><b>' + String(i + 1).padStart(2, '0') + '</b><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
     lgSteps: t.lgSteps.map(([a, b]) => '<li><strong>' + esc(a) + '</strong><span>' + esc(b) + '</span></li>').join(''),
-    lifeCities: t.lifeCities.map(x => '<li>' + esc(x) + '</li>').join(''),
+    lifeCities: t.lifeCities.map((x, i) => '<li><img src="' + ['img/tiles/city-flo.webp', 'img/places/br.webp', 'img/tiles/city-sp.webp', 'img/places/ar.webp', 'img/places/py.webp'][i] + '" alt="" width="600" height="800" loading="lazy" decoding="async"><span>' + esc(x) + '</span></li>').join(''),
     lifePoints: t.lifePoints.map(([a, b]) => '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join(''),
     // Команда: основатель с фото и роли специалистов. Новые люди добавляются в i18n (team) вместе с фото в img/team.
     teamCards: t.team.map(([name, role, text]) => '<article class="member"><img src="img/leader/lead16-800.webp" alt="' + esc(name) + '" loading="lazy" decoding="async"><div><small>' + esc(role) + '</small><h3>' + esc(name) + '</h3><p>' + esc(text) + '</p></div></article>').join('') +
