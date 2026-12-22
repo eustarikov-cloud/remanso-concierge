@@ -301,3 +301,167 @@ footer .footLead{color:#c9cfdc;font-size:17px;line-height:1.6;max-width:62ch}
 @media(max-width:700px){.lifeCities{flex-wrap:nowrap}.whyImg{aspect-ratio:16/10;width:100%}}
 @media(max-width:700px){.lifeCities{margin-inline:0;padding:0 0 6px}.lifeCities span{font-size:15px;padding:14px}}
 @media(max-width:700px){.pmImg{order:2}.pmzh .pmActions{order:3}}
+
+/* ===== Доводка 22.12.2026: ровнее композиция, крупнее фото, единые кнопки и подписи ===== */
+::selection{background:#dbba69;color:#141c33}
+html{scrollbar-color:#56628a #1b2440}
+/* Подписи над заголовками: обычной строкой, без разрядки */
+body .over,.geoGroup{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.4}
+body .over{margin-bottom:12px}
+.brand small{white-space:nowrap}
+
+/* Кнопки-ссылки у заголовков: полноценная кнопка с тонким контуром */
+:is(.split,.reActions,.between,.lead)>button.text,button.text.estateMore{min-height:50px;padding:0 24px;border:1px solid #dbba6980;border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+:is(.split,.reActions,.between,.lead)>button.text:hover,button.text.estateMore:hover{background:var(--gold);border-color:var(--gold);color:var(--text)}
+
+/* Вкладки программ: без чёрной полосы на всю ширину */
+.programBar{width:fit-content;max-width:100%;padding:0;margin-block:6px 22px;top:calc(var(--header) + 12px);background:none;backdrop-filter:none}
+#programTabs{background:#141c33;border-color:#ffffff26;box-shadow:0 16px 34px -20px #000}
+
+/* Первый экран: портрет целиком, без срезанных плеч, цифры видны сразу */
+@media(min-width:851px){
+ .heroLeader{max-width:none}
+ .heroLeader img{object-fit:contain;object-position:50% 100%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+ .hero{--heroBottom:clamp(30px,3.4vw,52px)}
+ .heroActions{gap:10px;margin-top:24px}
+ .heroActions .primary,.heroActions .outline,.heroActions .pmBtn{min-height:52px;padding-inline:20px;gap:10px;font-size:15px}
+ .introCopy .heroActions{margin-bottom:28px}
+}
+@media(min-width:851px) and (max-height:960px){.intro{padding-top:calc(var(--header) + 34px)}.intro .introCopy h1{font-size:min(clamp(40px,4.6vw,68px),7.4svh)}}
+
+/* Вопросы по ПМЖ: фото на всю высоту карточки */
+@media(min-width:701px){
+ .pmzh{position:relative;overflow:hidden;padding:0;gap:0;grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr) auto;align-items:stretch}
+ .pmImg{height:100%;min-height:360px;aspect-ratio:auto;border-radius:0}
+ .pmText{padding:clamp(30px,3.6vw,52px)}
+ .pmActions{justify-content:center;padding:clamp(30px,3.6vw,52px) clamp(30px,3.6vw,52px) clamp(30px,3.6vw,52px) 0}
+}
+@media(min-width:701px) and (max-width:1120px){
+ .pmzh{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ .pmImg{grid-row:1/3}
+ .pmzh .pmActions{grid-column:2;flex-direction:row;flex-wrap:wrap;padding:0 30px 34px}
+}
+
+/* Карточки услуг: без номеров, подпись читается */
+.scard .edition{display:none}
+@media(min-width:1001px){.svcRow .scard .caption{font-size:clamp(13px,1.02vw,16px);letter-spacing:.005em;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}.svcRow .scard:hover .caption{font-size:clamp(17px,1.35vw,22px)}}
+
+/* Страны: фото крупнее, подпись не ложится на название */
+.geoText b{font-size:clamp(16px,1.35vw,20px);line-height:1.15}
+.geoText .script{rotate:none;line-height:1.05;margin:3px 0 9px;font-size:clamp(27px,2.4vw,36px);white-space:nowrap;color:#f0d897;text-shadow:0 1px 6px #0b1224}
+.geoCard:after{background:linear-gradient(180deg,transparent 26%,#141c33cc 66%,#141c33f7 100%)}
+.geoText small span{font-size:12px;padding:2px 9px}
+@media(min-width:1121px){
+ .geoSet.la .geoCard{aspect-ratio:4/5}
+ .geoSet.cb .geoSetGrid{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .geoSet.cb .geoCard,.geoSet.cb .geoCard:first-child{grid-column:span 3;aspect-ratio:auto;height:clamp(230px,20vw,300px)}
+ .geoSet.cb .geoCard:nth-child(n+5){grid-column:span 4}
+}
+
+/* Финансы: вопрос клиента без боковой черты */
+#global .globalCard q{padding-left:0;border-left:0;color:var(--beige);font-size:16px}
+#global .gTop{margin-top:2px}
+#global .globalCard small{font-size:14px;letter-spacing:0;text-transform:none}
+#global .gText{color:#b9c0d0;font-size:15px}
+#global .gResult em{font-size:13px;letter-spacing:0;text-transform:none;color:#a4adc2}
+#global .globalCard{background:linear-gradient(165deg,#18213c,#141c33)}
+
+/* Недвижимость: у крупного фото в кадре дом, а не небо */
+#realty .estateGrid.featured .property:first-child img{object-position:50% 100%}
+
+@media(min-width:701px){#realty{padding-bottom:0}#realty .sheet{padding-bottom:var(--gapY)}}
+.member small{font-size:15px;letter-spacing:0;text-transform:none}
+
+/* Опыт жизни: тезисы под фото одной строкой, без лишних коробок */
+.lifeGrid{gap:clamp(20px,2.4vw,40px)}
+.lifeGrid>div{padding:22px 0 0;border:0;border-top:1px solid #8a6a2666;border-radius:0;background:none}
+
+/* Пять флагов: лестница поднимается рядом с заголовком, без пустого поля */
+@media(min-width:1121px){
+ #flags>.wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:clamp(40px,5vw,80px)}
+ #flags #flagsTitle{max-width:none;font-size:clamp(30px,3.3vw,48px)}
+ #flags .flagsNote{grid-area:1/2;margin:6px 0 0;justify-self:end;max-width:52ch}
+ #flags .flags{grid-column:1/-1;margin-top:-56px}
+ #flags .flags li{margin-top:calc((5 - var(--n))*36px)}
+}
+
+/* Как мы работаем: сначала фото, на нём номер шага */
+#how{border-top:0;padding-top:0}
+#how .steps:before{display:none}
+#how .steps li,#how .steps.four li{padding:0;background:none;border:0}
+#how .steps .howImg{order:-1;margin:0;aspect-ratio:4/3;border-radius:var(--r)}
+#how .steps b{position:relative;margin:-26px 0 0 20px;width:52px;height:52px;border:4px solid var(--cream)}
+#how .steps h3{margin:14px 0 8px}
+#how .steps p{margin-bottom:0}
+
+/* Почему мы: фото занимает всю высоту колонки */
+@media(min-width:1001px){#why{align-items:stretch}#why .lead{position:static;display:flex;flex-direction:column}#why .whyImg{flex:1 1 300px;width:100%;height:auto;min-height:400px;aspect-ratio:auto;object-position:50% 12%}}
+
+/* Слово основателя: заключительная мысль крупнее */
+.fdEnd{font-size:clamp(23px,2.5vw,38px);line-height:1.25;letter-spacing:-.01em;color:var(--beige)}
+
+/* Вопросы: без двойного отступа, понятный знак раскрытия */
+@media(min-width:701px){.light #faq{padding-block:0}}
+
+/* Подвал: заголовок и обращение рядом, контакты на всю ширину */
+.footTop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(40px,6vw,100px);align-items:end}
+footer .footAsk .footLead:first-child{margin-top:0}
+@media(min-width:851px){footer .footContacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:48px 0 14px}footer .social{margin-top:0;gap:14px}}
+.footContacts a:hover{background:#ffffff14}
+.soc,.soc.ig{background:#ffffff0a!important}
+.soc:before{display:none}
+.socIc,.soc.ig .socIc{background:var(--beige);color:var(--navy);border-radius:50%;box-shadow:none;width:58px}
+.slogan{color:#8f99b3}
+@media(max-width:850px){.footTop{grid-template-columns:1fr}}
+
+@media(max-width:700px){
+ body .over{font-size:14px;margin-bottom:8px}
+ body :is(.brand small,#_){font-size:11px;letter-spacing:.03em}
+ .pmBtn{justify-content:center;min-height:52px}
+ .programBar{width:auto;top:calc(var(--header) + 6px)}
+ /* Восемь услуг: ровно четыре ряда по две */
+ .svcRow .scard:last-child{grid-column:auto;aspect-ratio:2/3}
+ .svcRow .scard:last-child img{object-position:50% 50%}
+ .geoText b{font-size:16px}
+ .geoText .script{font-size:27px}
+}
+
+/* Доводка: планшет и мелкие сбои сетки */
+:is(.split,.reActions,.between,.lead)>button.text{white-space:nowrap;flex:none}
+#realty .sheet .wrap{width:min(1380px,100%)}
+#why h2{overflow-wrap:normal;font-size:clamp(33px,3.7vw,60px)}
+@media(min-width:1121px) and (max-width:1400px){#flags .flags{margin-top:-24px}}
+@media(min-width:601px) and (max-width:1180px){
+ /* Первый объект крупно на всю ширину, под ним четыре по два */
+ #realty .estateGrid.featured .property:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}
+}
+@media(min-width:701px) and (max-width:1120px){
+ .geoSet.la .geoGrid .geoCard,.geoGrid .geoSet.la .geoCard:nth-child(n+2){grid-column:auto;aspect-ratio:4/3}
+ .geoGrid .geoSet.cb .geoCard:nth-child(n+2){grid-column:auto;aspect-ratio:3/4}
+ .lifeCities{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .lifeCities li{grid-column:span 2}
+ .lifeCities li:nth-child(n+4){grid-column:span 3;aspect-ratio:3/2}
+ /* Флаги: фото слева, текст справа */
+ #flags .flags{gap:16px 0}
+ #flags .flags li{display:grid;grid-template-columns:minmax(0,260px) 1fr;grid-template-rows:auto auto 1fr;column-gap:36px;padding:0;margin:0}
+ #flags .flags li:before{display:none}
+ #flags .flagImg{grid-row:1/4;margin:0;aspect-ratio:4/3}
+ #flags .flags .cloth{margin:0}
+ #flags .flags h3{margin:14px 0 4px}
+}
+@media(max-width:1000px){.split>button.text{margin:6px 0 18px}}
+@media(min-width:701px) and (max-width:1000px){.svcRow{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:700px){
+ :is(.light,.sand) .mToggle{color:#6e5219;border-color:#6e521980}
+ .geoText small span{font-size:11px;padding:1px 7px}
+}
+#listings .pNum{display:none}
+@media(max-width:700px){:is(.light,.sand) .mToggle[aria-expanded=false] span,:is(.light,.sand) .mToggle[aria-expanded=false] span:before{background:#6e5219}}
+.videoText p:not(.videoTitle){margin-top:12px}
+
+/* Шапка: на ноутбуках 1121–1300 кнопка WhatsApp сжимается до значка, до 1200 меню уходит под кнопку */
+@media(min-width:1121px) and (max-width:1200px){header nav{display:none}.burger{display:grid;align-content:center;gap:7px;width:33px;height:44px;justify-content:end}.burger i{width:26px;height:1.5px;background:var(--paper)}}
+@media(min-width:1201px) and (max-width:1300px){header .msg.wa .flyTx{display:none}header .msg.wa{padding-inline:12px}}
+@media(max-width:429px){header .top{gap:6px}header .actions{gap:4px}header .msg.wa{padding-inline:9px}body :is(.brand,#_){letter-spacing:.14em}}
+@media(max-width:374px){header .msg.wa .flyTx{display:none}}
+@media(max-width:700px){:is(.split,.reActions,.between,.lead)>button.text{white-space:normal;flex:0 1 auto;max-width:100%;padding:10px 18px;gap:10px;font-size:14.5px;text-align:left}}

@@ -51,7 +51,7 @@ function searchServices(query){
 const props=byCountry(data.props,p=>p.country);
 $('#questions').innerHTML=data.faq.map(([q,a])=>'<details name="faq"><summary>'+html(q)+'</summary><div class="ans">'+p(a)+'</div></details>').join('');
 const GIMG=['img/po/po-accounts-800.webp','img/po/po-transfer-800.webp','img/tiles/global-3.webp','img/po/po-tax-800.webp'];
-$('#globalCases').innerHTML=L.global.map((g,i)=>'<button class="globalCard" data-global="'+i+'"><span class="gImg"><img src="'+GIMG[i%GIMG.length]+'" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span class="gTop"><b class="gNum">'+String(i+1).padStart(2,'0')+'</b><small>'+html(g.tag)+'</small></span><strong>'+html(g.title)+'</strong><q>'+html(g.ask)+'</q><span class="gText">'+html(g.text)+'</span><span class="gResult"><em>'+html(T.glResult)+'</em><span>'+html(g.result)+'</span><svg aria-hidden="true"><use href="#arr"/></svg></span></button>').join('');
+$('#globalCases').innerHTML=L.global.map((g,i)=>'<button class="globalCard" data-global="'+i+'"><span class="gImg"><img src="'+GIMG[i%GIMG.length]+'" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span class="gTop"><small>'+html(g.tag)+'</small></span><strong>'+html(g.title)+'</strong><q>'+html(g.ask)+'</q><span class="gText">'+html(g.text)+'</span><span class="gResult"><em>'+html(T.glResult)+'</em><span>'+html(g.result)+'</span><svg aria-hidden="true"><use href="#arr"/></svg></span></button>').join('');
 function cases(expanded){
  $('#cases').innerHTML=data.cases.slice(0,expanded?data.cases.length:5).map((x,i)=>row(x.label,'case',i)).join('')+'<button class="extra" aria-expanded="'+expanded+'">'+(expanded?T.collapse:T.showMoreCases)+'</button>';
  $('#cases .extra').onclick=()=>{

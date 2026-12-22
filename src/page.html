@@ -66,21 +66,20 @@ if(d.lang==='ru'&&/^(en|es|pt)$/.test(s)&&n&&n.type==='navigate')location.replac
 </div>
 </section>
 <section id="tasks" class="tasks light" aria-labelledby="tasksTitle"><div class="wrap">
-  <div class="tasksHead"><div><div class="over">{{tasksOver}}</div><h2 id="tasksTitle">{{tasksTitle}}</h2></div><p>{{tasksLead}}</p></div>
+  <div class="tasksHead"><div><h2 id="tasksTitle">{{tasksTitle}}</h2></div><p>{{tasksLead}}</p></div>
   <ol class="taskGrid">{{tasksList}}</ol>
   <div class="pmzh" id="pmzh"><img class="pmImg" src="img/tiles/pm.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><div class="pmText"><div class="over">{{pmOver}}</div><h3>{{pmTitle}}</h3><p>{{pmText}}</p><ul>{{pmList}}</ul></div>
   <div class="pmActions"><button class="primary" data-contact="{{pmTopic}}">{{pmCta}} <svg><use href="#arr"/></svg></button><a class="outline" href="#prices">{{pmMore}}</a></div></div>
 </div></section>
 <section class="fanBand dark" aria-labelledby="fanTitle">
 <div class="wrap">
-  <div class="fanHead"><div><div class="over">{{fanLabel}}</div><h2 id="fanTitle">{{fanTitle}}</h2></div><p>{{fanLead}}</p></div>
+  <div class="fanHead"><div><h2 id="fanTitle">{{fanTitle}}</h2></div><p>{{fanLead}}</p></div>
   <div class="svcRow"></div>
 </div>
 </section>
 <section id="geo" class="globe dark" aria-labelledby="geoTitle">
 <div class="wrap globeHead">
-  <div class="over">{{geoOver}}</div>
-  <h2 id="geoTitle">{{geoTitle}}</h2>
+    <h2 id="geoTitle">{{geoTitle}}</h2>
   <p>{{geoLead}}</p>
 </div>
 <div class="wrap"><div class="geoGrid" id="geoGrid" role="list" aria-label="{{geoList}}"></div></div>
@@ -133,7 +132,7 @@ if(d.lang==='ru'&&/^(en|es|pt)$/.test(s)&&n&&n.type==='navigate')location.replac
 <button class="text estateMore" id="reMore" hidden>{{showMore}} <span></span></button></div>
 </div></section>
 <section id="life" class="life light" aria-labelledby="lifeTitle"><div class="wrap">
-  <div class="lifeHead"><div><div class="over">{{lifeOver}}</div><h2 id="lifeTitle">{{lifeTitle}}</h2></div><p>{{lifeLead}}</p></div>
+  <div class="lifeHead"><div><h2 id="lifeTitle">{{lifeTitle}}</h2></div><p>{{lifeLead}}</p></div>
   <ul class="lifeCities">{{lifeCities}}</ul>
   <dl class="lifeGrid">{{lifePoints}}</dl>
 </div></section>
@@ -144,7 +143,7 @@ if(d.lang==='ru'&&/^(en|es|pt)$/.test(s)&&n&&n.type==='navigate')location.replac
   <div class="videoText"><div class="over">{{videoOver}}</div><p class="videoTitle">{{videoTitle}}</p><p>{{videoLead}}</p></div></div>
 </div></section>
 <section id="flags" class="flagsBand sand" aria-labelledby="flagsTitle"><div class="wrap">
-  <div class="over">{{flagsOver}}</div><h2 id="flagsTitle">{{philEnd}}</h2>
+  <h2 id="flagsTitle">{{philEnd}}</h2>
   <ol class="flags">{{flagsList}}</ol>
   <p class="flagsNote">{{philNote}}</p>
 </div></section>
@@ -158,10 +157,10 @@ if(d.lang==='ru'&&/^(en|es|pt)$/.test(s)&&n&&n.type==='navigate')location.replac
 </section>
 </div></div>
 <div class="wrap">
-<section class="block pair" id="why"><div class="lead"><div class="over">{{whyOver}}</div><h2>{{whyTitle}}</h2><img class="whyImg" src="img/tiles/why.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></div><dl class="whyList">{{whyList}}</dl></section>
+<section class="block pair" id="why"><div class="lead"><h2>{{whyTitle}}</h2><img class="whyImg" src="img/tiles/why.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></div><dl class="whyList">{{whyList}}</dl></section>
 </div>
 <div class="light"><div class="wrap">
-<section class="block" id="team" aria-labelledby="teamTitle"><div class="teamHead"><div><div class="over">{{teamOver}}</div><h2 id="teamTitle">{{teamTitle}}</h2></div><p>{{teamLead}}</p></div>
+<section class="block" id="team" aria-labelledby="teamTitle"><div class="teamHead"><div><h2 id="teamTitle">{{teamTitle}}</h2></div><p>{{teamLead}}</p></div>
 <div class="teamGrid">{{teamCards}}</div></section>
 </div></div>
 <div class="wrap">
@@ -170,12 +169,12 @@ if(d.lang==='ru'&&/^(en|es|pt)$/.test(s)&&n&&n.type==='navigate')location.replac
 <p class="fdEnd">{{fdEnd}}<cite>{{fdSign}}</cite></p></section>
 </div>
 <div class="light"><div class="wrap">
-<section class="block pair" id="faq"><div class="lead"><div class="over">{{faqOver}}</div><h2>{{faqTitle}}</h2><p>{{faqLead}}</p></div><div id="questions"></div></section>
+<section class="block pair" id="faq"><div class="lead"><h2>{{faqTitle}}</h2><p>{{faqLead}}</p></div><div id="questions"></div></section>
 
 </div></div>
 </main>
-<footer class="dark"><div class="wrap"><div class="over">{{footOver}}</div><h2>{{footTitle}}</h2><p class="footLead">{{footAsk}}</p><p class="footLead">{{footLead}}</p>
-<button class="primary footCta" data-contact="{{footTopic}}">{{footCta}} <svg><use href="#arr"/></svg></button>
+<footer class="dark"><div class="wrap"><div class="footTop"><div><div class="over">{{footOver}}</div><h2>{{footTitle}}</h2></div><div class="footAsk"><p class="footLead">{{footAsk}}</p><p class="footLead">{{footLead}}</p>
+<button class="primary footCta" data-contact="{{footTopic}}">{{footCta}} <svg><use href="#arr"/></svg></button></div></div>
 <div class="footContacts">
 <a href="{{tg}}" target="_blank" rel="noopener noreferrer"><svg><use href="#plane"/></svg><span>Telegram<b>{{tgName}}</b></span></a>
 <a href="{{wa}}" target="_blank" rel="noopener noreferrer"><svg><use href="#wa"/></svg><span>WhatsApp<b>+55 48 99124-7740</b></span></a>

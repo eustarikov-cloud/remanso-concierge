@@ -75,11 +75,11 @@ for (const code of langs) {
     fontLink: fontSet === 'persona' ? ['oswald', 'raleway'].flatMap(f => (code === 'ru' ? ['cyrillic', 'latin'] : ['latin']).map(set => '<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/' + f + '-' + set + '-' + (f === 'oswald' ? 500 : 400) + '-normal.woff2">')).join('') + '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="type-persona.css">' : '',
     // Задачи клиентов: вопрос, короткий ответ и куда ведёт (раздел страницы или окно направления).
     tasksList: t.tasks.map(([q, a, to], i) => {
-      const inner = '<span class="taskImg"><img src="img/tiles/task-' + (i + 1) + '.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span class="taskNum">' + String(i + 1).padStart(2, '0') + '</span><strong>' + esc(q) + '</strong><span class="taskA">' + esc(a) + '</span><svg class="taskGo" aria-hidden="true"><use href="#arr"/></svg>';
+      const inner = '<span class="taskImg"><img src="img/tiles/task-' + (i + 1) + '.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><strong>' + esc(q) + '</strong><span class="taskA">' + esc(a) + '</span><svg class="taskGo" aria-hidden="true"><use href="#arr"/></svg>';
       return '<li>' + (typeof to === 'number' ? '<button class="task" type="button" data-dir="' + to + '">' + inner + '</button>' : '<a class="task" href="' + to + '">' + inner + '</a>') + '</li>';
     }).join(''),
     pmList: t.pmList.map(x => '<li>' + esc(x) + '</li>').join(''),
-    lgTopics: t.lgTopics.map(([a, b], i) => '<li><span class="lgImg"><img src="img/tiles/lg-' + (i + 1) + '.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><b>' + String(i + 1).padStart(2, '0') + '</b><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
+    lgTopics: t.lgTopics.map(([a, b], i) => '<li><span class="lgImg"><img src="img/tiles/lg-' + (i + 1) + '.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><h3>' + esc(a) + '</h3><p>' + esc(b) + '</p></li>').join(''),
     lgSteps: t.lgSteps.map(([a, b]) => '<li><strong>' + esc(a) + '</strong><span>' + esc(b) + '</span></li>').join(''),
     lifeCities: t.lifeCities.map((x, i) => '<li><img src="' + ['img/tiles/city-flo.webp', 'img/places/br.webp', 'img/tiles/city-sp.webp', 'img/places/ar.webp', 'img/places/py.webp'][i] + '" alt="" width="600" height="800" loading="lazy" decoding="async"><span>' + esc(x) + '</span></li>').join(''),
     lifePoints: t.lifePoints.map(([a, b]) => '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join(''),

@@ -116,7 +116,7 @@
       gsap.timeline({onComplete: quiet([el])})
         .fromTo(el, {rotationX: -75, y: narrow ? 60 : 120, z: -200, opacity: 0, transformPerspective: 1200, transformOrigin: '50% 100%'},
           {rotationX: 0, y: 0, z: 0, opacity: 1, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity'})
-        .fromTo(el.querySelector('.gNum'), {yPercent: 100, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity'}, '<.15')
+        .fromTo(el.querySelector('.gTop'), {yPercent: 100, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity'}, '<.15')
         .fromTo(el.querySelectorAll('strong, q, .gText'), {y: 22, opacity: 0}, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .04, clearProps: 'transform,opacity'}, '<.1')
         .fromTo(el.querySelector('.gResult'), {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', clearProps: 'clipPath'}, '<.3');
     })});
