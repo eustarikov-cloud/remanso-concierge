@@ -105,33 +105,3 @@ function countryDetails(id) {
   const sizeObserver=new ResizeObserver(indicator);
   tabs.forEach(b=>sizeObserver.observe(b));
 })();
-
-// Карибы: одна карточка, список стран раскрывается по кнопке (анимация GSAP, без неё — просто показ).
-(() => {
-  const btn=$('.cbiToggle'), panel=$('#cbiPanel');
-  if(!btn||!panel)return;
-  const gsap=window.gsap, still=()=>!gsap||reduced.matches;
-  let closing;
-  btn.onclick=()=>{
-    closing?.kill();
-    const open=btn.getAttribute('aria-expanded')!=='true';
-    btn.setAttribute('aria-expanded',String(open));
-    if(still()){panel.hidden=!open;return;}
-    const cards=panel.querySelectorAll('.cbiCard'), text=panel.querySelector('p');
-    gsap.killTweensOf([panel,text,...cards]);
-    if(open){
-      panel.hidden=false;
-      gsap.fromTo(panel,{height:0},{height:'auto',duration:.8,ease:'expo.out',clearProps:'height'});
-      gsap.fromTo(text,{y:-10,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out',clearProps:'transform,opacity'});
-      // Карточки вылетают снизу веером, каждая со своим наклоном, и встают в ряд.
-      gsap.fromTo(cards,{y:90,rotation:i=>[-8,6,-5,7,-6][i%5],scale:.86,opacity:0,transformOrigin:'50% 100%'},
-        {y:0,rotation:0,scale:1,opacity:1,duration:1.05,ease:'expo.out',stagger:.07,delay:.1,clearProps:'transform,opacity'});
-    }else{
-      // Закрытие: карточки уходят вниз в обратном порядке, затем список сворачивается.
-      closing=gsap.timeline({onComplete:()=>{panel.hidden=true;gsap.set([panel,text,...cards],{clearProps:'all'});}})
-        .to(cards,{y:60,rotation:i=>[-6,5,-4,6,-5][i%5],scale:.9,opacity:0,duration:.45,ease:'power2.in',stagger:{each:.05,from:'end'}})
-        .to(text,{opacity:0,duration:.25},'<')
-        .to(panel,{height:0,duration:.45,ease:'power3.inOut'},'-=.15');
-    }
-  };
-})();

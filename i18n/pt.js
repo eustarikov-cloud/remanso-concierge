@@ -57,7 +57,7 @@ window.L = {
   tab1: 'Residência sem investimento', tab2: 'Por investimento', tab3: 'Cidadania',
   cbiOver: 'Caribe', cbiTitle: 'Cidadania por investimento no Caribe',
   cbiText: 'Verificamos se o programa está aberto ao seu passaporte. Um agente licenciado faz o pedido.',
-  cbiCountries: ['São Cristóvão e Névis', 'Granada', 'Dominica', 'Antígua e Barbuda', 'Santa Lúcia'], cbiCount: '5 países', cbiCta: 'Conhecer as condições',
+  cbiCountries: ['São Cristóvão e Névis', 'Granada', 'Dominica', 'Antígua e Barbuda', 'Santa Lúcia'], cbiCta: 'Conhecer as condições',
   prNote: 'Preços indicativos. Condições exatas após a consulta.',
   priceGuide: 'Preço indicativo', investAmount: 'Valor do investimento', residenceTerm: 'Tempo de residência',
   more: 'Detalhes', from: 'a partir de', getConsult: 'Pedir uma consulta',

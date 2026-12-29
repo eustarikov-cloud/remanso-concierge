@@ -62,7 +62,7 @@ if(d.lang==='ru'&&/^(en|es|pt)$/.test(s)&&n&&n.type==='navigate')location.replac
   <li><b>24/7</b>{{trust1}}</li><li><b>4</b>{{trust2}}</li><li><b>✓</b>{{trust3}}</li><li><b>NDA</b>{{trust4}}</li>
 </ul>
 </div>
-<figure class="leader heroLeader"><img src="img/leader/lead16-1440.webp" srcset="img/leader/lead16-800.webp 800w, img/leader/lead16-1440.webp 1440w" sizes="(max-width:850px) 100vw, 46vw" alt="{{leaderName}}" fetchpriority="high"><figcaption>{{leaderRole}}<b>{{leaderName}}</b></figcaption></figure>
+<figure class="leader heroLeader"><img class="scene" src="img/leader/scene.webp" alt="" width="1168" height="880"><img class="portrait" src="img/leader/lead16-1440.webp" srcset="img/leader/lead16-800.webp 800w, img/leader/lead16-1440.webp 1440w" sizes="(max-width:850px) 100vw, 46vw" alt="{{leaderName}}" fetchpriority="high"><figcaption><b>{{leaderName}}</b>{{leaderRole}}</figcaption></figure>
 </div>
 </section>
 <section id="tasks" class="tasks light" aria-labelledby="tasksTitle"><div class="wrap">
@@ -91,19 +91,18 @@ if(d.lang==='ru'&&/^(en|es|pt)$/.test(s)&&n&&n.type==='navigate')location.replac
     <button class="text" data-contact="{{prTopic}}">{{prCta}} <svg><use href="#arr"/></svg></button>
   </div>
   <p class="sectionLead">{{prLead}}</p>{{prPerks}}
-  <div class="programBar">
+  <div class="programs"><div class="programBar">
     <div role="tablist" aria-label="{{prTabsLabel}}" id="programTabs">
       <button id="residence" role="tab" aria-selected="true" aria-controls="countries">{{tab1}}</button>
       <button id="investment" role="tab" aria-selected="false" aria-controls="countries" tabindex="-1">{{tab2}}</button>
       <button id="citizenship" role="tab" aria-selected="false" aria-controls="countries" tabindex="-1">{{tab3}}</button>
     </div>
   </div>
-  <div id="countries" role="tabpanel" aria-labelledby="residence"></div>
+  <div id="countries" role="tabpanel" aria-labelledby="residence"></div></div>
   <div class="caribbean">
-    <div class="cbiHead"><h3>{{cbiTitle}}</h3></div>
-    <button class="cbiToggle" type="button" aria-expanded="false" aria-controls="cbiPanel"><span>{{cbiCount}}</span><svg aria-hidden="true"><use href="#arr"/></svg></button>
+    <div class="cbiHead"><h3>{{cbiTitle}}</h3><p>{{cbiText}}</p></div>
     <button class="primary" data-contact="{{cbiTitle}}">{{cbiCta}} <svg><use href="#arr"/></svg></button>
-    <div class="cbiPanel" id="cbiPanel" hidden><div class="cbiInner"><p>{{cbiText}}</p><ul>{{cbiList}}</ul></div></div>
+    <ul class="cbiList">{{cbiList}}</ul>
   </div>
 </section>
 <section class="block" id="global">
@@ -166,7 +165,7 @@ if(d.lang==='ru'&&/^(en|es|pt)$/.test(s)&&n&&n.type==='navigate')location.replac
 <div class="wrap">
 <section class="block" id="founder"><div class="over">{{fdOver}}</div><h2>{{fdTitle}}</h2>
 <div class="fdText">{{fdParas}}</div>
-<p class="fdEnd">{{fdEnd}}<cite>{{fdSign}}</cite></p></section>
+<div class="fdEnd"><p>{{fdEnd}}</p><div class="fdSignature"><img src="img/sign-baitler.webp" width="1341" height="369" alt="" loading="lazy" decoding="async"><cite>{{fdSign}}</cite></div></div></section>
 </div>
 <div class="light"><div class="wrap">
 <section class="block pair" id="faq"><div class="lead"><h2>{{faqTitle}}</h2><p>{{faqLead}}</p></div><div id="questions"></div></section>

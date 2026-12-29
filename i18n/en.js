@@ -57,7 +57,7 @@ window.L = {
   tab1: 'Residency without investment', tab2: 'By investment', tab3: 'Citizenship',
   cbiOver: 'Caribbean', cbiTitle: 'Citizenship by investment in the Caribbean',
   cbiText: 'We check the program is open to your passport. A licensed agent files the application.',
-  cbiCountries: ['Saint Kitts and Nevis', 'Grenada', 'Dominica', 'Antigua and Barbuda', 'Saint Lucia'], cbiCount: '5 countries', cbiCta: 'Check the terms',
+  cbiCountries: ['Saint Kitts and Nevis', 'Grenada', 'Dominica', 'Antigua and Barbuda', 'Saint Lucia'], cbiCta: 'Check the terms',
   prNote: 'Prices are indicative. Exact terms after a consultation.',
   priceGuide: 'Indicative price', investAmount: 'Investment amount', residenceTerm: 'Residence period',
   more: 'Details', from: 'from', getConsult: 'Get a consultation',

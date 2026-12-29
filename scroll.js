@@ -14,9 +14,12 @@
     gsap.timeline({defaults: {ease: 'expo.out', duration: 1.1}})
       .from('.intro h1 > span', {yPercent: 60, opacity: 0, stagger: .12, duration: 1.3})
       .from('.heroSub, .heroLead, .heroActions, .trust', {y: 22, opacity: 0, stagger: .08}, '<.3')
-      .from('.heroLeader', {y: 40, scale: 1.04, opacity: 0, duration: 1.8}, '<-.5');
+      .from('.heroLeader .scene', {opacity: 0, duration: 1.6, ease: 'power2.out'}, 0)
+      .from('.heroLeader .portrait', {y: 40, scale: 1.03, opacity: 0, duration: 1.6}, .15)
+      // Титр с именем выезжает слева, как в новостях.
+      .fromTo('.heroLeader figcaption', {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: .9, ease: 'power3.inOut', clearProps: 'clipPath'}, .9);
     // Портрет на первом экране уходит медленнее страницы.
-    gsap.to('.heroLeader img', {yPercent: 8, ease: 'none',
+    gsap.to('.heroLeader .portrait', {yPercent: 5, ease: 'none',
       scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
 
     // Услуги: карточки влетают из разных углов в 3D — с поворотом и разгоном,
@@ -99,11 +102,15 @@
     document.addEventListener('programs:drawn', onProgramsDrawn);
 
     // Подписи и заголовки разделов поднимаются, когда доходят до экрана.
-    gsap.utils.toArray('.fanHead > *, main .block .over, main .block h2, .split > button, .lead > button, .estateHead > *, .estateFilters, .caribbean, .rules, footer h2, footer .over, .philHead > *, .philEnd > *, .howLead, .fdText > p, .fdEnd').forEach(el =>
+    gsap.utils.toArray('.fanHead > *, main .block .over, main .block h2, .split > button, .lead > button, .estateHead > *, .estateFilters, .cbiHead, .rules, footer h2, footer .over, .philHead > *, .philEnd > *, .howLead, .fdText > p, .fdEnd > p, .fdSignature cite').forEach(el =>
       gsap.from(el, {y: rise, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 90%', once: true}}));
 
+    // Подпись основателя проступает слева направо, как будто её пишут.
+    gsap.utils.toArray('.fdSignature img').forEach(el =>
+      gsap.fromTo(el, {clipPath: 'inset(-5% 100% -5% 0%)'}, {clipPath: 'inset(-5% 0% -5% 0%)', duration: 1.9, ease: 'power2.inOut', clearProps: 'clipPath', scrollTrigger: {trigger: el, start: 'top 88%', once: true}}));
+
     // Карточки появляются группами, по рядам.
-    ST.batch('#categories .direction, .steps li, .whyList > div, #questions details, .taskGrid li, .legalGrid li, .legalSteps li, .lifeGrid > div, .lifeCities li, .teamGrid > *', {
+    ST.batch('#categories .direction, .steps li, .whyList > div, #questions details, .taskGrid li, .legalGrid li, .legalSteps li, .cbiList li, .lifeGrid > div, .lifeCities li, .teamGrid > *', {
       start: 'top 92%', once: true,
       onEnter: els => gsap.from(els, {y: rise, opacity: 0, stagger: .07, duration: .9, ease: 'power3.out', overwrite: true})
     });
