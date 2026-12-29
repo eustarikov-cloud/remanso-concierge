@@ -105,3 +105,16 @@ function countryDetails(id) {
   const sizeObserver=new ResizeObserver(indicator);
   tabs.forEach(b=>sizeObserver.observe(b));
 })();
+
+// Фото Карибов и подпись основателя загружаем заранее: когда страница уже открылась и до блока остаётся около двух экранов.
+// На телефоне блоки свёрнуты, поэтому следим за самим блоком, а не за картинками.
+addEventListener('load',()=>{
+  const near=new IntersectionObserver(entries=>{
+    for(const e of entries){
+      if(!e.isIntersecting)continue;
+      near.unobserve(e.target);
+      e.target.querySelectorAll('.cbiList img, .fdSignature img').forEach(img=>{img.loading='eager'});
+    }
+  },{rootMargin:'1600px 0px'});
+  all('#prices, #founder').forEach(s=>near.observe(s));
+});
